@@ -72,9 +72,9 @@ const still = matchMedia("(prefers-reduced-motion: reduce)");
     if (!still.matches && scrollY < hero.offsetHeight * 1.2) ring.style.setProperty("--turn", `${scrollY * 0.05}deg`);
     const box = canvas.getBoundingClientRect();
     if (box.bottom < -50 || box.top > innerHeight + 50) return;
-    // 0 when the middle of the field enters the screen, 1 when it reaches 45% from the top.
+    // 0 when the middle of the field is near the bottom of the screen, 1 when it is a third from the top.
     const middle = box.top + box.height / 2;
-    const progress = still.matches ? 1 : clamp((innerHeight * 1.02 - middle) / (innerHeight * 0.57));
+    const progress = still.matches ? 1 : clamp((innerHeight * 0.95 - middle) / (innerHeight * 0.6));
     if (Math.abs(progress - drawn) > 0.001) draw(progress);
   }
 

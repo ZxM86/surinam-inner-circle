@@ -96,14 +96,14 @@ p { max-width: 62ch; text-wrap: pretty; }
 
 /* Who sits at the table */
 .table { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 80px); padding-left: max(var(--gutter), (100vw - var(--wide)) / 2); padding-right: max(var(--gutter), (100vw - var(--wide)) / 2); overflow: hidden; background: var(--linen), var(--coal); }
-.table .words { padding-block: 112px 104px; }
+.table .words { position: relative; z-index: 1; padding-block: 112px 104px; }
 .seats { margin: 44px 0 32px; border-top: 1px solid var(--silver-line); }
 .seats li { display: grid; gap: 6px; padding: 20px 0 22px; border-bottom: 1px solid var(--silver-line); }
 .seats h3 { color: var(--white); transition: color .3s; }
 .seats li:hover h3 { color: var(--gold); }
 .hand { position: relative; min-height: 640px; }
-.hand img { position: absolute; width: min(68%, 440px); height: auto; left: 50%; top: 150px; margin-left: calc(min(68%, 440px) / -2); transform-origin: 50% 160%; transform: rotate(var(--r)) translateY(var(--up, 0)); transition: transform .7s var(--out); filter: drop-shadow(0 18px 26px rgb(0 0 0 / .5)); }
-.hand .king { --r: -17deg; } .hand .queen { --r: 0deg; } .hand .jack { --r: 17deg; }
+.hand img { position: absolute; width: min(56%, 370px); height: auto; left: 52%; top: 150px; margin-left: calc(min(56%, 370px) / -2); transform-origin: 50% 160%; transform: rotate(var(--r)) translateY(var(--up, 0)); transition: transform .7s var(--out); filter: drop-shadow(0 18px 26px rgb(0 0 0 / .5)); }
+.hand .king { --r: -13deg; } .hand .queen { --r: 0deg; } .hand .jack { --r: 13deg; }
 .hand .up { --up: -56px; }
 
 /* House rules */
@@ -139,7 +139,7 @@ p { max-width: 62ch; text-wrap: pretty; }
 .index { position: absolute; left: 5%; top: 3%; display: grid; justify-items: center; gap: 1cqw; font: 800 15cqw/.86 var(--index); }
 .index svg { width: 9cqw; height: 9cqw; }
 .index.end { left: auto; top: auto; right: 5%; bottom: 3%; transform: rotate(180deg); }
-.pip { position: absolute; left: var(--x); top: var(--y); width: 19cqw; height: 19cqw; margin: -9.5cqw; overflow: visible; fill: transparent; stroke: #a29d94; stroke-width: 2.5; transition: fill .35s, stroke .35s, transform .6s var(--out); }
+.pip { position: absolute; left: var(--x); top: var(--y); width: 17cqw; height: 17cqw; margin: -8.5cqw; overflow: visible; fill: transparent; stroke: #a29d94; stroke-width: 2.5; transition: fill .35s, stroke .35s, transform .6s var(--out); }
 .pip.down { rotate: 180deg; }
 .pip.on { fill: #0d0b0b; stroke: #0d0b0b; transform: scale(1.06); }
 .pip.on:nth-of-type(even) { fill: var(--gold-ink); stroke: var(--gold-ink); }
@@ -168,14 +168,13 @@ form .button { justify-self: start; }
 .sent:focus { outline: 0; }
 
 /* Close */
-footer { display: grid; justify-items: center; gap: 14px; padding-top: 0; text-align: center; background: var(--linen), var(--coal); overflow: hidden; }
-footer .rule { width: 100%; margin-bottom: 72px; transform: translateY(-50%); }
+footer { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 14px; padding: 104px 0 0; text-align: center; background: var(--linen), var(--coal); overflow: hidden; }
 .sign { color: var(--gold); font: 400 clamp(1.9rem, 4vw, 3rem)/1.1 var(--display); max-width: none; }
 footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 28px; margin-top: 8px; }
 footer nav a { display: flex; align-items: center; min-height: 44px; color: var(--white); font: 600 1.3rem/1 var(--index); text-decoration: none; }
 footer nav a:hover { color: var(--gold); }
-.close { width: min(1100px, 150vw); height: min(470px, 64vw); margin-top: 44px; }
-.close img { width: 100%; height: auto; }
+.close { width: 100%; height: min(470px, 64vw); margin-top: 44px; }
+.close img { width: min(1100px, 150vw); max-width: none; height: auto; margin-left: calc(50% - min(1100px, 150vw) / 2); }
 
 @media (max-width: 1000px) {
   .top nav { display: none; }
@@ -188,7 +187,7 @@ footer nav a:hover { color: var(--gold); }
   .table { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .table .words { padding-block: 76px 0; }
   .hand { min-height: 0; height: min(104vw, 560px); }
-  .hand img { top: 84px; }
+  .hand img { left: 50%; top: 84px; }
   .rules, .join { padding-block: 80px 88px; }
   .rules dl div { grid-template-columns: minmax(0, 1fr); }
   .apply { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-block: 80px 96px; }
