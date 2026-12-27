@@ -1,0 +1,43 @@
+# Product
+
+<!-- impeccable:product-schema 1 -->
+
+## Platform
+
+web
+
+## Stack
+delegated: static HTML, CSS and JavaScript with one serverless function for the form. No build step, so any developer can read, review and host it.
+
+## Users
+Entrepreneurs, dealmakers and operators in or connected to Suriname who heard about the group and want to know what it is and how to get in. Mostly on a phone, often from a link in a chat.
+
+Second audience: the organisers, who read each application by hand.
+
+## Product Purpose
+A private network of driven entrepreneurs and operators building, scaling and winning together in Suriname. The landing page explains the network and takes applications. The group itself lives in Telegram.
+
+## Positioning
+Suriname's private room for ambitious founders, dealmakers and like-minded builders. By invitation and application only. The room is kept tight on purpose.
+
+## Operating Context
+Application form, then an e-mail to the organisers, then a manual check that the details are right, then the applicant's number is added to the Telegram group.
+
+## Capabilities and Constraints
+- Form: name, email, WhatsApp number, what they have done so far, goals, what they hope to achieve in the group, how they found us, other questions (optional).
+- English only.
+- Open: hard admission requirements, domain name, membership cost (none stated, so the site doesn't mention one).
+
+## Brand Commitments
+- Name: The Surinam Inner Circle (the country is spelled Suriname).
+- Dark patterned background, gold and white text, silver or grey dividers.
+- Logo: concept 4, traditional court cards, without text. Red is replaced by gold.
+
+## Evidence on Hand
+None yet: no member count, names, testimonials or results. Never invent them.
+
+## Product Principles
+1. Say what the group is in one screen.
+2. Selective, never snobbish: anyone who is building should feel invited to apply.
+3. No claims the organisers can't back up.
+4. The form is the product: it must be easy on a phone.
