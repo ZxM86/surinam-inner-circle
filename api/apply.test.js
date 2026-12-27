@@ -5,7 +5,7 @@ import { POST } from "./apply.js";
 const good = {
   name: "Test Applicant", email: "test@example.com", whatsapp: "+597 812 3456",
   done: "Built <b>a shop</b>", goals: "Open a second one", hope: "Meet partners",
-  source: "Social media", detail: "", questions: "", seconds: 60, requestId: "abcd-1234-efgh",
+  source: "Social media", detail: "", questions: "", requestId: "abcd-1234-efgh",
 };
 const send = (body) => POST(new Request("http://localhost/api/apply", { method: "POST", body: JSON.stringify(body) }));
 const realFetch = globalThis.fetch, realError = console.error;
@@ -39,7 +39,6 @@ test("missing and wrong answers come back per field, and nothing is sent", async
 });
 test("bots get a normal answer, and nothing is sent", async () => {
   assert.equal((await send({ ...good, company_site: "x" })).status, 200);
-  assert.equal((await send({ ...good, seconds: 1 })).status, 200);
   assert.equal(calls.length, 0);
 });
 test("without settings, or when Resend refuses, the applicant hears that it failed", async () => {

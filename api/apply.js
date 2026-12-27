@@ -51,8 +51,8 @@ export async function POST(request) {
   const body = await request.json().catch(() => null);
   if (!body || typeof body !== "object") return json(400, { error: "bad_request" });
 
-  // Bots fill the hidden field, or send within a few seconds. They get a normal answer, and no email goes out.
-  if (body.company_site || Number(body.seconds) < 4) return json(200, { ok: true });
+  // Bots fill the hidden field. They get a normal answer, and no email goes out.
+  if (body.company_site) return json(200, { ok: true });
 
   const { values, errors } = validate(body);
   if (Object.keys(errors).length) return json(422, { error: "invalid", fields: errors });

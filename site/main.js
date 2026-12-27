@@ -124,7 +124,6 @@ const still = matchMedia("(prefers-reduced-motion: reduce)");
   const preview = document.documentElement.hasAttribute("data-preview");
   const required = ["name", "email", "whatsapp", "done", "goals", "hope", "source"];
   const field = (id) => document.getElementById(id);
-  const openedAt = Date.now();
   let requestId = null;
 
   const digits = (value) => value.replace(/\D/g, "");
@@ -234,7 +233,7 @@ const still = matchMedia("(prefers-reduced-motion: reduce)");
       const response = await fetch(form.action, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, requestId, seconds: Math.round((Date.now() - openedAt) / 1000) }),
+        body: JSON.stringify({ ...data, requestId }),
       });
       const result = await response.json().catch(() => ({}));
       if (response.status === 422 && result.fields) {
