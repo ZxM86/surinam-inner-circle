@@ -25,6 +25,15 @@ Copy `.env.example` to `.env` to send real email while testing. Without it the f
 | `tools/build_logo.py` | Makes the gold cards from the original. Two constants set the colours |
 | `PRODUCT.md`, `DESIGN.md` | What the site is for, and the rules behind the look |
 
+## Show it on GitHub Pages
+
+For showing the site only. Pages can't run the form's function, so it gets the preview, whose form sends nothing.
+
+1. In the repository, go to Settings > Pages and set Source to **GitHub Actions**.
+2. Go to Actions > Preview on GitHub Pages > **Run workflow**.
+
+After that, every push to `main` updates it. The repository has to be public, unless the account has a paid plan. When the real site is up, delete `.github/workflows/pages.yml` and turn Pages off.
+
 ## Put it online
 
 1. Import this repository in Vercel. `vercel.json` has the settings.
