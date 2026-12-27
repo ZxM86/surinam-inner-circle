@@ -131,7 +131,7 @@ const still = matchMedia("(prefers-reduced-motion: reduce)");
     name: (v) => (v.length < 2 ? "Enter your name." : ""),
     email: (v) => (!v ? "Enter your email address." : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? "" : "This address looks incomplete. It should be like name@example.com."),
     whatsapp: (v) => (!v ? "Enter your WhatsApp number." : !/^(\+|00)/.test(v) ? "Start with your country code, like +597." : !/^[+\d\s().-]+$/.test(v) || digits(v).length < 8 || digits(v).length > 17 ? "Check this number. It has too few or too many digits." : ""),
-    done: (v) => (v ? "" : "Tell us what you've done so far. A few lines is enough."),
+    done: (v) => (v ? "" : "Tell us what you’ve done so far. A few lines is enough."),
     goals: (v) => (v ? "" : "Tell us your goals. A few lines is enough."),
     hope: (v) => (v ? "" : "Tell us what you hope to achieve in the group."),
     source: (v) => (v ? "" : "Choose how you found us."),
@@ -221,7 +221,7 @@ const still = matchMedia("(prefers-reduced-motion: reduce)");
     if (first) return first.focus();
 
     if (preview) {
-      return finish("This is where the card turns over.", "You're looking at the preview, so nothing was sent. On the real site the organisers now get this application by email, and the applicant reads that we'll contact them on WhatsApp or by email.", true);
+      return finish("This is where the card turns over.", "You’re looking at the preview, so nothing was sent. On the real site the organisers now get this application by email, and the applicant reads that we’ll contact them on WhatsApp or by email.", true);
     }
 
     const data = Object.fromEntries([...new FormData(form)].map(([key, text]) => [key, text.trim()]));
@@ -243,9 +243,9 @@ const still = matchMedia("(prefers-reduced-motion: reduce)");
       }
       if (!response.ok) throw new Error(String(response.status));
       form.reset();
-      finish("Your card is on the table.", "We've received your application. We'll read it, check the details and contact you on WhatsApp or by email.", false);
+      finish("Your card is on the table.", "We’ve received your application. We’ll read it, check the details and contact you on WhatsApp or by email.", false);
     } catch {
-      problem.textContent = "Your application didn't go through. Your answers are still here: check your connection and send it again.";
+      problem.textContent = "Your application didn’t go through. Your answers are still here: check your connection and send it again.";
       problem.hidden = false;
     } finally {
       send.disabled = false;

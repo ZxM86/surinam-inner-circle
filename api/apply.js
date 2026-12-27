@@ -5,7 +5,7 @@ const FIELDS = {
   name: { label: "Name", max: 120, message: "Enter your name." },
   email: { label: "Email", max: 200, message: "Enter your email address." },
   whatsapp: { label: "WhatsApp", max: 30, message: "Enter your WhatsApp number." },
-  done: { label: "What they have done so far", max: 3000, message: "Tell us what you've done so far." },
+  done: { label: "What they have done so far", max: 3000, message: "Tell us what you’ve done so far." },
   goals: { label: "Goals for the future", max: 3000, message: "Tell us your goals." },
   hope: { label: "What they hope to achieve in the group", max: 3000, message: "Tell us what you hope to achieve in the group." },
   source: { label: "How they found us", max: 60, message: "Choose how you found us." },
