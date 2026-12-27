@@ -1,0 +1,46 @@
+# The Surinam Inner Circle
+
+The landing page and application form. Plain HTML, CSS and JavaScript, plus one serverless function that emails each application. There is no build step.
+
+## Run it
+
+Needs Node 20.12 or newer. There is nothing to install.
+
+```sh
+npm run dev     # http://localhost:3000
+npm test        # checks the form's function
+```
+
+Copy `.env.example` to `.env` to send real email while testing. Without it the form shows its "didn't go through" message.
+
+## Where things are
+
+| Path | What |
+| - | - |
+| `site/index.html` | All text and the form |
+| `site/styles.css` | All styling. Colours and fonts are at the top |
+| `site/main.js` | Ring, noise field and form |
+| `api/apply.js` | Checks an application and emails it through Resend |
+| `brand/original/` | The red logo as delivered |
+| `tools/build_logo.py` | Makes the gold cards from the original. Two constants set the colours |
+| `PRODUCT.md`, `DESIGN.md` | What the site is for, and the rules behind the look |
+
+## Put it online
+
+1. Import this repository in Vercel. `vercel.json` has the settings.
+2. In Resend, add and verify the site's domain.
+3. In Vercel, set `RESEND_API_KEY`, `MAIL_FROM` and `MAIL_TO` (see `.env.example`), then redeploy.
+4. In `site/index.html`, change `og:image` to the full address, like `https://your-domain.com/assets/og.png`. Chat apps need that to show the image.
+5. Send one test application and check that every organiser gets it.
+
+Another host works too. `api/apply.js` exports a standard `POST(request)` that returns a `Response`.
+
+## Good to know
+
+- Applications exist only in email. Nothing is stored in a database.
+- Spam protection is a hidden field. If bots get through, add Cloudflare Turnstile or a rate limit on `/api/apply`.
+- The Resend key belongs in environment variables, never in this repository.
+
+## Going back
+
+Every step is its own commit. `git log --oneline` lists them, and `git revert <commit>` undoes one without losing the rest.
