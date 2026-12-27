@@ -10,15 +10,15 @@ web
 delegated: static HTML, CSS and JavaScript with one serverless function for the form. No build step, so any developer can read, review and host it.
 
 ## Users
-Entrepreneurs, dealmakers and operators in or connected to Suriname who heard about the group and want to know what it is and how to get in. Mostly on a phone, often from a link in a chat.
+Ambitious Surinamese entrepreneurs, builders and operators, anywhere in the world, who heard about the group and want to know what it is and how to get in. Mostly on a phone, often from a link in a chat.
 
 Second audience: the organisers, who read each application by hand.
 
 ## Product Purpose
-A private network of driven entrepreneurs and operators building, scaling and winning together in Suriname. The landing page explains the network and takes applications. The group itself lives in Telegram.
+A vetted, global network. The mission: bridge Surinamese talent worldwide, share real opportunities, build strategic partnerships, and push each other to execute at the highest level. The landing page explains the network and takes applications. The group itself lives in Telegram.
 
 ## Positioning
-Suriname's private room for ambitious founders, dealmakers and like-minded builders. By invitation and application only. The room is kept tight on purpose.
+For people with Surinamese roots, wherever they live. By invitation and application only. No spam. Strict confidentiality.
 
 ## Operating Context
 Application form, then an e-mail to the organisers, then a manual check that the details are right, then the applicant's number is added to the Telegram group.
@@ -29,7 +29,7 @@ Application form, then an e-mail to the organisers, then a manual check that the
 - Open: hard admission requirements, domain name, membership cost (none stated, so the site doesn't mention one).
 
 ## Brand Commitments
-- Name: The Surinam Inner Circle (the country is spelled Suriname).
+- Name: The Surinam Inner Circle (the country is spelled Suriname). A later brief wrote "Suriname Inner Circle (SIC)": to be confirmed.
 - Dark patterned background, gold and white text, silver or grey dividers.
 - Logo: concept 4, traditional court cards, without text. Red is replaced by gold.
 

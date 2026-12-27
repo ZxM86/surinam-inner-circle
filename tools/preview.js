@@ -8,7 +8,7 @@ const site = process.env.SITE_URL?.replace(/\/$/, "");
 await rm(to, { recursive: true, force: true });
 await cp(from, to, { recursive: true });
 
-const about = "Landing page of The Surinam Inner Circle, a private network for entrepreneurs in Suriname. It explains who the group is for and how to join, and has an application form. Black patterned ground, gold and white type, and a ring of gold and white playing cards.";
+const about = "Landing page of The Surinam Inner Circle, a vetted global network of Surinamese entrepreneurs, builders and operators. It explains who the group is for and how to join, and has an application form. Black patterned ground, gold and white type, and a ring of gold and white playing cards.";
 const keep = await readFile(new URL("./preview-keep-form.html", import.meta.url), "utf8");
 const page = (await readFile(new URL("index.html", from), "utf8"))
   .replace('<html lang="en">', '<html lang="en" data-preview>')
