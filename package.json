@@ -1,0 +1,11 @@
+{
+  "name": "surinam-inner-circle",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20.6" },
+  "scripts": {
+    "dev": "node tools/dev.js",
+    "test": "node --test",
+    "preview": "node tools/preview.js"
+  }
+}
