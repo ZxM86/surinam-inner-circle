@@ -11,6 +11,13 @@ const still = matchMedia("(prefers-reduced-motion: reduce)");
   const canvas = $("#field");
   const ctx = canvas.getContext("2d");
 
+  // Deal only when every card is decoded and painted once, so nothing loads mid-flight.
+  const cards = [...ring.children].map((card) => card.decode().catch(() => {}));
+  const patience = new Promise((resolve) => setTimeout(resolve, 2500));
+  Promise.race([Promise.all(cards), patience]).then(() => {
+    requestAnimationFrame(() => requestAnimationFrame(() => ring.classList.add("ready")));
+  });
+
   const SUITS = [
     "M50 4C56 20 92 38 92 62C92 76 82 83 71 83C63 83 57 80 53 75C54 86 58 92 65 96H35C42 92 46 86 47 75C43 80 37 83 29 83C18 83 8 76 8 62C8 38 44 20 50 4Z",
     "M50 92C20 66 6 50 6 31C6 16 17 7 29 7C39 7 46 12 50 20C54 12 61 7 71 7C83 7 94 16 94 31C94 50 80 66 50 92Z",
