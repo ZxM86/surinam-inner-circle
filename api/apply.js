@@ -12,7 +12,7 @@ const FIELDS = {
   name: { label: "Name", max: 120, message: "Enter your name." },
   age: { label: "Age", max: 3, message: "Enter your age." },
   email: { label: "Email", max: 200, message: "Enter your email address." },
-  whatsapp: { label: "WhatsApp", max: 30, message: "Enter your WhatsApp number." },
+  phone: { label: "Telegram / WhatsApp", max: 30, message: "Enter your Telegram or WhatsApp number." },
   why: { label: "Why they want to join", max: 3000, message: "Tell us why you want to join." },
   done: { label: "What they have done so far", max: 3000, message: "Tell us what you’ve done so far." },
   bring: { label: "What value they can bring", max: 3000, message: "Tell us what value you can bring to the group." },
@@ -45,22 +45,22 @@ export function validate(body) {
     if (values.inviter.length < 2) errors.inviter = "Enter the name of the person who invited you.";
     if (!values.via) errors.via = "Choose where you got the invite.";
   }
-  const digits = values.whatsapp.replace(/\D/g, "");
-  if (!errors.whatsapp && (!/^(\+|00)[\d\s().-]+$/.test(values.whatsapp) || digits.length < 8 || digits.length > 17)) {
-    errors.whatsapp = "Check this number and start with your country code, like +597.";
+  const digits = values.phone.replace(/\D/g, "");
+  if (!errors.phone && (!/^(\+|00)[\d\s().-]+$/.test(values.phone) || digits.length < 8 || digits.length > 17)) {
+    errors.phone = "Check this number and start with your country code, like +597.";
   }
   return { values, errors };
 }
 
 // Builds the email. Everything an applicant typed goes through escape() before it enters the HTML.
 export function compose(values) {
-  const number = values.whatsapp.replace(/\D/g, "").replace(/^00/, "");
+  const number = values.phone.replace(/\D/g, "").replace(/^00/, "");
   const rows = Object.entries(FIELDS).filter(([key]) => values[key]).map(([key, { label }]) => [label, values[key]]);
-  const text = rows.map(([label, value]) => `${label}\n${value}`).join("\n\n") + `\n\nOpen WhatsApp: https://wa.me/${number}\n`;
+  const text = rows.map(([label, value]) => `${label}\n${value}`).join("\n\n") + `\n\nOpen Telegram: https://t.me/+${number}\nOpen WhatsApp: https://wa.me/${number}\n`;
   const html = `<div style="font:16px/1.5 Arial,sans-serif;color:#101012;max-width:640px">
 <h1 style="font-size:22px;margin:0 0 20px">New application: ${escape(values.name)}</h1>
 ${rows.map(([label, value]) => `<p style="margin:0 0 18px"><b>${label}</b><br>${escape(value).replace(/\n/g, "<br>")}</p>`).join("\n")}
-<p style="margin:26px 0 0"><a href="https://wa.me/${number}">Open WhatsApp</a>. Reply to this email to answer ${escape(values.name)} directly.</p></div>`;
+<p style="margin:26px 0 0"><a href="https://t.me/+${number}">Open Telegram</a> or <a href="https://wa.me/${number}">open WhatsApp</a>. Reply to this email to answer ${escape(values.name)} directly.</p></div>`;
   return { subject: `New application: ${oneLine(values.name)}`, text, html };
 }
 

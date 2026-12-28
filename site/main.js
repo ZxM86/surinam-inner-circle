@@ -242,7 +242,7 @@ function fit(canvas, changed) {
     name: (v) => (v.length < 2 ? "Enter your name." : ""),
     age: (v) => (!v ? "Enter your age." : !/^\d{1,3}$/.test(v) || v > 110 ? "Enter your age in numbers, like 27." : v < 18 ? "You need to be 18 or older to join." : ""),
     email: (v) => (!v ? "Enter your email address." : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? "" : "This address looks incomplete. It should be like name@example.com."),
-    whatsapp: (v) => (!v ? "Enter your WhatsApp number." : !/^(\+|00)/.test(v) ? "Start with your country code, like +597." : !/^[+\d\s().-]+$/.test(v) || digits(v).length < 8 || digits(v).length > 17 ? "Check this number. It has too few or too many digits." : ""),
+    phone: (v) => (!v ? "Enter your Telegram or WhatsApp number." : !/^(\+|00)/.test(v) ? "Start with your country code, like +597." : !/^[+\d\s().-]+$/.test(v) || digits(v).length < 8 || digits(v).length > 17 ? "Check this number. It has too few or too many digits." : ""),
     why: (v) => (v ? "" : "Tell us why you want to join. A few lines is enough."),
     done: (v) => (v ? "" : "Tell us what you’ve done so far. A few lines is enough."),
     bring: (v) => (v ? "" : "Tell us what value you can bring to the group."),
@@ -318,7 +318,7 @@ function fit(canvas, changed) {
     if (first) return first.focus();
 
     if (preview) {
-      return finish("This is what an applicant sees next.", "You’re looking at the preview, so nothing was sent. On the real site this reads: your application is in, it’s being processed, and we’ll contact you on WhatsApp or by email.", true);
+      return finish("This is what an applicant sees next.", "You’re looking at the preview, so nothing was sent. On the real site this reads: your application is in, it’s being processed, and you’ll get a message on Telegram, WhatsApp or by email.", true);
     }
 
     const data = Object.fromEntries([...new FormData(form)].map(([key, text]) => [key, text.trim()]));
@@ -342,7 +342,7 @@ function fit(canvas, changed) {
       }
       if (!response.ok) throw new Error(String(response.status));
       form.reset();
-      finish("Your application is in.", "It’s being processed now. We’ll contact you on WhatsApp or by email.", false);
+      finish("Your application is in.", "It’s being processed now. You’ll get a message on Telegram, WhatsApp or by email.", false);
     } catch {
       problem.textContent = "Your application didn’t go through. Your answers are still here: check your connection and send it again.";
       problem.hidden = false;

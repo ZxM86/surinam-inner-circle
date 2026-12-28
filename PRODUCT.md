@@ -24,7 +24,7 @@ For people with Surinamese roots, wherever they live. By invitation and applicat
 Application form, then an e-mail to the organisers, then a manual check that the details are right, then the applicant's number is added to the Telegram group.
 
 ## Capabilities and Constraints
-- Form: name, age (18 or older), email, WhatsApp number, why they want to join, what they have done so far, what value they can bring, how they found us, other questions (optional). Invited applicants must name who invited them and where. Everyone agrees to the Terms of Service.
+- Form: name, age (18 or older), email, Telegram / WhatsApp number, why they want to join, what they have done so far, what value they can bring, how they found us, other questions (optional). Invited applicants must name who invited them and where. Everyone agrees to the Terms of Service.
 - The network has no hierarchy. Never suggest ranks.
 - English only.
 - Open: hard admission requirements, domain name, membership cost (none stated, so the site doesn't mention one).

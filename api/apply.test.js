@@ -3,7 +3,7 @@ import { afterEach, beforeEach, test } from "node:test";
 import { POST } from "./apply.js";
 
 const good = {
-  name: "Test Applicant", age: "27", email: "test@example.com", whatsapp: "+597 812 3456",
+  name: "Test Applicant", age: "27", email: "test@example.com", phone: "+597 812 3456",
   why: "Meet partners", done: "Built <b>a shop</b>", bring: "Ten years in retail",
   source: "Instagram", inviter: "", via: "", detail: "", questions: "", terms: "yes", requestId: "abcd-1234-efgh",
 };
@@ -26,15 +26,16 @@ test("a complete application goes to both organisers", async () => {
   assert.equal(calls[0].body.reply_to, "test@example.com");
   assert.equal(calls[0].headers["Idempotency-Key"], "application-abcd-1234-efgh");
   assert.match(calls[0].body.text, /wa\.me\/5978123456/);
+  assert.match(calls[0].body.text, /t\.me\/\+5978123456/);
 });
 test("what people type is escaped in the email", async () => {
   await send(good);
   assert.ok(!calls[0].body.html.includes("<b>a shop"));
 });
 test("missing and wrong answers come back per field, and nothing is sent", async () => {
-  const response = await send({ ...good, name: " ", email: "nope", whatsapp: "8123456" });
+  const response = await send({ ...good, name: " ", email: "nope", phone: "8123456" });
   assert.equal(response.status, 422);
-  assert.deepEqual(Object.keys((await response.json()).fields), ["name", "email", "whatsapp"]);
+  assert.deepEqual(Object.keys((await response.json()).fields), ["name", "email", "phone"]);
   assert.equal(calls.length, 0);
 });
 test("an invited applicant has to say who invited them and where", async () => {

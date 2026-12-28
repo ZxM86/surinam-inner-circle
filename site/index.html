@@ -141,9 +141,9 @@
         <input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="200" required>
       </div>
       <div class="field">
-        <label for="whatsapp">WhatsApp number</label>
-        <input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" aria-describedby="whatsapp-hint" required>
-        <p class="hint" id="whatsapp-hint">With country code, like +597. Use the number your Telegram is on.</p>
+        <label for="phone">Telegram / WhatsApp number</label>
+        <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" aria-describedby="phone-hint" required>
+        <p class="hint" id="phone-hint">With country code, like +597.</p>
       </div>
     </div>
     <div class="field">
@@ -218,7 +218,7 @@
   <!-- Replaces the form after sending. main.js sets the text. -->
   <div class="sent" id="sent" tabindex="-1" hidden>
     <h3 id="sent-title">Your application is in.</h3>
-    <p id="sent-text">It’s being processed now. We’ll contact you on WhatsApp or by email.</p>
+    <p id="sent-text">It’s being processed now. You’ll get a message on Telegram, WhatsApp or by email.</p>
     <button class="button ghost" type="button" id="again" hidden>Back to the form</button>
   </div>
 </section>
