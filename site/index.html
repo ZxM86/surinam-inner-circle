@@ -5,6 +5,8 @@
 
   Styling is in styles.css, behaviour in main.js, sending the email in api/apply.js.
   Section order: hero, about, rules, join, apply, footer. The menu links to the section ids.
+  English text is here and is the default. Dutch is in lang.js: every data-t="key" below has its
+  translation there under the same key. Change both, then run: npm test
   Use curly apostrophes in visible text. Avoid casino words (table, seat, dealt) and ranks.
 -->
 <html lang="en">
@@ -24,16 +26,21 @@
 </head>
 <body>
 
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main" data-t="skip">Skip to content</a>
 
 <header class="top">
   <a class="brand" href="#start"><img src="assets/spade.svg" alt="" width="30" height="33"><span>The Surinam Inner Circle</span></a>
-  <nav aria-label="Main">
-    <a href="#about">About</a>
-    <a href="#rules">How it works</a>
-    <a href="#join">How to join</a>
+  <nav aria-label="Main" data-t-label="navMain">
+    <a href="#about" data-t="navAbout">About</a>
+    <a href="#rules" data-t="navRules">How it works</a>
+    <a href="#join" data-t="navJoin">How to join</a>
   </nav>
-  <a class="button small" href="#apply">Apply</a>
+  <!-- Language. English is in this file, Dutch is in lang.js. -->
+  <div class="lang" role="group" aria-label="Language" data-t-label="langLabel">
+    <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+    <button type="button" data-lang="nl" lang="nl" aria-label="Nederlands" aria-pressed="false">NL</button>
+  </div>
+  <a class="button small" href="#apply" data-t="apply">Apply</a>
 </header>
 
 <main id="main">
@@ -44,10 +51,10 @@
   <canvas class="links" id="links" aria-hidden="true"></canvas>
   <div class="inside">
     <h1>The Surinam <br>Inner Circle</h1>
-    <p class="lead">Surinamese ambition lives all over the world. This is where it meets.</p>
-    <p class="what">A vetted network of entrepreneurs, builders and operators.</p>
-    <a class="button" href="#apply">Apply to join</a>
-    <p class="terms">By invitation and application only<br>Established in 2026</p>
+    <p class="lead" data-t="heroLead">Surinamese ambition lives all over the world. This is where it meets.</p>
+    <p class="what" data-t="heroWhat">A vetted network of entrepreneurs, builders and operators.</p>
+    <a class="button" href="#apply" data-t="applyJoin">Apply to join</a>
+    <p class="terms" data-t="heroTerms">By invitation and application only<br>Established in 2026</p>
   </div>
 </section>
 
@@ -57,33 +64,33 @@
      The dots on #field clear away as you scroll; main.js draws them. -->
 <section class="noise" id="about">
   <div class="words">
-    <h2>There’s a lot of noise out there.</h2>
-    <p class="lead">So we keep the circle tight.</p>
-    <p>You can have a thousand contacts and still have nobody to call. Nobody who has done what you’re trying to do. Nobody who tells you there’s a hole in your plan.</p>
-    <p>The Surinam Inner Circle puts those people within reach: Surinamese entrepreneurs, builders and operators, wherever in the world they ended up. Everyone is building. Everyone helps.</p>
+    <h2 data-t="aboutTitle">There’s a lot of noise out there.</h2>
+    <p class="lead" data-t="aboutLead">So we keep the circle tight.</p>
+    <p data-t="aboutProblem">You can have a thousand contacts and still have nobody to call. Nobody who has done what you’re trying to do. Nobody who tells you there’s a hole in your plan.</p>
+    <p data-t="aboutAnswer">The Surinam Inner Circle puts those people within reach: Surinamese entrepreneurs, builders and operators, wherever in the world they ended up. Everyone is building. Everyone helps.</p>
     <dl class="gains">
-      <div><dt>Connect</dt><dd>The partner, client or supplier you’re looking for may be one introduction away.</dd></div>
-      <div><dt>Share</dt><dd>Jobs, contracts, investments. Good opportunities travel through people, so we pass them on.</dd></div>
-      <div><dt>Help</dt><dd>Stuck? Chances are someone has stood where you are. Ask. Next time, the answer comes from you.</dd></div>
+      <div><dt data-t="connect">Connect</dt><dd data-t="connectText">The partner, client or supplier you’re looking for may be one introduction away.</dd></div>
+      <div><dt data-t="share">Share</dt><dd data-t="shareText">Jobs, contracts, investments. Good opportunities travel through people, so we pass them on.</dd></div>
+      <div><dt data-t="help">Help</dt><dd data-t="helpText">Stuck? Chances are someone has stood where you are. Ask. Next time, the answer comes from you.</dd></div>
     </dl>
-    <p>Paramaribo, Rotterdam or New York: where you live doesn’t matter. Your roots do.</p>
+    <p data-t="aboutRoots">Paramaribo, Rotterdam or New York: where you live doesn’t matter. Your roots do.</p>
   </div>
-  <canvas id="field" role="img" aria-label="Hundreds of scattered grey dots clear away until twelve gold ones form a circle in which everyone is connected"></canvas>
+  <canvas id="field" role="img" aria-label="Hundreds of scattered grey dots clear away until twelve gold ones form a circle in which everyone is connected" data-t-label="fieldLabel"></canvas>
 </section>
 
 <div class="rule" aria-hidden="true"></div>
 
 <!-- RULES. What members put in. Keep this section on the plain background. -->
 <section class="rules" id="rules">
-  <h2>No ranks. No spectators.</h2>
-  <p class="lead">This is a network group, and a network is only as strong as what people put into it. Everyone has the same place in the circle, so everyone carries their part.</p>
+  <h2 data-t="rulesTitle">No ranks. No spectators.</h2>
+  <p class="lead" data-t="rulesLead">This is a network group, and a network is only as strong as what people put into it. Everyone has the same place in the circle, so everyone carries their part.</p>
   <dl>
-    <div><dt>Build something real</dt><dd>A business, a project, a team. Big or small, as long as it’s moving.</dd></div>
-    <div><dt>Share opportunities</dt><dd>Not for you? It might be for someone else here. Pass it on.</dd></div>
-    <div><dt>Connect people</dt><dd>One introduction can save someone months of searching. Make it.</dd></div>
-    <div><dt>Push each other forward</dt><dd>Ask the hard question. Give the honest answer. Do what you said you’d do.</dd></div>
-    <div><dt>Keep it confidential</dt><dd>What’s said in the circle stays in the circle.</dd></div>
-    <div><dt>No spam</dt><dd>Nobody joins to be sold to.</dd></div>
+    <div><dt data-t="rule1">Build something real</dt><dd data-t="rule1Text">A business, a project, a team. Big or small, as long as it’s moving.</dd></div>
+    <div><dt data-t="rule2">Share opportunities</dt><dd data-t="rule2Text">Not for you? It might be for someone else here. Pass it on.</dd></div>
+    <div><dt data-t="rule3">Connect people</dt><dd data-t="rule3Text">One introduction can save someone months of searching. Make it.</dd></div>
+    <div><dt data-t="rule4">Push each other forward</dt><dd data-t="rule4Text">Ask the hard question. Give the honest answer. Do what you said you’d do.</dd></div>
+    <div><dt data-t="rule5">Keep it confidential</dt><dd data-t="rule5Text">What’s said in the circle stays in the circle.</dd></div>
+    <div><dt data-t="rule6">No spam</dt><dd data-t="rule6Text">Nobody joins to be sold to.</dd></div>
   </dl>
 </section>
 
@@ -93,19 +100,19 @@
      Write the steps as "you", never "we", and don’t name the app the group runs on.
      Pictures come from tools/build_network.py. -->
 <section class="join" id="join">
-  <h2>How you get in</h2>
+  <h2 data-t="joinTitle">How you get in</h2>
   <ol>
     <li>
       <img src="assets/step-1.svg" alt="" width="240" height="240" loading="lazy">
-      <h3>You apply</h3><p>Say who you are, what you’ve done and what you bring. It doesn’t have to be a polished pitch.</p>
+      <h3 data-t="step1">You apply</h3><p data-t="step1Text">Say who you are, what you’ve done and what you bring. It doesn’t have to be a polished pitch.</p>
     </li>
     <li>
       <img src="assets/step-2.svg" alt="" width="240" height="240" loading="lazy">
-      <h3>It gets processed</h3><p>Every application is read. You get a message as soon as there’s a decision.</p>
+      <h3 data-t="step2">It gets processed</h3><p data-t="step2Text">Every application is read. You get a message as soon as there’s a decision.</p>
     </li>
     <li>
       <img src="assets/step-3.svg" alt="" width="240" height="240" loading="lazy">
-      <h3>You’re connected</h3><p>You get added to the group. From there, it’s up to you.</p>
+      <h3 data-t="step3">You’re connected</h3><p data-t="step3Text">You get added to the group. From there, it’s up to you.</p>
     </li>
   </ol>
 </section>
@@ -121,107 +128,107 @@
      and adds the preview note after it. -->
 <section class="apply" id="apply">
   <div class="intro">
-    <h2>You can keep building alone. You don’t have to.</h2>
-    <p>Apply to join. It takes about five minutes. A few honest lines per question is enough.</p>
+    <h2 data-t="applyTitle">You can keep building alone. You don’t have to.</h2>
+    <p data-t="applyIntro">Apply to join. It takes about five minutes. A few honest lines per question is enough.</p>
   </div>
 
   <form id="form" action="/api/apply" method="post" novalidate>
-    <p class="secure"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.500" y="10.500" width="15" height="10" rx="2"/><path d="M8 10.500V7a4 4 0 0 1 8 0v3.500M12 14.500v2"/></svg><span><strong>Your information is secure.</strong> It’s sent over an encrypted connection, only the organisers read it, and we never sell it.</span></p>
+    <p class="secure"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.500" y="10.500" width="15" height="10" rx="2"/><path d="M8 10.500V7a4 4 0 0 1 8 0v3.500M12 14.500v2"/></svg><span data-t="secure"><strong>Your information is secure.</strong> It’s sent over an encrypted connection, only the organisers read it, and we never sell it.</span></p>
     <div class="pair name-age">
       <div class="field">
-        <label for="name">Name</label>
+        <label for="name" data-t="f_name">Name</label>
         <input id="name" name="name" autocomplete="name" maxlength="120" required>
       </div>
       <div class="field">
-        <label for="age">Age</label>
+        <label for="age" data-t="f_age">Age</label>
         <input id="age" name="age" inputmode="numeric" autocomplete="off" maxlength="3" required>
       </div>
     </div>
     <div class="pair">
       <div class="field">
-        <label for="email">Email</label>
+        <label for="email" data-t="f_email">Email</label>
         <input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="200" required>
       </div>
       <div class="field">
-        <label for="phone">Telegram / WhatsApp number</label>
+        <label for="phone" data-t="f_phone">Telegram / WhatsApp number</label>
         <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" aria-describedby="phone-hint" required>
-        <p class="hint" id="phone-hint">With country code, like +597.</p>
+        <p class="hint" id="phone-hint" data-t="phoneHint">With country code, like +597.</p>
       </div>
     </div>
     <div class="field">
-      <label for="why">Why do you want to join?</label>
+      <label for="why" data-t="f_why">Why do you want to join?</label>
       <textarea id="why" name="why" rows="3" maxlength="3000" required></textarea>
     </div>
     <div class="field">
-      <label for="done">What have you done so far?</label>
+      <label for="done" data-t="f_done">What have you done so far?</label>
       <textarea id="done" name="done" rows="4" maxlength="3000" aria-describedby="done-hint" required></textarea>
-      <p class="hint" id="done-hint">Businesses, projects, deals, jobs. A link helps.</p>
+      <p class="hint" id="done-hint" data-t="doneHint">Businesses, projects, deals, jobs. A link helps.</p>
     </div>
     <div class="field">
-      <label for="bring">What value can you bring to the group?</label>
+      <label for="bring" data-t="f_bring">What value can you bring to the group?</label>
       <textarea id="bring" name="bring" rows="4" maxlength="3000" aria-describedby="bring-hint" required></textarea>
-      <p class="hint" id="bring-hint">Tell us why we should let you in: your skills, your network, your experience.</p>
+      <p class="hint" id="bring-hint" data-t="bringHint">Tell us why we should let you in: your skills, your network, your experience.</p>
     </div>
     <div class="field">
-      <label for="source">How did you find us?</label>
+      <label for="source" data-t="f_source">How did you find us?</label>
       <select id="source" name="source" required>
-        <option value="">Choose one</option>
-        <option>Someone invited me</option>
+        <option value="" data-t="optChoose">Choose one</option>
+        <option value="Someone invited me" data-t="optInvited">Someone invited me</option>
         <option>Facebook</option>
         <option>Instagram</option>
         <option>TikTok</option>
         <option>Snapchat</option>
-        <option>Somewhere else</option>
+        <option value="Somewhere else" data-t="optElsewhere">Somewhere else</option>
       </select>
     </div>
     <!-- Shown and required only when the answer above is "Someone invited me". main.js compares
-         that exact text, and so does api/apply.js. -->
+         that exact value, and so does api/apply.js. Option values stay English in both languages. -->
     <div class="pair" id="invite" hidden>
       <div class="field">
-        <label for="inviter">Who invited you?</label>
+        <label for="inviter" data-t="f_inviter">Who invited you?</label>
         <input id="inviter" name="inviter" maxlength="120" autocomplete="off" aria-describedby="inviter-hint" required>
-        <p class="hint" id="inviter-hint">First and last name.</p>
+        <p class="hint" id="inviter-hint" data-t="inviterHint">First and last name.</p>
       </div>
       <div class="field">
-        <label for="via">Where did you get the invite?</label>
+        <label for="via" data-t="f_via">Where did you get the invite?</label>
         <select id="via" name="via" required>
-          <option value="">Choose one</option>
+          <option value="" data-t="optChoose">Choose one</option>
           <option>Facebook</option>
           <option>Instagram</option>
           <option>TikTok</option>
           <option>Snapchat</option>
-          <option>WhatsApp or Telegram</option>
-          <option>In person</option>
-          <option>Somewhere else</option>
+          <option value="WhatsApp or Telegram" data-t="optApps">WhatsApp or Telegram</option>
+          <option value="In person" data-t="optPerson">In person</option>
+          <option value="Somewhere else" data-t="optElsewhere">Somewhere else</option>
         </select>
       </div>
     </div>
     <!-- Shown only for "Somewhere else". Optional. -->
     <div class="field" id="elsewhere" hidden>
-      <label for="detail">Where? <em>optional</em></label>
+      <label for="detail" data-t="f_detail">Where? <em>optional</em></label>
       <input id="detail" name="detail" maxlength="200" autocomplete="off">
     </div>
     <div class="field">
-      <label for="questions">Any questions for us? <em>optional</em></label>
+      <label for="questions" data-t="f_questions">Any questions for us? <em>optional</em></label>
       <textarea id="questions" name="questions" rows="2" maxlength="2000"></textarea>
     </div>
     <!-- Spam trap: invisible to people. Bots fill it in, and api/apply.js then sends nothing. -->
     <div class="trap" aria-hidden="true"><label for="company_site">Leave this empty</label><input id="company_site" name="company_site" tabindex="-1" autocomplete="off"></div>
     <!-- Required. When terms.html changes, change its version date too. -->
     <div class="field agree">
-      <div class="check"><input type="checkbox" id="terms" name="terms" value="yes" required><label for="terms">I’m 18 or older and I agree to the Terms of Service, including how my information is used.</label></div>
-      <a class="button ghost small" href="terms.html" target="_blank" rel="noopener">Read the Terms of Service</a>
+      <div class="check"><input type="checkbox" id="terms" name="terms" value="yes" required><label for="terms" data-t="agree">I’m 18 or older and I agree to the Terms of Service, including how my information is used.</label></div>
+      <a class="button ghost small" href="terms.html" target="_blank" rel="noopener" data-t="readTerms">Read the Terms of Service</a>
     </div>
     <p class="problem" id="problem" role="alert" hidden></p>
-    <button class="button" type="submit" id="send">Send application</button>
+    <button class="button" type="submit" id="send" data-t="send">Send application</button>
     <noscript><p class="problem">This form needs JavaScript. Please turn it on to apply.</p></noscript>
   </form>
 
   <!-- Replaces the form after sending. main.js sets the text. -->
   <div class="sent" id="sent" tabindex="-1" hidden>
-    <h3 id="sent-title">Your application is in.</h3>
-    <p id="sent-text">It’s being processed now. You’ll get a message on Telegram, WhatsApp or by email.</p>
-    <button class="button ghost" type="button" id="again" hidden>Back to the form</button>
+    <h3 id="sent-title" data-t="sentTitle">Your application is in.</h3>
+    <p id="sent-text" data-t="sentText">It’s being processed now. You’ll get a message on Telegram, WhatsApp or by email.</p>
+    <button class="button ghost" type="button" id="again" hidden data-t="again">Back to the form</button>
   </div>
 </section>
 
@@ -232,8 +239,8 @@
 <!-- FOOTER. Text sits inside the lower half of assets/network.svg. -->
 <footer>
   <p class="sign">The Surinam Inner Circle</p>
-  <p>Bridging Surinamese talent worldwide.<br>Established in 2026.</p>
-  <nav aria-label="Footer"><a href="#about">About</a><a href="#rules">How it works</a><a href="#join">How to join</a><a href="#apply">Apply</a><a href="terms.html">Terms of Service</a></nav>
+  <p data-t="footerLine">Bridging Surinamese talent worldwide.<br>Established in 2026.</p>
+  <nav aria-label="Footer" data-t-label="navFooter"><a href="#about" data-t="navAbout">About</a><a href="#rules" data-t="navRules">How it works</a><a href="#join" data-t="navJoin">How to join</a><a href="#apply" data-t="apply">Apply</a><a href="terms.html" data-t="termsLink">Terms of Service</a></nav>
   </footer>
 
 <!-- CHAT. The button bottom right opens a small box. The question goes to WhatsApp as a ready message;
@@ -242,18 +249,19 @@
      like 5978123456. Everyone can see it. While it's empty the real site hides the chat. -->
 <div class="chat" id="chat" data-number="" hidden>
   <section class="chat-box" id="chat-box" role="dialog" aria-labelledby="chat-title" hidden>
-    <h2 id="chat-title">Have a question?</h2>
-    <p id="chat-note">Type it here and send it to us on WhatsApp.</p>
-    <label for="chat-text">Your question</label>
+    <h2 id="chat-title" data-t="chatTitle">Have a question?</h2>
+    <p id="chat-note" data-t="chatNote">Type it here and send it to us on WhatsApp.</p>
+    <label for="chat-text" data-t="chatLabel">Your question</label>
     <textarea id="chat-text" rows="4" maxlength="1000"></textarea>
-    <a class="button" id="chat-send" target="_blank" rel="noopener">Open WhatsApp</a>
+    <a class="button" id="chat-send" target="_blank" rel="noopener" data-t="chatSend">Open WhatsApp</a>
   </section>
-  <button class="chat-button" id="chat-button" type="button" aria-expanded="false" aria-controls="chat-box" aria-label="Ask a question on WhatsApp">
+  <button class="chat-button" id="chat-button" type="button" aria-expanded="false" aria-controls="chat-box" aria-label="Ask a question on WhatsApp" data-t-label="chatOpen">
     <svg class="open" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 11.500a8 8 0 0 1-8.300 8 9 9 0 0 1-3.700-.8L3.500 20l1.500-4.300a7.700 7.700 0 0 1-1-4.200 8 8 0 0 1 8.200-8 8 8 0 0 1 8.300 8Z"/><path d="M8.500 10h7M8.500 13.500h4.500"/></svg>
     <svg class="shut" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
   </button>
 </div>
 
+<script src="lang.js"></script>
 <script src="main.js"></script>
 </body>
 </html>

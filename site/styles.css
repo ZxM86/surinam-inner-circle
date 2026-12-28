@@ -85,6 +85,10 @@ p { max-width: 62ch; text-wrap: pretty; }
 .top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 32px; height: var(--bar); padding-inline: var(--gutter); background: var(--black); border-bottom: 1px solid var(--silver-line); }
 .brand { display: flex; align-items: center; gap: 12px; margin-right: auto; min-height: 44px; color: var(--white); font: 400 1.15rem/1 var(--display); text-decoration: none; white-space: nowrap; }
 .brand img { width: 26px; height: auto; }
+.lang { display: flex; border: 1px solid var(--silver-line); border-radius: 6px; }
+.lang > * { display: grid; place-items: center; min-width: 42px; min-height: 42px; padding: 0 8px; border: 0; border-radius: 5px; background: none; color: var(--silver); font: 500 .95rem/1 var(--body); text-decoration: none; cursor: pointer; }
+.lang > *:hover { color: var(--white); }
+.lang > [aria-pressed="true"], .lang > [aria-current] { background: #29292e; color: var(--gold); font-weight: 700; }
 .top nav { display: flex; gap: 28px; }
 .top nav a { display: flex; align-items: center; min-height: 44px; color: var(--text); font: 450 1rem/1 var(--body); text-decoration: none; }
 .top nav a:hover { color: var(--gold); }
@@ -208,6 +212,11 @@ footer nav a:hover { color: var(--gold); }
   body:has(#form :is(input:not([type="checkbox"]), textarea, select):focus) .chat { display: none; }
 }
 @media (max-width: 560px) {
+  .top { gap: 10px; }
+  .top .button { padding-inline: 14px; }
+  .brand { gap: 9px; font-size: 1rem; }
+  /* One button on phones: it shows the language you can switch to. */
+  .lang > [aria-pressed="true"], .lang > [aria-current] { display: none; }
   .gains div { grid-template-columns: minmax(0, 1fr); }
   footer { --ring: 1060px; padding-bottom: 24px; }
   .sign { font-size: 1.3rem; }
@@ -222,10 +231,8 @@ footer nav a:hover { color: var(--gold); }
   .join h3 { margin: 0 0 6px; align-self: end; }
   form .button { justify-self: stretch; }
 }
+@media (max-width: 380px) { .brand span { display: none; } }
 @media (max-width: 360px) {
-  .top { gap: 10px; }
-  .top .button { padding-inline: 14px; }
-  .brand { font-size: .98rem; gap: 8px; }
   .inside { gap: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {

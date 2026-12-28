@@ -1,5 +1,6 @@
 /*
   Behaviour of the landing page. No libraries and no build step.
+  All visible text comes from index.html and lang.js, which loads first.
 
   1. Helpers
   2. Hero          draws the linked points on #links
@@ -69,6 +70,7 @@ function fit(canvas, changed) {
     if (still.matches) paint(Infinity);
     else if (start !== null) paint(performance.now() - start);
   });
+  document.addEventListener("lang", () => { measure(); if (still.matches) paint(Infinity); });
   document.fonts.ready.then(() => { measure(); if (still.matches) paint(Infinity); });
 
   // n points on a circle. Each one links to the point "step" places on (this forms the inner
@@ -238,19 +240,20 @@ function fit(canvas, changed) {
   const digits = (text) => text.replace(/\D/g, "");
   let requestId = null; // stays the same when someone retries, so the email arrives once
 
-  // One entry per required answer, in the order of the form. Empty string means it's fine.
+  // One entry per required answer, in the order of the form. Returns the key of a message in
+  // lang.js, or an empty string when the answer is fine.
   const checks = {
-    name: (v) => (v.length < 2 ? "Enter your name." : ""),
-    age: (v) => (!v ? "Enter your age." : !/^\d{1,3}$/.test(v) || v > 110 ? "Enter your age in numbers, like 27." : v < 18 ? "You need to be 18 or older to join." : ""),
-    email: (v) => (!v ? "Enter your email address." : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? "" : "This address looks incomplete. It should be like name@example.com."),
-    phone: (v) => (!v ? "Enter your Telegram or WhatsApp number." : !/^(\+|00)/.test(v) ? "Start with your country code, like +597." : !/^[+\d\s().-]+$/.test(v) || digits(v).length < 8 || digits(v).length > 17 ? "Check this number. It has too few or too many digits." : ""),
-    why: (v) => (v ? "" : "Tell us why you want to join. A few lines is enough."),
-    done: (v) => (v ? "" : "Tell us what you’ve done so far. A few lines is enough."),
-    bring: (v) => (v ? "" : "Tell us what value you can bring to the group."),
-    source: (v) => (v ? "" : "Choose how you found us."),
-    inviter: (v) => (!invited() || v.length > 1 ? "" : "Enter the name of the person who invited you."),
-    via: (v) => (!invited() || v ? "" : "Choose where you got the invite."),
-    terms: (v) => (v ? "" : "Agree to the Terms of Service to send your application."),
+    name: (v) => (v.length < 2 ? "needName" : ""),
+    age: (v) => (!v ? "needAge" : !/^\d{1,3}$/.test(v) || v > 110 ? "badAge" : v < 18 ? "tooYoung" : ""),
+    email: (v) => (!v ? "needEmail" : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? "" : "badEmail"),
+    phone: (v) => (!v ? "needPhone" : !/^(\+|00)/.test(v) ? "needCode" : !/^[+\d\s().-]+$/.test(v) || digits(v).length < 8 || digits(v).length > 17 ? "badPhone" : ""),
+    why: (v) => (v ? "" : "needWhy"),
+    done: (v) => (v ? "" : "needDone"),
+    bring: (v) => (v ? "" : "needBring"),
+    source: (v) => (v ? "" : "needSource"),
+    inviter: (v) => (!invited() || v.length > 1 ? "" : "needInviter"),
+    via: (v) => (!invited() || v ? "" : "needVia"),
+    terms: (v) => (v ? "" : "needTerms"),
   };
   const invited = () => value("source") === "Someone invited me";
 
@@ -269,7 +272,7 @@ function fit(canvas, changed) {
         note.id = `${id}-error`;
         (input.closest(".check") ?? input).after(note);
       }
-      note.textContent = message;
+      lang.say(note, message);
     }
     const ids = [message && `${id}-error`, field(`${id}-hint`) && `${id}-hint`].filter(Boolean);
     if (ids.length) input.setAttribute("aria-describedby", ids.join(" "));
@@ -292,8 +295,8 @@ function fit(canvas, changed) {
 
   // Swaps the form for the confirmation. back = true adds a button to return (preview only).
   function finish(title, text, back) {
-    field("sent-title").textContent = title;
-    field("sent-text").textContent = text;
+    lang.say(field("sent-title"), title);
+    lang.say(field("sent-text"), text);
     field("again").hidden = !back;
     form.hidden = true;
     sent.hidden = false;
@@ -319,7 +322,7 @@ function fit(canvas, changed) {
     if (first) return first.focus();
 
     if (preview) {
-      return finish("This is what an applicant sees next.", "You’re looking at the preview, so nothing was sent. On the real site this reads: your application is in, it’s being processed, and you’ll get a message on Telegram, WhatsApp or by email.", true);
+      return finish("previewTitle", "previewText", true);
     }
 
     const data = Object.fromEntries([...new FormData(form)].map(([key, text]) => [key, text.trim()]));
@@ -327,29 +330,29 @@ function fit(canvas, changed) {
     if (field("elsewhere").hidden) data.detail = "";
     requestId ??= crypto.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`;
     send.disabled = true;
-    send.textContent = "Sending…";
+    lang.say(send, "sending");
     try {
       const response = await fetch(form.action, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, requestId }),
+        body: JSON.stringify({ ...data, language: lang.now === "nl" ? "Dutch" : "English", requestId }),
       });
       const result = await response.json().catch(() => ({}));
       // The server checks everything again. 422 means it found a problem in these fields.
       if (response.status === 422 && result.fields) {
-        Object.entries(result.fields).forEach(([id, message]) => field(id) && showError(id, message));
+        Object.keys(result.fields).forEach((id) => field(id) && showError(id, checks[id]?.(value(id)) || "checkAnswer"));
         field(Object.keys(result.fields)[0])?.focus();
         return;
       }
       if (!response.ok) throw new Error(String(response.status));
       form.reset();
-      finish("Your application is in.", "It’s being processed now. You’ll get a message on Telegram, WhatsApp or by email.", false);
+      finish("sentTitle", "sentText", false);
     } catch {
-      problem.textContent = "Your application didn’t go through. Your answers are still here: check your connection and send it again.";
+      lang.say(problem, "notSent");
       problem.hidden = false;
     } finally {
       send.disabled = false;
-      send.textContent = "Send application";
+      lang.say(send, "send");
     }
   });
 
@@ -370,27 +373,28 @@ function fit(canvas, changed) {
   // The link is real, so it opens the app on a phone and WhatsApp Web on a computer.
   function link() {
     if (!number) return;
-    const question = text.value.trim() || "Hi, I have a question about The Surinam Inner Circle.";
+    const question = text.value.trim() || lang.get("chatDefault");
     send.href = `https://wa.me/${number}?text=${encodeURIComponent(question)}`;
   }
 
   function toggle(open) {
     box.hidden = !open;
     button.setAttribute("aria-expanded", String(open));
-    button.setAttribute("aria-label", open ? "Close the chat" : "Ask a question on WhatsApp");
+    lang.label(button, open ? "chatClose" : "chatOpen");
     (open ? text : button).focus();
   }
 
-  if (!number) $("#chat-note").textContent = "This is a preview. Questions can’t be sent yet, because the WhatsApp number isn’t set.";
+  if (!number) lang.say($("#chat-note"), "chatPreview");
   chat.hidden = !number && !preview;
   text.addEventListener("input", link);
+  document.addEventListener("lang", link);
   button.addEventListener("click", () => toggle(box.hidden));
   chat.addEventListener("keydown", ({ key }) => { if (key === "Escape" && !box.hidden) toggle(false); });
   document.addEventListener("pointerdown", ({ target }) => {
     if (!box.hidden && !chat.contains(target) && !text.value.trim()) {
       box.hidden = true;
       button.setAttribute("aria-expanded", "false");
-      button.setAttribute("aria-label", "Ask a question on WhatsApp");
+      lang.label(button, "chatOpen");
     }
   });
   link();

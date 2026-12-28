@@ -5,7 +5,7 @@ import { POST } from "./apply.js";
 const good = {
   name: "Test Applicant", age: "27", email: "test@example.com", phone: "+597 812 3456",
   why: "Meet partners", done: "Built <b>a shop</b>", bring: "Ten years in retail",
-  source: "Instagram", inviter: "", via: "", detail: "", questions: "", terms: "yes", requestId: "abcd-1234-efgh",
+  source: "Instagram", inviter: "", via: "", detail: "", questions: "", language: "Dutch", terms: "yes", requestId: "abcd-1234-efgh",
 };
 const send = (body) => POST(new Request("http://localhost/api/apply", { method: "POST", body: JSON.stringify(body) }));
 const realFetch = globalThis.fetch, realError = console.error;

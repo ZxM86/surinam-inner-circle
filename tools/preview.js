@@ -16,7 +16,7 @@ const page = (await readFile(new URL("index.html", from), "utf8"))
   .replace("</title>", `</title>\n<meta name="claude:search" content="${about}">`)
   .replace(/<meta property="og:image".*\n/, site ? `<meta property="og:image" content="${site}/assets/og.png">\n` : "")
   .replace('<link rel="icon"', '<meta name="robots" content="noindex">\n<link rel="icon"')
-  .replace(/(A few honest lines per question is enough\.<\/p>)/, '$1\n    <p class="hint">This is a preview. The form doesn’t send anything yet.</p>')
+  .replace(/(A few honest lines per question is enough\.<\/p>)/, '$1\n    <p class="hint" data-t="previewNote">This is a preview. The form doesn’t send anything yet.</p>')
   .replaceAll('href="terms.html"', site ? 'href="terms.html"' : 'href="https://zxm86.github.io/surinam-inner-circle/terms.html" target="_blank" rel="noopener"')
   .replace('rel="noopener" target="_blank" rel="noopener"', 'rel="noopener"')
   .replace("</body>", `${keep.trim()}\n</body>`);

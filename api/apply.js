@@ -21,6 +21,7 @@ const FIELDS = {
   via: { label: "Got the invite through", max: 60, optional: true },
   detail: { label: "Found us at", max: 200, optional: true },
   questions: { label: "Questions for us", max: 2000, optional: true },
+  language: { label: "Language they used", max: 20, optional: true },
   terms: { label: "Agreed to the Terms of Service", max: 3, message: "Agree to the Terms of Service to send your application." },
 };
 
