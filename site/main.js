@@ -108,17 +108,6 @@ const still = matchMedia("(prefers-reduced-motion: reduce)");
   still.addEventListener("change", queue);
 }
 
-/* ---------- Pointing at a role lifts its card ---------- */
-
-{
-  const cards = document.querySelectorAll(".hand img");
-  const lift = (name) => cards.forEach((card) => card.classList.toggle("up", card.classList.contains(name)));
-  document.querySelectorAll(".seats li").forEach((item) => {
-    item.addEventListener("pointerenter", () => lift(item.dataset.card));
-    item.addEventListener("pointerleave", () => lift(""));
-  });
-}
-
 /* ---------- Application form ---------- */
 
 {
