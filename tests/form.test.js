@@ -111,6 +111,20 @@ for (const [code, text] of Object.entries(TEXTS)) {
   });
 }
 
+test("the page and the function agree on names", async () => {
+  const page = openPage({ fetch: replies(502) });
+  for (const [name, fine] of [["Ann Lee", true], ["Li", true], ["李娜", true], ["Ünal-2", true], ["A", false], ["12", false], ["+597 812 3456", false], ["--", false], ["😀😀", false]]) {
+    const typed = { ...answers, name, source: invited.source, inviter: name, via: invited.via };
+    page.fill(typed);
+    await page.submit();
+    assert.deepEqual(page.errors(), fine ? [] : ["name", "inviter"], name);
+    const answer = await (await POST(request({ ...good, ...typed }))).json();
+    assert.deepEqual(Object.keys(answer.fields ?? {}), page.errors(), name);
+  }
+  assert.equal(page.text("name-error"), "Enter your name.");
+  assert.equal(page.text("inviter-error"), "Enter the name of the person who invited you.");
+});
+
 test("follow-up answers are only sent when they belong to the choice", async () => {
   const page = openPage({ fetch: online });
   page.fill({ ...answers, source: "Someone invited me" });

@@ -237,6 +237,8 @@ function fit(canvas, changed) {
   const preview = document.documentElement.hasAttribute("data-preview");
   const field = (id) => document.getElementById(id);
   const value = (id) => (field(id).type === "checkbox" ? (field(id).checked ? "yes" : "") : field(id).value.trim());
+  // A name has at least one letter, in any alphabet. Keep it the same as isName() in lib/fields.js.
+  const isName = (text) => text.length > 1 && /\p{L}/u.test(text);
   // A whole international number. Keep it the same as phoneNumber() in lib/fields.js, which explains it.
   const isPhone = (text) => /^(597\d{6,7}|(?!597)[1-9]\d{7,14})$/.test(text.replace("(0)", "").replace(/\D/g, "").replace(/^00/, "").replace(/^(31|32|33|44|49|594|597)0/, "$1"));
   let requestId = null; // the same for every try from this page, so a corrected application keeps its number
@@ -245,7 +247,7 @@ function fit(canvas, changed) {
   // One entry per required answer, in the order of the form. Returns the key of a message in
   // lang.js, or an empty string when the answer is fine.
   const checks = {
-    name: (v) => (v.length < 2 ? "needName" : ""),
+    name: (v) => (isName(v) ? "" : "needName"),
     age: (v) => (!v ? "needAge" : !/^\d{1,3}$/.test(v) || v > 110 ? "badAge" : v < 18 ? "tooYoung" : ""),
     email: (v) => (!v ? "needEmail" : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? "" : "badEmail"),
     phone: (v) => (!v ? "needPhone" : !/^(\+|00)/.test(v) ? "needCode" : !/^[+\d\s().-]+$/.test(v) || !isPhone(v) ? "badPhone" : ""),
@@ -253,7 +255,7 @@ function fit(canvas, changed) {
     done: (v) => (v ? "" : "needDone"),
     bring: (v) => (v ? "" : "needBring"),
     source: (v) => (v ? "" : "needSource"),
-    inviter: (v) => (!invited() || v.length > 1 ? "" : "needInviter"),
+    inviter: (v) => (!invited() || isName(v) ? "" : "needInviter"),
     via: (v) => (!invited() || v ? "" : "needVia"),
     terms: (v) => (v ? "" : "needTerms"),
   };
