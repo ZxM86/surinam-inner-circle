@@ -239,6 +239,13 @@ function fit(canvas, changed) {
   const value = (id) => (field(id).type === "checkbox" ? (field(id).checked ? "yes" : "") : field(id).value.trim());
   // A whole international number. Keep it the same as phoneNumber() in lib/fields.js, which explains it.
   const isPhone = (text) => /^(597\d{6,7}|(?!597)[1-9]\d{7,14})$/.test(text.replace("(0)", "").replace(/\D/g, "").replace(/^00/, "").replace(/^(31|32|33|44|49|594|597)0/, "$1"));
+  // The platforms with a field, and the address their profile links have. Keep profile checks the same
+  // as profileLink() in lib/fields.js, which explains them.
+  const SOCIALS = { linkedin: "linkedin.com", instagram: "instagram.com", facebook: "facebook.com|fb.com", tiktok: "tiktok.com", snapchat: "snapchat.com", x: "x.com|twitter.com", youtube: "youtube.com|youtu.be", website: "" };
+  const chosen = (id) => field(`use_${id}`).checked;
+  const isWebsite = (text) => /^(https?:\/\/)?([a-z\d-]+\.)+[a-z][a-z\d-]*[a-z\d](:\d+)?([/?#]\S*)?$/i.test(text);
+  const isProfile = (id, text) => id !== "website" && !new RegExp(`(^|\\.)(${SOCIALS[id]})$`, "i").test(text) && /^@?[\p{L}\p{N}._-]{2,100}$/u.test(text)
+    || isWebsite(text) && new RegExp(`^(https?://)?([a-z\\d-]+\\.)*(${SOCIALS[id] || "[a-z\\d.-]+"})${id === "website" ? "" : "/[^/?#\\s]"}`, "i").test(text);
   let requestId = null; // the same for every try from this page, so a corrected application keeps its number
   let lastAnswers = "", firstTried = ""; // the same answers keep the same time, so a retry arrives once
 
@@ -249,6 +256,7 @@ function fit(canvas, changed) {
     age: (v) => (!v ? "needAge" : !/^\d{1,3}$/.test(v) || v > 110 ? "badAge" : v < 18 ? "tooYoung" : ""),
     email: (v) => (!v ? "needEmail" : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? "" : "badEmail"),
     phone: (v) => (!v ? "needPhone" : !/^(\+|00)/.test(v) ? "needCode" : !/^[+\d\s().-]+$/.test(v) || !isPhone(v) ? "badPhone" : ""),
+    ...Object.fromEntries(Object.keys(SOCIALS).map((id) => [id, (v) => (!chosen(id) || !v || isProfile(id, v) ? "" : id === "website" ? "badWebsite" : "badProfile")])),
     why: (v) => (v ? "" : "needWhy"),
     done: (v) => (v ? "" : "needDone"),
     bring: (v) => (v ? "" : "needBring"),
@@ -285,11 +293,18 @@ function fit(canvas, changed) {
   function askMore() {
     field("invite").hidden = !invited();
     field("elsewhere").hidden = value("source") !== "Somewhere else";
+    const open = Object.keys(SOCIALS).filter(chosen);
+    Object.keys(SOCIALS).forEach((id) => { field(`social_${id}`).hidden = !open.includes(id); });
+    field("social-fields").hidden = !open.length;
   }
 
   form.addEventListener("input", ({ target }) => {
     if (target.getAttribute("aria-invalid")) showError(target.id, checks[target.id]?.(value(target.id)));
     askMore();
+  });
+  // Someone who taps a platform wants to type next. A script that restores the form doesn't.
+  form.addEventListener("change", ({ target, isTrusted }) => {
+    if (isTrusted && target.dataset.social && target.checked) field(target.dataset.social).focus();
   });
   form.addEventListener("focusout", ({ target }) => {
     if (checks[target.id] && value(target.id)) showError(target.id, checks[target.id](value(target.id)));
@@ -331,6 +346,7 @@ function fit(canvas, changed) {
     const data = Object.fromEntries([...new FormData(form)].map(([key, text]) => [key, text.trim()]));
     if (!invited()) data.inviter = data.via = "";
     if (field("elsewhere").hidden) data.detail = "";
+    Object.keys(SOCIALS).forEach((id) => { if (!chosen(id)) data[id] = ""; });
     requestId ??= crypto.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`;
     const answers = { ...data, language: lang.now === "nl" ? "Dutch" : "English", requestId };
     if (lastAnswers !== JSON.stringify(answers)) {
@@ -357,6 +373,7 @@ function fit(canvas, changed) {
 
     if (result.ok) {
       form.reset();
+      askMore();
       requestId = null;
       field("reference").textContent = result.reference;
       field("sent-reference").hidden = false;

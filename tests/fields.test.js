@@ -1,7 +1,7 @@
 // The rules for every answer.
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { FIELDS, phoneNumber, validate } from "../lib/fields.js";
+import { FIELDS, phoneNumber, validate, profileLink } from "../lib/fields.js";
 import { good, invited } from "./helpers.js";
 
 const wrong = (body) => Object.keys(validate(body).errors);
@@ -95,6 +95,26 @@ test("only known fields come out, whatever goes in", () => {
   const { values } = validate(JSON.parse(`{"__proto__":{"admin":true},"constructor":"x","isAdmin":"yes","name":"Ann Lee"}`));
   assert.deepEqual(Object.keys(values), Object.keys(FIELDS));
   assert.equal(values.admin, undefined);
+});
+
+test("a username or a link becomes the link to that profile", () => {
+  for (const [key, typed, link] of [
+    ["linkedin", "test-person", "https://www.linkedin.com/in/test-person"], ["linkedin", "https://nl.linkedin.com/in/test-person/?utm_source=share", "https://nl.linkedin.com/in/test-person/"],
+    ["linkedin", "linkedin.com/company/a-shop", "https://linkedin.com/company/a-shop"], ["instagram", "@test.person_1", "https://www.instagram.com/test.person_1"],
+    ["instagram", "http://instagram.com/test?igsh=abc", "https://instagram.com/test"], ["facebook", "https://www.facebook.com/profile.php?id=1000&ref=x", "https://www.facebook.com/profile.php?id=1000"],
+    ["tiktok", "@test", "https://www.tiktok.com/@test"], ["snapchat", "test", "https://www.snapchat.com/add/test"], ["x", "https://twitter.com/test", "https://twitter.com/test"],
+    ["youtube", "test", "https://www.youtube.com/@test"], ["website", "example.com", "https://example.com/"], ["website", "http://shop.example.com/a?b=c", "http://shop.example.com/a?b=c"],
+  ]) assert.equal(profileLink(key, typed), link);
+});
+test("a link that goes somewhere else is refused", () => {
+  for (const [key, typed] of [
+    ["linkedin", "https://evil.example/in/test"], ["linkedin", "https://linkedin.com.evil.example/in/test"], ["linkedin", "https://evil-linkedin.com/in/test"], ["linkedin", "https://linkedin.com@evil.example/in/x"],
+    ["instagram", "instagram.com"], ["instagram", "https://instagram.com/"], ["instagram", "Test Person"], ["instagram", "javascript:alert(1)"], ["facebook", "https://facebook.com//evil.example"],
+    ["x", "a"], ["website", "javascript:alert(1)"], ["website", "nothing"], ["website", "a site.com"], ["website", "ftp://example.com"],
+  ]) {
+    assert.equal(profileLink(key, typed), "", typed);
+    assert.deepEqual(Object.keys(validate({ ...good, [key]: typed }).errors), [key]);
+  }
 });
 
 test("invisible characters are taken out, and ordinary writing stays", () => {
