@@ -75,6 +75,12 @@ test("the email names the version of the Terms that is online, and both language
 
 /* ---------- What goes online ---------- */
 
+test("the share image is small enough for WhatsApp and has the size that the page says", () => {
+  const image = readFileSync(new URL("./site/assets/og.png", import.meta.url));
+  assert.ok(image.length < 300_000, `${image.length} bytes`);
+  const says = (name) => Number(page.match(new RegExp(`og:image:${name}" content="(\\d+)"`))?.[1]);
+  assert.deepEqual([says("width"), says("height")], [image.readUInt32BE(16), image.readUInt32BE(20)]);
+});
 test("the spam trap has no name that a browser fills in by itself", () => {
   const trap = page.match(/<div class="trap"[\s\S]*?<\/div>/)[0];
   assert.match(trap, /name="leave_empty" tabindex="-1" autocomplete="off"/);
