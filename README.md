@@ -52,6 +52,19 @@ Another host works too. `api/apply.js` exports a standard `POST(request)` that r
 - Spam protection is a hidden field. If bots get through, add Cloudflare Turnstile or a rate limit on `/api/apply`.
 - The Resend key belongs in environment variables, never in this repository.
 
+## Working on it together
+
+- Pull before you start. `main` goes straight to GitHub Pages, so use a branch and a pull request for anything you want reviewed first.
+- Make one commit per change and say why in the message. That is what makes going back easy.
+- Run `npm test` after every change to the form or `api/apply.js`.
+- The comment above the form in `site/index.html` lists the four places to change for a new question.
+
+### Still open
+
+- The real form isn't connected. It needs a domain, hosting and the settings under "Put it online".
+- The Terms need a public contact address and a legal review. The organisers also have to agree to what the Terms promise: 18 or older, 14 days to object, applications deleted within 6 months.
+- The client still has to confirm the name ("The Surinam Inner Circle" or "Suriname Inner Circle") and whether the spade stays as the logo.
+
 ## Going back
 
 Every step is its own commit. `git log --oneline` lists them, and `git revert <commit>` undoes one without losing the rest.

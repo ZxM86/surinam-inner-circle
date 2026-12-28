@@ -1,3 +1,14 @@
+/*
+  Behaviour of the landing page. No libraries and no build step.
+
+  1. Helpers
+  2. Hero          draws the linked points on #links
+  3. About         clears the noise on #field while you scroll
+  4. Application   checks the form and sends it to /api/apply
+
+  Each part is in its own { } block, so its names stay out of the others.
+  People who ask for reduced motion get still pictures: check "still.matches" before you animate.
+*/
 "use strict";
 
 const $ = (selector) => document.querySelector(selector);
@@ -32,6 +43,7 @@ function fit(canvas, changed) {
   let width = 0, height = 0, start = null, running = false, seen = true;
   let room = 0; // the inner circle is at least this big, so that no text touches a line
 
+  // Finds the corner of the hero text that is furthest from the middle.
   function measure() {
     const box = canvas.getBoundingClientRect();
     const cx = box.left + box.width / 2, cy = box.top + box.height / 2;
@@ -58,6 +70,9 @@ function fit(canvas, changed) {
   });
   document.fonts.ready.then(() => { measure(); if (still.matches) paint(Infinity); });
 
+  // n points on a circle. Each one links to the point "step" places on (this forms the inner
+  // circle) and to the one "inner" places on (the fainter outer band).
+  // The inner circle has a radius of: radius * cos(step / n * PI).
   function shape() {
     // A wide screen shows the points at its sides, a phone shows them above and below.
     const wide = width > height * 1.05;
@@ -67,6 +82,7 @@ function fit(canvas, changed) {
     return { n, step, inner: wide ? 17 : 10, radius: Math.max(radius, room / Math.cos((step / n) * Math.PI)) };
   }
 
+  // Draws one frame. time = milliseconds since the start, Infinity = the finished picture.
   function paint(time) {
     const { n, step, inner, radius } = shape();
     const cx = width / 2, cy = height / 2;
@@ -157,6 +173,7 @@ function fit(canvas, changed) {
     ctx.globalAlpha = 1;
   }
 
+  // progress 0 = all noise, 1 = twelve connected points.
   function draw(progress) {
     drawn = progress;
     ctx.clearRect(0, 0, width, height);
@@ -213,11 +230,12 @@ function fit(canvas, changed) {
   const problem = $("#problem");
   const send = $("#send");
   const sent = $("#sent");
+  // tools/preview.js puts data-preview on <html>. The form then shows every step but sends nothing.
   const preview = document.documentElement.hasAttribute("data-preview");
   const field = (id) => document.getElementById(id);
   const value = (id) => (field(id).type === "checkbox" ? (field(id).checked ? "yes" : "") : field(id).value.trim());
   const digits = (text) => text.replace(/\D/g, "");
-  let requestId = null;
+  let requestId = null; // stays the same when someone retries, so the email arrives once
 
   // One entry per required answer, in the order of the form. Empty string means it's fine.
   const checks = {
@@ -235,6 +253,7 @@ function fit(canvas, changed) {
   };
   const invited = () => value("source") === "Someone invited me";
 
+  // Shows a message under a field, or removes it when the message is empty.
   function showError(id, message) {
     const input = field(id);
     let note = field(`${id}-error`);
@@ -256,6 +275,7 @@ function fit(canvas, changed) {
     else input.removeAttribute("aria-describedby");
   }
 
+  // Shows the follow-up questions that belong to the chosen source.
   function askMore() {
     field("invite").hidden = !invited();
     field("elsewhere").hidden = value("source") !== "Somewhere else";
@@ -269,6 +289,7 @@ function fit(canvas, changed) {
     if (checks[target.id] && value(target.id)) showError(target.id, checks[target.id](value(target.id)));
   });
 
+  // Swaps the form for the confirmation. back = true adds a button to return (preview only).
   function finish(title, text, back) {
     field("sent-title").textContent = title;
     field("sent-text").textContent = text;
@@ -313,6 +334,7 @@ function fit(canvas, changed) {
         body: JSON.stringify({ ...data, requestId }),
       });
       const result = await response.json().catch(() => ({}));
+      // The server checks everything again. 422 means it found a problem in these fields.
       if (response.status === 422 && result.fields) {
         Object.entries(result.fields).forEach(([id, message]) => field(id) && showError(id, message));
         field(Object.keys(result.fields)[0])?.focus();

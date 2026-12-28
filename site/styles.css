@@ -1,5 +1,11 @@
 /* The Surinam Inner Circle
-   Colours and type live here. See DESIGN.md for how they are used. */
+   Colours and type live here. See DESIGN.md for how they are used.
+
+   Order: tokens, base, buttons, dividers, texture, then the page from top to bottom,
+   the Terms page, and the smaller screens at the end.
+   Breakpoints: 1100 texture, 1000 menu, 860 one column, 560 phone, 360 small phone.
+
+   --side is the space left and right of the content. Use it for full-width sections. */
 
 @font-face { font-family: "Marcellus"; src: url("assets/fonts/marcellus.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Sofia Sans"; src: url("assets/fonts/sofia-sans.woff2") format("woff2"); font-weight: 1 1000; font-display: swap; }

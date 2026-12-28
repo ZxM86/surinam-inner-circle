@@ -1,4 +1,12 @@
 <!DOCTYPE html>
+<!--
+  The Surinam Inner Circle: landing page and application form.
+  Start with README.md. DESIGN.md has the rules for the look, PRODUCT.md what the site is for.
+
+  Styling is in styles.css, behaviour in main.js, sending the email in api/apply.js.
+  Section order: hero, about, rules, join, apply, footer. The menu links to the section ids.
+  Use curly apostrophes in visible text. Avoid casino words (table, seat, dealt) and ranks.
+-->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -30,6 +38,8 @@
 
 <main id="main">
 
+<!-- HERO. main.js draws the linked points on #links and keeps the inner circle
+     big enough for the text in .inside, so you can change the text freely. -->
 <section class="hero" id="start">
   <canvas class="links" id="links" aria-hidden="true"></canvas>
   <div class="inside">
@@ -42,6 +52,8 @@
 
 <div class="rule" aria-hidden="true"></div>
 
+<!-- ABOUT. What the group is and what members get from it.
+     The dots on #field clear away as you scroll; main.js draws them. -->
 <section class="noise" id="about">
   <div class="words">
     <h2>There’s a lot of noise out there.</h2>
@@ -59,6 +71,7 @@
 
 <div class="rule" aria-hidden="true"></div>
 
+<!-- RULES. What members put in. Keep this section on the plain background. -->
 <section class="rules" id="rules">
   <h2>How the network works</h2>
   <p class="lead">This is a network group: you get out what everyone puts in. There are no ranks. Every member has the same place in the circle.</p>
@@ -74,6 +87,8 @@
 
 <div class="rule" aria-hidden="true"></div>
 
+<!-- JOIN. Three steps. The gold point is the applicant: outside, on the way, connected.
+     Pictures come from tools/build_network.py. -->
 <section class="join" id="join">
   <h2>How you get in</h2>
   <ol>
@@ -94,6 +109,13 @@
 
 <div class="rule" aria-hidden="true"></div>
 
+<!-- APPLY. To add, rename or remove a question, change all four places:
+     1. the field here (label "for", id and name must match)
+     2. "checks" in main.js (required fields only)
+     3. FIELDS in api/apply.js (also decides the order in the email)
+     4. "good" in api/apply.test.js, then run: npm test
+     tools/preview.js looks for the sentence "A few honest lines per question is enough."
+     and adds the preview note after it. -->
 <section class="apply" id="apply">
   <div class="intro">
     <h2>Apply to join</h2>
@@ -149,6 +171,8 @@
         <option>Somewhere else</option>
       </select>
     </div>
+    <!-- Shown and required only when the answer above is "Someone invited me". main.js compares
+         that exact text, and so does api/apply.js. -->
     <div class="pair" id="invite" hidden>
       <div class="field">
         <label for="inviter">Who invited you?</label>
@@ -169,6 +193,7 @@
         </select>
       </div>
     </div>
+    <!-- Shown only for "Somewhere else". Optional. -->
     <div class="field" id="elsewhere" hidden>
       <label for="detail">Where? <em>optional</em></label>
       <input id="detail" name="detail" maxlength="200" autocomplete="off">
@@ -177,7 +202,9 @@
       <label for="questions">Any questions for us? <em>optional</em></label>
       <textarea id="questions" name="questions" rows="2" maxlength="2000"></textarea>
     </div>
+    <!-- Spam trap: invisible to people. Bots fill it in, and api/apply.js then sends nothing. -->
     <div class="trap" aria-hidden="true"><label for="company_site">Leave this empty</label><input id="company_site" name="company_site" tabindex="-1" autocomplete="off"></div>
+    <!-- Required. When terms.html changes, change its version date too. -->
     <div class="field agree">
       <div class="check"><input type="checkbox" id="terms" name="terms" value="yes" required><label for="terms">I’m 18 or older and I agree to the Terms of Service, including how my information is used.</label></div>
       <a class="button ghost small" href="terms.html" target="_blank" rel="noopener">Read the Terms of Service</a>
@@ -187,6 +214,7 @@
     <noscript><p class="problem">This form needs JavaScript. Please turn it on to apply.</p></noscript>
   </form>
 
+  <!-- Replaces the form after sending. main.js sets the text. -->
   <div class="sent" id="sent" tabindex="-1" hidden>
     <h3 id="sent-title">Your application is in.</h3>
     <p id="sent-text">It’s being processed now. We’ll contact you on WhatsApp or by email.</p>
@@ -198,6 +226,7 @@
 
 </main>
 
+<!-- FOOTER. Text sits inside the lower half of assets/network.svg. -->
 <footer>
   <p class="sign">The Surinam Inner Circle</p>
   <p>Bridging Surinamese talent worldwide.<br>Established in 2026.</p>

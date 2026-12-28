@@ -1,5 +1,12 @@
 // Receives an application from the form and emails it to the organisers through Resend.
 // Settings come from environment variables, see .env.example.
+//
+// Answers with JSON: 200 sent, 400 not JSON, 413 too large, 422 a problem per field in "fields",
+// 502 Resend failed, 503 settings missing. main.js shows the applicant what went wrong.
+// GitHub Pages can't run this file. Vercel does so by itself because it is in /api.
+
+// Every form field, in the order of the email. "optional" fields may stay empty.
+// The checks in site/main.js are for convenience; the ones here decide.
 
 const FIELDS = {
   name: { label: "Name", max: 120, message: "Enter your name." },
@@ -23,6 +30,7 @@ const json = (status, body) => new Response(JSON.stringify(body), {
 const escape = (text) => text.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const oneLine = (text) => text.replace(/[\r\n\t]+/g, " ");
 
+// Returns the trimmed answers, plus an error message for every field that has a problem.
 export function validate(body) {
   const values = {}, errors = {};
   for (const [key, rule] of Object.entries(FIELDS)) {
@@ -44,6 +52,7 @@ export function validate(body) {
   return { values, errors };
 }
 
+// Builds the email. Everything an applicant typed goes through escape() before it enters the HTML.
 export function compose(values) {
   const number = values.whatsapp.replace(/\D/g, "").replace(/^00/, "");
   const rows = Object.entries(FIELDS).filter(([key]) => values[key]).map(([key, { label }]) => [label, values[key]]);
