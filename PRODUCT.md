@@ -24,13 +24,15 @@ For people with Surinamese roots, wherever they live. By invitation and applicat
 Application form, then an e-mail to the organisers, then a manual check that the details are right, then the applicant's number is added to the Telegram group.
 
 ## Capabilities and Constraints
-- Form: name, email, WhatsApp number, what they have done so far, goals, what they hope to achieve in the group, how they found us, other questions (optional).
+- Form: name, age (18 or older), email, WhatsApp number, what they have done so far, goals, what they hope to achieve in the group, how they found us, other questions (optional). Invited applicants must name who invited them and where. Everyone agrees to the Terms of Service.
+- The network has no hierarchy. Never suggest ranks.
 - English only.
 - Open: hard admission requirements, domain name, membership cost (none stated, so the site doesn't mention one).
 
 ## Brand Commitments
 - Name: The Surinam Inner Circle (the country is spelled Suriname). A later brief wrote "Suriname Inner Circle (SIC)": to be confirmed.
-- Dark patterned background, gold and white text, silver or grey dividers.
+- Exclusive network, not a poker club.
+- Dark background, gold and white text, silver or grey dividers.
 - Logo: concept 4, traditional court cards, without text. Red is replaced by gold.
 
 ## Evidence on Hand

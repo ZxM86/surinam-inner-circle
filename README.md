@@ -19,10 +19,12 @@ Copy `.env.example` to `.env` to send real email while testing. Without it the f
 | - | - |
 | `site/index.html` | All text and the form |
 | `site/styles.css` | All styling. Colours and fonts are at the top |
-| `site/main.js` | Ring, noise field and form |
+| `site/main.js` | Network drawings and form |
 | `api/apply.js` | Checks an application and emails it through Resend |
-| `brand/original/` | The red logo as delivered |
-| `tools/build_logo.py` | Makes the gold cards from the original. Two constants set the colours |
+| `site/terms.html` | Terms of Service. Change its version date with every edit |
+| `tools/build_network.py` | Draws the network pictures |
+| `brand/` | The original red logo and the gold versions |
+| `tools/build_logo.py` | Makes the gold versions. Two constants set the colours |
 | `PRODUCT.md`, `DESIGN.md` | What the site is for, and the rules behind the look |
 
 ## Show it on GitHub Pages
