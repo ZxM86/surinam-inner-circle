@@ -4,7 +4,7 @@ import { POST } from "./apply.js";
 
 const good = {
   name: "Test Applicant", age: "27", email: "test@example.com", whatsapp: "+597 812 3456",
-  done: "Built <b>a shop</b>", goals: "Open a second one", hope: "Meet partners",
+  why: "Meet partners", done: "Built <b>a shop</b>", bring: "Ten years in retail",
   source: "Instagram", inviter: "", via: "", detail: "", questions: "", terms: "yes", requestId: "abcd-1234-efgh",
 };
 const send = (body) => POST(new Request("http://localhost/api/apply", { method: "POST", body: JSON.stringify(body) }));
