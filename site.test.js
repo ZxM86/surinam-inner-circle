@@ -1,7 +1,9 @@
-// Checks that both languages are complete. Run with: npm test
+// Checks that both languages are complete, and that the page, the function and the settings agree.
+// Run with: npm test
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
+import { FIELDS, TERMS_VERSION } from "./lib/fields.js";
 
 const read = (name) => readFileSync(new URL(`./site/${name}`, import.meta.url), "utf8");
 const page = read("index.html").replace(/<!--[\s\S]*?-->/g, ""), script = read("main.js");
@@ -24,4 +26,61 @@ test("Dutch has no leftovers that the page doesn't use", () => {
 test("both Terms pages have the same sections", () => {
   const ids = (name) => [...read(name).matchAll(/<li id="(\w+)"/g)].map((m) => m[1]);
   assert.deepEqual(ids("terms-nl.html"), ids("terms.html"));
+});
+
+/* ---------- The page and lib/fields.js ---------- */
+
+const attributes = (id) => page.match(new RegExp(`<(?:input|textarea|select)[^>]* id="${id}"[^>]*>`))?.[0] ?? "";
+const onServer = Object.entries(FIELDS).filter(([key]) => key !== "language"); // main.js adds the language
+
+test("the form asks exactly the questions that the function checks", () => {
+  const asked = [...page.matchAll(/<(?:input|textarea|select)[^>]* id="(\w+)" name="(\w+)"/g)];
+  for (const [, id, name] of asked) assert.equal(id, name);
+  assert.deepEqual(asked.map((m) => m[1]).filter((name) => name !== "leave_empty").sort(), onServer.map(([key]) => key).sort());
+});
+test("required answers and maximum lengths are the same on both sides", () => {
+  for (const [key, rule] of onServer) {
+    assert.equal(/ required/.test(attributes(key)), !rule.optional, `required: ${key}`);
+    if (rule.max) assert.equal(Number(attributes(key).match(/maxlength="(\d+)"/)?.[1]), rule.max, `maxlength: ${key}`);
+  }
+});
+test("the dropdowns offer exactly the answers that the function accepts", () => {
+  for (const key of ["source", "via"]) {
+    const select = page.match(new RegExp(`<select id="${key}"[\\s\\S]*?</select>`))[0];
+    const offered = [...select.matchAll(/<option(?: value="([^"]*)")?[^>]*>([^<]*)/g)].map(([, value, text]) => value ?? text).filter(Boolean);
+    assert.deepEqual(offered, FIELDS[key].options);
+  }
+});
+test("the email names the version of the Terms that is online, and both languages have the same one", () => {
+  const months = { en: "January February March April May June July August September October November December", nl: "januari februari maart april mei juni juli augustus september oktober november december" };
+  const version = (name, words, code) => {
+    const [, day, month, year] = read(name).match(new RegExp(`${words} (\\d+) (\\w+) (\\d{4})`));
+    return `${day} ${months.en.split(" ")[months[code].split(" ").indexOf(month)]} ${year}`;
+  };
+  assert.equal(version("terms.html", "Version of", "en"), TERMS_VERSION, "The Terms changed: update TERMS_VERSION in lib/fields.js");
+  assert.equal(version("terms-nl.html", "Versie van", "nl"), TERMS_VERSION);
+});
+
+/* ---------- What goes online ---------- */
+
+test("the spam trap has no name that a browser fills in by itself", () => {
+  const trap = page.match(/<div class="trap"[\s\S]*?<\/div>/)[0];
+  assert.match(trap, /name="leave_empty" tabindex="-1" autocomplete="off"/);
+  assert.doesNotMatch(trap, /company|business|organi[sz]ation|website|url|address|city|phone|mail|title/i);
+});
+test("/api holds only what should have a public address", () => {
+  assert.deepEqual(readdirSync(new URL("./api/", import.meta.url)), ["apply.js"]);
+});
+test("the pages need nothing that the security policy blocks", () => {
+  const { headers } = JSON.parse(readFileSync(new URL("./vercel.json", import.meta.url), "utf8"));
+  const policy = headers[0].headers.find(({ key }) => key === "Content-Security-Policy").value;
+  assert.match(policy, /default-src 'none'.*script-src 'self';.*frame-ancestors 'none'/);
+  assert.doesNotMatch(policy, /unsafe|https?:|\*/);
+  for (const name of ["index.html", "terms.html", "terms-nl.html"]) {
+    const html = read(name).replace(/<!--[\s\S]*?-->/g, "");
+    assert.doesNotMatch(html, /<style|\sstyle="|\son\w+="|<script(?![^>]*\ssrc=)|<(?:script|img|link)[^>]*(?:src|href)="(?:https?:)?\/\//, name);
+  }
+});
+test("nothing that belongs on the server is in the pages", () => {
+  for (const name of ["index.html", "terms.html", "terms-nl.html", "main.js", "lang.js"]) assert.doesNotMatch(read(name), /RESEND|MAIL_TO|MAIL_FROM|re_[A-Za-z0-9]{8}/, name);
 });

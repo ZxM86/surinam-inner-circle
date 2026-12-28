@@ -1,0 +1,24 @@
+# Runs the tests on every pull request, and on main. They send no email and need no settings.
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false # so every version shows its own result
+      matrix:
+        node-version: [22, 26] # the oldest that works, and the one Vercel uses
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node-version }}
+      - run: npm test

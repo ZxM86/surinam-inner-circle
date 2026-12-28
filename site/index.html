@@ -122,8 +122,8 @@
 <!-- APPLY. To add, rename or remove a question, change all four places:
      1. the field here (label "for", id and name must match)
      2. "checks" in main.js (required fields only)
-     3. FIELDS in api/apply.js (also decides the order in the email)
-     4. "good" in api/apply.test.js, then run: npm test
+     3. FIELDS in lib/fields.js (also decides the order in the email)
+     4. "good" in tests/helpers.js, then run: npm test
      tools/preview.js looks for the sentence "A few honest lines per question is enough."
      and adds the preview note after it. -->
 <section class="apply" id="apply">
@@ -182,7 +182,7 @@
       </select>
     </div>
     <!-- Shown and required only when the answer above is "Someone invited me". main.js compares
-         that exact value, and so does api/apply.js. Option values stay English in both languages. -->
+         that exact value, and so does lib/fields.js. Option values stay English in both languages. -->
     <div class="pair" id="invite" hidden>
       <div class="field">
         <label for="inviter" data-t="f_inviter">Who invited you?</label>
@@ -212,8 +212,10 @@
       <label for="questions" data-t="f_questions">Any questions for us? <em>optional</em></label>
       <textarea id="questions" name="questions" rows="2" maxlength="2000"></textarea>
     </div>
-    <!-- Spam trap: invisible to people. Bots fill it in, and api/apply.js then sends nothing. -->
-    <div class="trap" aria-hidden="true"><label for="company_site">Leave this empty</label><input id="company_site" name="company_site" tabindex="-1" autocomplete="off"></div>
+    <!-- Spam trap: invisible to people. Bots fill it in, and api/apply.js then sends nothing.
+         Don't give it a name that browsers fill in by themselves, like company, name or website:
+         then a real application would disappear. -->
+    <div class="trap" aria-hidden="true"><label for="leave_empty">Leave this empty</label><input id="leave_empty" name="leave_empty" tabindex="-1" autocomplete="off"></div>
     <!-- Required. When terms.html changes, change its version date too. -->
     <div class="field agree">
       <div class="check"><input type="checkbox" id="terms" name="terms" value="yes" required><label for="terms" data-t="agree">I’m 18 or older and I agree to the Terms of Service, including how my information is used.</label></div>
@@ -228,6 +230,7 @@
   <div class="sent" id="sent" tabindex="-1" hidden>
     <h3 id="sent-title" data-t="sentTitle">Your application is in.</h3>
     <p id="sent-text" data-t="sentText">It’s being processed now. You’ll get a message on Telegram, WhatsApp or by email.</p>
+    <p class="hint" id="sent-reference" hidden><span data-t="yourReference">Your reference number:</span> <strong id="reference"></strong></p>
     <button class="button ghost" type="button" id="again" hidden data-t="again">Back to the form</button>
   </div>
 </section>
