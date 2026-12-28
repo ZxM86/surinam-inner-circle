@@ -30,21 +30,41 @@ function fit(canvas, changed) {
   const DRAW = 1100, SPREAD = 1300; // how long one link takes, and how long until the last one starts
   const LIGHT = 2600, EVERY = 900;  // how long a new connection glows, and how often one starts
   let width = 0, height = 0, start = null, running = false, seen = true;
+  let room = 0; // the inner circle is at least this big, so that no text touches a line
+
+  function measure() {
+    const box = canvas.getBoundingClientRect();
+    const cx = box.left + box.width / 2, cy = box.top + box.height / 2;
+    const text = document.createRange();
+    room = 0;
+    for (const part of $(".inside").children) {
+      text.selectNodeContents(part);
+      for (const line of text.getClientRects()) {
+        const x = Math.max(Math.abs(line.left - cx), Math.abs(line.right - cx));
+        // The letters fill about two thirds of their line box.
+        const trim = line.height * 0.16;
+        const y = Math.max(Math.abs(line.top + trim - cy), Math.abs(line.bottom - trim - cy));
+        room = Math.max(room, Math.hypot(x, y) + 14);
+      }
+    }
+  }
 
   const ctx = fit(canvas, (w, h) => {
     width = w;
     height = h;
+    measure();
     if (still.matches) paint(Infinity);
     else if (start !== null) paint(performance.now() - start);
   });
+  document.fonts.ready.then(() => { measure(); if (still.matches) paint(Infinity); });
 
   function shape() {
     // A wide screen shows the points at its sides, a phone shows them above and below.
     const wide = width > height * 1.05;
     const n = wide ? 84 : 60;
-    return wide
-      ? { n, step: 26, inner: 17, radius: Math.min(width * 0.475, 1000) }
-      : { n, step: 16, inner: 10, radius: Math.min(height * 0.475, width * 1.02) };
+    const step = wide ? 26 : 16;
+    const radius = wide ? Math.min(width * 0.475, 1000) : Math.min(height * 0.475, width * 1.02);
+    return { n, step, inner: wide ? 17 : 10, radius: Math.max(radius, room / Math.cos((step / n) * Math.PI)) };
   }
 
   function paint(time) {
