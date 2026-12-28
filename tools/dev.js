@@ -1,4 +1,5 @@
-// Serves the site and the form's function on http://localhost:3000. Reads .env if there is one.
+// Serves the site and the form's function on http://localhost:3000, with the headers from
+// vercel.json, so a header that breaks the page shows up here first. Reads .env if there is one.
 import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
@@ -11,21 +12,23 @@ const env = fileURLToPath(new URL("../.env", import.meta.url));
 if (existsSync(env)) process.loadEnvFile(env);
 const types = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".png": "image/png", ".txt": "text/plain" };
 const port = process.env.PORT || 3000;
+const { headers: rules } = JSON.parse(await readFile(new URL("../vercel.json", import.meta.url), "utf8"));
+const headersFor = (path) => Object.fromEntries(rules.filter(({ source }) => new RegExp(`^${source}$`).test(path)).flatMap(({ headers }) => headers.map(({ key, value }) => [key, value])));
 
 createServer(async (req, res) => {
   const { pathname } = new URL(req.url, "http://localhost");
   if (pathname === "/api/apply" && req.method === "POST") {
     const chunks = [];
     for await (const chunk of req) chunks.push(chunk);
-    const answer = await POST(new Request("http://localhost/api/apply", { method: "POST", body: Buffer.concat(chunks) }));
-    res.writeHead(answer.status, Object.fromEntries(answer.headers));
+    const answer = await POST(new Request("http://localhost/api/apply", { method: "POST", headers: req.headers, body: Buffer.concat(chunks) }));
+    res.writeHead(answer.status, { ...headersFor(pathname), ...Object.fromEntries(answer.headers) });
     return res.end(await answer.text());
   }
   const path = normalize(join(root, decodeURIComponent(pathname === "/" ? "/index.html" : pathname)));
   try {
     if (!path.startsWith(root)) throw new Error();
     const file = await readFile(path);
-    res.writeHead(200, { "Content-Type": types[extname(path)] ?? "application/octet-stream" });
+    res.writeHead(200, { ...headersFor(pathname), "Content-Type": types[extname(path)] ?? "application/octet-stream" });
     res.end(file);
   } catch {
     res.writeHead(404).end("Not found");
