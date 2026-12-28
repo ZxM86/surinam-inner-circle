@@ -28,6 +28,11 @@ test("both Terms pages have the same sections", () => {
   assert.deepEqual(ids("terms-nl.html"), ids("terms.html"));
 });
 
+test("a visitor who reads the Terms in Dutch comes back to the Dutch page", () => {
+  const back = [...read("terms-nl.html").matchAll(/href="(index\.html[^"]*)"/g)].map((m) => m[1]);
+  assert.deepEqual(back, ["index.html?lang=nl", "index.html?lang=nl#apply", "index.html?lang=nl#apply"]);
+});
+
 /* ---------- The page and lib/fields.js ---------- */
 
 const attributes = (id) => page.match(new RegExp(`<(?:input|textarea|select)[^>]* id="${id}"[^>]*>`))?.[0] ?? "";
