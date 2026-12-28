@@ -21,6 +21,7 @@ Copy `.env.example` to `.env` to send real email while testing. Without it the f
 | `site/styles.css` | All styling. Colours and fonts are at the top |
 | `site/main.js` | Network drawings and form |
 | `api/apply.js` | Checks an application and emails it through Resend |
+| `#chat` in `site/index.html` | WhatsApp question box. Set the number in `data-number` |
 | `site/terms.html` | Terms of Service. Change its version date with every edit |
 | `tools/build_network.py` | Draws the network pictures |
 | `brand/` | The original red logo and the gold versions |
@@ -61,6 +62,7 @@ Another host works too. `api/apply.js` exports a standard `POST(request)` that r
 
 ### Still open
 
+- The WhatsApp number for the chat isn't set (`data-number` on `#chat` in `site/index.html`). Until then the preview says so and the real site hides the chat.
 - The real form isn't connected. It needs a domain, hosting and the settings under "Put it online".
 - The Terms need a public contact address and a legal review. The organisers also have to agree to what the Terms promise: 18 or older, 14 days to object, applications deleted within 6 months.
 - The client still has to confirm the name ("The Surinam Inner Circle" or "Suriname Inner Circle") and whether the spade stays as the logo.

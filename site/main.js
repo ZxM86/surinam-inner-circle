@@ -5,6 +5,7 @@
   2. Hero          draws the linked points on #links
   3. About         clears the noise on #field while you scroll
   4. Application   checks the form and sends it to /api/apply
+  5. Chat          turns a question into a WhatsApp message
 
   Each part is in its own { } block, so its names stay out of the others.
   People who ask for reduced motion get still pictures: check "still.matches" before you animate.
@@ -353,4 +354,44 @@ function fit(canvas, changed) {
   });
 
   askMore();
+}
+
+/* ---------- Chat: a question becomes a ready WhatsApp message ---------- */
+
+{
+  const chat = $("#chat");
+  const box = $("#chat-box");
+  const button = $("#chat-button");
+  const text = $("#chat-text");
+  const send = $("#chat-send");
+  const number = chat.dataset.number.replace(/\D/g, "");
+  const preview = document.documentElement.hasAttribute("data-preview");
+
+  // The link is real, so it opens the app on a phone and WhatsApp Web on a computer.
+  function link() {
+    if (!number) return;
+    const question = text.value.trim() || "Hi, I have a question about The Surinam Inner Circle.";
+    send.href = `https://wa.me/${number}?text=${encodeURIComponent(question)}`;
+  }
+
+  function toggle(open) {
+    box.hidden = !open;
+    button.setAttribute("aria-expanded", String(open));
+    button.setAttribute("aria-label", open ? "Close the chat" : "Ask a question on WhatsApp");
+    (open ? text : button).focus();
+  }
+
+  if (!number) $("#chat-note").textContent = "This is a preview. Questions can’t be sent yet, because the WhatsApp number isn’t set.";
+  chat.hidden = !number && !preview;
+  text.addEventListener("input", link);
+  button.addEventListener("click", () => toggle(box.hidden));
+  chat.addEventListener("keydown", ({ key }) => { if (key === "Escape" && !box.hidden) toggle(false); });
+  document.addEventListener("pointerdown", ({ target }) => {
+    if (!box.hidden && !chat.contains(target) && !text.value.trim()) {
+      box.hidden = true;
+      button.setAttribute("aria-expanded", "false");
+      button.setAttribute("aria-label", "Ask a question on WhatsApp");
+    }
+  });
+  link();
 }
