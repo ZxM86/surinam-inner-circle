@@ -158,6 +158,12 @@ select { appearance: none; padding-right: 44px; background: var(--well) url("dat
 input:hover, textarea:hover, select:hover { border-color: var(--silver); }
 input:focus, textarea:focus, select:focus { outline: 0; border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
 [aria-invalid="true"] { border-color: var(--alert); }
+.agree { gap: 18px; justify-items: start; }
+.check { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 14px; align-items: start; }
+.check label { padding-block: 1px; color: var(--text); font-weight: 400; line-height: 1.5; }
+input[type="checkbox"] { appearance: none; width: 26px; min-height: 0; height: 26px; margin: 1px 0 0; padding: 0; border-radius: 5px; cursor: pointer; }
+input[type="checkbox"]:checked { border-color: var(--gold); background: var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26' fill='none' stroke='%23101012' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 13.500 4.500 4.500L19.500 8.500'/%3E%3C/svg%3E") center / 100% no-repeat; }
+input[type="checkbox"]:focus-visible { box-shadow: 0 0 0 2px var(--black), 0 0 0 4px var(--white); }
 .hint { color: var(--silver); font-size: 1rem; line-height: 1.45; }
 .error { color: var(--alert); font-size: 1rem; line-height: 1.4; }
 .problem { padding: 16px 18px; border: 1px solid var(--alert); border-radius: 8px; color: var(--alert); }
@@ -167,6 +173,18 @@ form .button { justify-self: start; }
 .sent h3 { font-size: clamp(2rem, 3.6vw, 3rem); }
 .sent:focus { outline: 0; }
 .apply:has(.sent:not([hidden])) .intro p { display: none; }
+
+/* Terms of Service */
+.legal { max-width: calc(720px + 2 * var(--gutter)); margin-inline: auto; padding: 96px var(--gutter) 120px; }
+.legal h1 { margin-bottom: 24px; font-size: clamp(2.5rem, 5vw, 4rem); }
+.legal .date { margin-top: 14px; color: var(--silver); font-size: 1rem; }
+.legal ol { counter-reset: part; margin: 56px 0; border-top: 1px solid var(--silver-line); }
+.legal ol > li { counter-increment: part; display: grid; gap: 14px; padding: 36px 0 40px; border-bottom: 1px solid var(--silver-line); }
+.legal h2 { font-size: clamp(1.5rem, 2.4vw, 1.9rem); line-height: 1.2; letter-spacing: 0; }
+.legal h2::before { content: counter(part) ". "; }
+.legal ul { display: grid; gap: 6px; padding-left: 1.2em; list-style: disc; }
+.legal ul li::marker { color: var(--gold); }
+.legal strong { color: var(--white); font-weight: 650; }
 
 /* Close */
 footer { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 14px; padding: 104px 0 0; text-align: center; overflow: hidden; }

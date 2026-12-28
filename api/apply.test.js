@@ -5,7 +5,7 @@ import { POST } from "./apply.js";
 const good = {
   name: "Test Applicant", age: "27", email: "test@example.com", whatsapp: "+597 812 3456",
   done: "Built <b>a shop</b>", goals: "Open a second one", hope: "Meet partners",
-  source: "Instagram", inviter: "", via: "", detail: "", questions: "", requestId: "abcd-1234-efgh",
+  source: "Instagram", inviter: "", via: "", detail: "", questions: "", terms: "yes", requestId: "abcd-1234-efgh",
 };
 const send = (body) => POST(new Request("http://localhost/api/apply", { method: "POST", body: JSON.stringify(body) }));
 const realFetch = globalThis.fetch, realError = console.error;
@@ -47,6 +47,10 @@ test("an invited applicant has to say who invited them and where", async () => {
 test("applicants have to be 18 or older", async () => {
   for (const age of ["17", "", "abc", "200"]) assert.equal((await send({ ...good, age })).status, 422);
   assert.equal((await send({ ...good, age: "18" })).status, 200);
+});
+test("nothing is sent without agreeing to the terms", async () => {
+  assert.equal((await send({ ...good, terms: "" })).status, 422);
+  assert.equal(calls.length, 0);
 });
 test("bots get a normal answer, and nothing is sent", async () => {
   assert.equal((await send({ ...good, company_site: "x" })).status, 200);

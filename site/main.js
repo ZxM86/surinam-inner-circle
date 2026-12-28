@@ -117,7 +117,7 @@ const still = matchMedia("(prefers-reduced-motion: reduce)");
   const sent = $("#sent");
   const preview = document.documentElement.hasAttribute("data-preview");
   const field = (id) => document.getElementById(id);
-  const value = (id) => field(id).value.trim();
+  const value = (id) => (field(id).type === "checkbox" ? (field(id).checked ? "yes" : "") : field(id).value.trim());
   const digits = (text) => text.replace(/\D/g, "");
   let requestId = null;
 
@@ -133,6 +133,7 @@ const still = matchMedia("(prefers-reduced-motion: reduce)");
     source: (v) => (v ? "" : "Choose how you found us."),
     inviter: (v) => (!invited() || v.length > 1 ? "" : "Enter the name of the person who invited you."),
     via: (v) => (!invited() || v ? "" : "Choose where you got the invite."),
+    terms: (v) => (v ? "" : "Agree to the Terms of Service to send your application."),
   };
   const invited = () => value("source") === "Someone invited me";
 
@@ -148,7 +149,7 @@ const still = matchMedia("(prefers-reduced-motion: reduce)");
         note = document.createElement("p");
         note.className = "error";
         note.id = `${id}-error`;
-        input.after(note);
+        (input.closest(".check") ?? input).after(note);
       }
       note.textContent = message;
     }
@@ -163,11 +164,11 @@ const still = matchMedia("(prefers-reduced-motion: reduce)");
   }
 
   form.addEventListener("input", ({ target }) => {
-    if (target.getAttribute("aria-invalid")) showError(target.id, checks[target.id]?.(target.value.trim()));
+    if (target.getAttribute("aria-invalid")) showError(target.id, checks[target.id]?.(value(target.id)));
     askMore();
   });
   form.addEventListener("focusout", ({ target }) => {
-    if (checks[target.id] && target.value.trim()) showError(target.id, checks[target.id](target.value.trim()));
+    if (checks[target.id] && value(target.id)) showError(target.id, checks[target.id](value(target.id)));
   });
 
   function finish(title, text, back) {

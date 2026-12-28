@@ -195,6 +195,10 @@
       <textarea id="questions" name="questions" rows="2" maxlength="2000"></textarea>
     </div>
     <div class="trap" aria-hidden="true"><label for="company_site">Leave this empty</label><input id="company_site" name="company_site" tabindex="-1" autocomplete="off"></div>
+    <div class="field agree">
+      <div class="check"><input type="checkbox" id="terms" name="terms" value="yes" required><label for="terms">I’m 18 or older and I agree to the Terms of Service, including how my information is used.</label></div>
+      <a class="button ghost small" href="terms.html" target="_blank" rel="noopener">Read the Terms of Service</a>
+    </div>
     <p class="problem" id="problem" role="alert" hidden></p>
     <button class="button" type="submit" id="send">Send application</button>
     <noscript><p class="problem">This form needs JavaScript. Please turn it on to apply.</p></noscript>
@@ -214,7 +218,7 @@
 <footer>
   <p class="sign">The Surinam Inner Circle</p>
   <p>Bridging Surinamese talent worldwide.</p>
-  <nav aria-label="Footer"><a href="#about">About</a><a href="#rules">House rules</a><a href="#join">How to join</a><a href="#apply">Apply</a></nav>
+  <nav aria-label="Footer"><a href="#about">About</a><a href="#rules">House rules</a><a href="#join">How to join</a><a href="#apply">Apply</a><a href="terms.html">Terms of Service</a></nav>
   <div class="close" aria-hidden="true"><img src="assets/logo.svg" alt="" loading="lazy"></div>
 </footer>
 
