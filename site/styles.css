@@ -95,6 +95,9 @@ p { max-width: 62ch; text-wrap: pretty; }
 /* Noise becomes signal */
 .noise { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; min-height: min(860px, 94vh); padding-left: var(--side); }
 .noise .words { display: grid; gap: 24px; padding-block: 96px; }
+.gains { display: grid; gap: 18px; padding-block: 6px; }
+.gains div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 4px 20px; align-items: baseline; }
+.gains dt { color: var(--white); font-size: 1.4rem; line-height: 1.2; }
 .noise canvas { width: 100%; height: 100%; min-height: 560px; -webkit-mask: linear-gradient(90deg, transparent, #000 14%); mask: linear-gradient(90deg, transparent, #000 14%); }
 
 /* Network rules: one flat background, nothing behind the text. */
@@ -179,6 +182,7 @@ footer nav a:hover { color: var(--gold); }
   .rules dl div { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 560px) {
+  .gains div { grid-template-columns: minmax(0, 1fr); }
   footer { --ring: 1060px; padding-bottom: 24px; }
   .sign { font-size: 1.3rem; }
   .inside h1 { font-size: clamp(2.1rem, 10.8vw, 3.2rem); }
