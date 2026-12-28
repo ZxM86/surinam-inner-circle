@@ -95,6 +95,7 @@ p { max-width: 62ch; text-wrap: pretty; }
 .inside { position: relative; z-index: 1; display: grid; justify-items: center; gap: 24px; width: min(720px, 100% - 40px); text-align: center; }
 .inside h1 { font-size: clamp(2rem, 1.05rem + 4.1vw, 4.9rem); line-height: 1.1; letter-spacing: .02em; text-transform: uppercase; }
 .inside .lead { max-width: 30ch; }
+.inside .what { color: var(--text); max-width: 34ch; }
 .inside .button { margin-top: 8px; }
 .terms { color: var(--silver); font-size: 1rem; line-height: 1.4; }
 
