@@ -1,17 +1,17 @@
 # The Surinam Inner Circle
 
-The landing page and application form. Plain HTML, CSS and JavaScript, plus one serverless function that emails each application. There is no build step.
+The landing page and application form. Plain HTML, CSS and JavaScript, plus one serverless function that emails each application to the administrator. There is no build step.
 
 ## Run it
 
-Needs Node 20.12 or newer. There is nothing to install.
+Needs Node 22 or newer. There is nothing to install.
 
 ```sh
 npm run dev     # http://localhost:3000
-npm test        # checks the form's function
+npm test        # checks the form, its function and both languages
 ```
 
-Copy `.env.example` to `.env` to send real email while testing. Without it the form shows its "didn't go through" message.
+Copy `.env.example` to `.env` to send real email while testing. Without it the form says that something went wrong on our side. The tests never send email.
 
 ## Where things are
 
@@ -21,7 +21,10 @@ Copy `.env.example` to `.env` to send real email while testing. Without it the f
 | `site/lang.js` | Dutch text, script messages in both languages, and the switch |
 | `site/styles.css` | All styling. Colours and fonts are at the top |
 | `site/main.js` | Network drawings and form |
-| `api/apply.js` | Checks an application and emails it through Resend |
+| `api/apply.js` | Receives an application and answers the page |
+| `lib/` | The parts of that function. The questions and their rules are in `lib/fields.js` |
+| `site.test.js`, `tests/` | The tests |
+| `docs/` | [Put it online](docs/setup.md), [how the function works](docs/backend.md), [security and privacy](docs/security.md), [working with applications](docs/administrators.md) |
 | `#chat` in `site/index.html` | WhatsApp question box. Set the number in `data-number` |
 | `site/terms.html`, `site/terms-nl.html` | Terms of Service in English and Dutch. Make every edit in both, and change the version date |
 | `tools/build_network.py` | Draws the network pictures |
@@ -42,38 +45,32 @@ After that, every push to `main` updates it. The repository has to be public, un
 
 English is the default and is written in `site/index.html`. Dutch is in `site/lang.js` under the same keys (`data-t="key"` in the page). A link with `?lang=nl` opens the site in Dutch. `npm test` fails when a translation is missing.
 
-**For the backend:** the form sends the same English values in both languages, for example `source: "Someone invited me"`. It also sends `language` ("English" or "Dutch"), so the organisers know how to reply. For a 422 the page shows its own message in the visitor's language, so `fields` only needs the right keys.
-
-The JSON that `POST /api/apply` receives: `name`, `age`, `email`, `phone`, `why`, `done`, `bring`, `source`, `inviter`, `via`, `detail`, `questions`, `terms`, `language`, `company_site` (spam trap) and `requestId`. All are strings.
+**For the backend:** the form sends the same English values in both languages, for example `source: "Someone invited me"`. It also sends `language` ("English" or "Dutch"), so the administrator knows how to reply. For a 422 the page shows its own message in the visitor's language, so `fields` only needs the right keys. [docs/backend.md](docs/backend.md) lists everything the page sends and gets back.
 
 ## Put it online
 
-1. Import this repository in Vercel. `vercel.json` has the settings.
-2. In Resend, add and verify the site's domain.
-3. In Vercel, set `RESEND_API_KEY`, `MAIL_FROM` and `MAIL_TO` (see `.env.example`), then redeploy.
-4. In `site/index.html`, change `og:image` to the full address, like `https://your-domain.com/assets/og.png`. Chat apps need that to show the image.
-5. Send one test application and check that every organiser gets it.
-
-Another host works too. `api/apply.js` exports a standard `POST(request)` that returns a `Response`.
+[docs/setup.md](docs/setup.md) has every step for Resend, Vercel and its firewall, with the costs and what to do when something goes wrong. In short: verify a sending domain in Resend, set `RESEND_API_KEY`, `MAIL_FROM` and `MAIL_TO` in Vercel, add the firewall rule, and send a test in both languages.
 
 ## Good to know
 
-- Applications exist only in email. Nothing is stored in a database.
-- Spam protection is a hidden field. If bots get through, add Cloudflare Turnstile or a rate limit on `/api/apply`.
-- The Resend key belongs in environment variables, never in this repository.
+- Applications exist only in email, and go to one address. Nothing is stored in a database.
+- "Sent" means that Resend accepted the email. Look in Resend every week for emails that didn't arrive ([docs/setup.md](docs/setup.md#every-week)).
+- People decide who is admitted. The site never accepts, scores or invites anyone.
+- Spam protection is a hidden field, a limit per visitor and Vercel's firewall.
+- Keys and private addresses belong in environment variables, never in this repository. It's public.
 
 ## Working on it together
 
 - Pull before you start. `main` goes straight to GitHub Pages, so use a branch and a pull request for anything you want reviewed first.
 - Make one commit per change and say why in the message. That is what makes going back easy.
-- Run `npm test` after every change to the form or `api/apply.js`.
+- Run `npm test` after every change to the form, `api/` or `lib/`. GitHub does the same for every pull request.
 - The comment above the form in `site/index.html` lists the four places to change for a new question.
 
 ### Still open
 
 - The WhatsApp number for the chat isn't set (`data-number` on `#chat` in `site/index.html`). Until then the preview says so and the real site hides the chat.
 - The real form isn't connected. It needs a domain, hosting and the settings under "Put it online".
-- The Terms need a public contact address and a legal review. The organisers also have to agree to what the Terms promise: 18 or older, 14 days to object, applications deleted within 6 months.
+- The Terms need a public contact address and a legal review. [docs/security.md](docs/security.md#privacy-for-the-organisers-to-decide) lists the points for it. The organisers also have to agree to what the Terms promise: 18 or older, 14 days to object, applications deleted within 6 months.
 - The client still has to confirm the name ("The Surinam Inner Circle" or "Suriname Inner Circle") and whether the spade stays as the logo.
 
 ## Going back
