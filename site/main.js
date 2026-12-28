@@ -3,85 +3,176 @@
 const $ = (selector) => document.querySelector(selector);
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 
-/* ---------- The ring turns as you scroll, and the noise settles ---------- */
+const TAU = Math.PI * 2;
+const GOLD = "211, 169, 76", SILVER = "166, 171, 178";
+const clamp = (t) => Math.min(1, Math.max(0, t));
+const mix = (a, b, t) => a + (b - a) * t;
+const ease = (t) => 1 - (1 - clamp(t)) ** 3;
+
+// Keeps a canvas sharp at its shown size, and calls back after every change.
+function fit(canvas, changed) {
+  const ctx = canvas.getContext("2d");
+  const watcher = new ResizeObserver(() => {
+    const ratio = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = canvas.clientWidth * ratio;
+    canvas.height = canvas.clientHeight * ratio;
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    changed(canvas.clientWidth, canvas.clientHeight);
+  });
+  watcher.observe(canvas);
+  return ctx;
+}
+
+/* ---------- Hero: equal points, linked so that they form an inner circle ---------- */
 
 {
-  const hero = $(".hero");
-  const ring = $(".ring");
-  const canvas = $("#field");
-  const ctx = canvas.getContext("2d");
+  const canvas = $("#links");
+  const DRAW = 1100, SPREAD = 1300; // how long one link takes, and how long until the last one starts
+  const LIGHT = 2600, EVERY = 900;  // how long a new connection glows, and how often one starts
+  let width = 0, height = 0, start = null, running = false, seen = true;
 
-  // Deal only when every card is decoded and painted once, so nothing loads mid-flight.
-  const cards = [...ring.children].map((card) => card.decode().catch(() => {}));
-  const patience = new Promise((resolve) => setTimeout(resolve, 2500));
-  Promise.race([Promise.all(cards), patience]).then(() => {
-    requestAnimationFrame(() => requestAnimationFrame(() => ring.classList.add("ready")));
+  const ctx = fit(canvas, (w, h) => {
+    width = w;
+    height = h;
+    if (still.matches) paint(Infinity);
+    else if (start !== null) paint(performance.now() - start);
   });
 
-  const SUITS = [
-    "M50 4C56 20 92 38 92 62C92 76 82 83 71 83C63 83 57 80 53 75C54 86 58 92 65 96H35C42 92 46 86 47 75C43 80 37 83 29 83C18 83 8 76 8 62C8 38 44 20 50 4Z",
-    "M50 92C20 66 6 50 6 31C6 16 17 7 29 7C39 7 46 12 50 20C54 12 61 7 71 7C83 7 94 16 94 31C94 50 80 66 50 92Z",
-    "M50 5A20 20 0 0 1 67 36A20 20 0 1 1 56 70C57 83 61 91 69 95H31C39 91 43 83 44 70A20 20 0 1 1 33 36A20 20 0 0 1 50 5Z",
-    "M50 4C60 24 74 40 90 50C74 60 60 76 50 96C40 76 26 60 10 50C26 40 40 24 50 4Z",
-  ].map((d) => new Path2D(d));
+  function shape() {
+    // A wide screen shows the points at its sides, a phone shows them above and below.
+    const wide = width > height * 1.05;
+    const n = wide ? 84 : 60;
+    return wide
+      ? { n, step: 26, inner: 17, radius: Math.min(width * 0.475, 1000) }
+      : { n, step: 16, inner: 10, radius: Math.min(height * 0.475, width * 1.02) };
+  }
+
+  function paint(time) {
+    const { n, step, inner, radius } = shape();
+    const cx = width / 2, cy = height / 2;
+    const turn = still.matches ? 0 : scrollY * 0.0006 + (Number.isFinite(time) ? time * 0.000008 : 0);
+    const at = (i) => {
+      const angle = (i / n) * TAU - TAU / 4 + turn;
+      return [cx + Math.cos(angle) * radius, cy + Math.sin(angle) * radius];
+    };
+    const begun = (i) => ease((time - (i / n) * SPREAD) / DRAW);
+
+    ctx.clearRect(0, 0, width, height);
+    const link = (i, by, colour, alpha, line) => {
+      const [x, y] = at(i), [u, v] = at(i + by), t = begun(i);
+      if (t <= 0) return;
+      ctx.strokeStyle = `rgba(${colour}, ${alpha})`;
+      ctx.lineWidth = line;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(mix(x, u, t), mix(y, v, t));
+      ctx.stroke();
+    };
+    for (let i = 0; i < n; i++) link(i, inner, SILVER, 0.13, 1);
+    for (let i = 0; i < n; i++) link(i, step, SILVER, 0.3, 1);
+
+    // New connections light up one after another, each at a different place.
+    const glowing = [];
+    if (still.matches) [3, 17, 31, 44, 55].forEach((i) => glowing.push([i, 0.9]));
+    else {
+      const age = time - SPREAD - DRAW * 0.6;
+      for (let k = Math.max(0, Math.floor((age - LIGHT) / EVERY)); k * EVERY < age; k++) {
+        const t = (age - k * EVERY) / LIGHT;
+        if (t < 1) glowing.push([(k * 37 + 5) % n, Math.sin(t * Math.PI)]);
+      }
+    }
+    glowing.forEach(([i, strength]) => link(i, step, GOLD, strength, 1.6));
+
+    for (let i = 0; i < n; i++) {
+      const [x, y] = at(i);
+      const lit = Math.max(0, ...glowing.map(([g, s]) => (g === i || (g + step) % n === i ? s : 0)));
+      ctx.fillStyle = `rgba(${GOLD}, ${clamp(begun(i) * 3)})`;
+      ctx.beginPath();
+      ctx.arc(x, y, 2.6 + lit * 3, 0, TAU);
+      ctx.fill();
+    }
+  }
+
+  function frame(now) {
+    start ??= now;
+    paint(now - start);
+    running = seen && !document.hidden && !still.matches;
+    if (running) requestAnimationFrame(frame);
+  }
+  function play() {
+    if (still.matches) return paint(Infinity);
+    if (running || !seen || document.hidden) return;
+    running = true;
+    requestAnimationFrame(frame);
+  }
+  const visible = new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; play(); });
+  visible.observe(canvas);
+  document.addEventListener("visibilitychange", play);
+  still.addEventListener("change", play);
+}
+
+/* ---------- Noise clears until twelve people are left, all connected ---------- */
+
+{
+  const canvas = $("#field");
   const GREYS = ["#4c4e54", "#63666d", "#7b8088", "#3b3c41"];
 
   // A fixed seed, so the scatter is the same on every visit.
   let seed = 7;
   const random = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
-  const pips = Array.from({ length: 420 }, (_, i) => ({
-    x: random(), y: random(), turn: random() * 6.283, size: 13 + random() * 24,
-    suit: i < 12 ? Math.floor(i / 3) : Math.floor(random() * 4),
-    grey: GREYS[Math.floor(random() * 4)], leaves: random() * 0.55,
+  const dots = Array.from({ length: 700 }, () => ({
+    x: random(), y: random(), size: 1.5 + random() ** 2 * 6,
+    grey: GREYS[Math.floor(random() * 4)], leaves: random() * 0.5,
   }));
 
   let width = 0, height = 0, drawn = -1;
-  const mix = (a, b, t) => a + (b - a) * t;
-  const ease = (t) => 1 - (1 - t) ** 3;
-  const clamp = (t) => Math.min(1, Math.max(0, t));
+  const ctx = fit(canvas, (w, h) => { width = w; height = h; drawn = -1; update(true); });
 
-  function pip(p, x, y, turn, size, colour, alpha) {
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.rotate(turn);
-    ctx.scale(size / 100, size / 100);
-    ctx.translate(-50, -50);
+  function dot(x, y, size, colour, alpha) {
     ctx.globalAlpha = alpha;
     ctx.fillStyle = colour;
-    ctx.fill(SUITS[p.suit]);
-    ctx.restore();
+    ctx.beginPath();
+    ctx.arc(x, y, size, 0, TAU);
+    ctx.fill();
+    ctx.globalAlpha = 1;
   }
 
   function draw(progress) {
     drawn = progress;
     ctx.clearRect(0, 0, width, height);
-    const cx = width / 2, cy = height / 2, radius = Math.min(width, height) * 0.33;
-    const count = Math.min(pips.length, Math.round((width * height) / 1150));
+    const cx = width / 2, cy = height / 2, radius = Math.min(width, height) * 0.36;
+    const count = Math.min(dots.length, Math.round((width * height) / 750));
     for (let i = 12; i < count; i++) {
-      const p = pips[i];
-      const gone = ease(clamp((progress - p.leaves) / 0.4));
+      const p = dots[i];
+      const gone = ease((progress - p.leaves) / 0.4);
       if (gone >= 1) continue;
-      const dx = p.x * width - cx, dy = p.y * height - cy;
-      const push = 1 + gone * 0.35;
-      pip(p, cx + dx * push, cy + dy * push, p.turn, p.size, p.grey, 1 - gone);
+      const push = 1 + gone * 0.3;
+      dot(cx + (p.x * width - cx) * push, cy + (p.y * height - cy) * push, p.size, p.grey, 1 - gone);
     }
-    const settle = ease(clamp((progress - 0.15) / 0.75));
-    for (let i = 0; i < 12; i++) {
-      const p = pips[i];
-      const angle = (i * Math.PI) / 6 - Math.PI / 2;
-      const x = mix(p.x * width, cx + Math.cos(angle) * radius, settle);
-      const y = mix(p.y * height, cy + Math.sin(angle) * radius, settle);
-      pip(p, x, y, mix(p.turn, angle + Math.PI / 2, settle), mix(24, radius * 0.3, settle), "#d3a94c", 1);
+    const settle = ease((progress - 0.1) / 0.6);
+    const linked = ease((progress - 0.5) / 0.5);
+    const place = Array.from({ length: 12 }, (_, i) => {
+      const angle = (i / 12) * TAU - TAU / 4;
+      return [mix(dots[i].x * width, cx + Math.cos(angle) * radius, settle), mix(dots[i].y * height, cy + Math.sin(angle) * radius, settle)];
+    });
+    ctx.lineWidth = 1;
+    for (let i = 0; i < 12; i++) for (let j = i + 1; j < 12; j++) {
+      const near = Math.min(j - i, 12 - j + i);
+      ctx.strokeStyle = near === 5 ? `rgba(${GOLD}, ${0.75 * linked})` : `rgba(${SILVER}, ${0.32 * linked})`;
+      ctx.beginPath();
+      ctx.moveTo(...place[i]);
+      ctx.lineTo(...place[j]);
+      ctx.stroke();
     }
+    place.forEach(([x, y]) => dot(x, y, mix(5, 7.5, settle), `rgb(${GOLD})`, 1));
   }
 
-  function update() {
-    if (!still.matches && scrollY < hero.offsetHeight * 1.2) ring.style.setProperty("--turn", `${scrollY * 0.05}deg`);
+  function update(force) {
     const box = canvas.getBoundingClientRect();
-    if (box.bottom < -50 || box.top > innerHeight + 50) return;
+    if (!force && (box.bottom < -50 || box.top > innerHeight + 50)) return;
     // 0 when the middle of the field is near the bottom of the screen, 1 when it is a third from the top.
     const middle = box.top + box.height / 2;
-    const progress = still.matches ? 1 : clamp((innerHeight * 0.95 - middle) / (innerHeight * 0.6));
+    const progress = still.matches ? 1 : clamp((innerHeight * 0.95 - middle) / (innerHeight * 0.55));
     if (Math.abs(progress - drawn) > 0.001) draw(progress);
   }
 
@@ -91,19 +182,6 @@ const still = matchMedia("(prefers-reduced-motion: reduce)");
     waiting = true;
     requestAnimationFrame(() => { waiting = false; update(); });
   };
-  const sized = new ResizeObserver(() => {
-    const ratio = Math.min(devicePixelRatio || 1, 2);
-    width = canvas.clientWidth;
-    height = canvas.clientHeight;
-    canvas.width = width * ratio;
-    canvas.height = height * ratio;
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    drawn = -1;
-    draw(still.matches ? 1 : 0);
-    drawn = -1;
-    update();
-  });
-  sized.observe(canvas);
   addEventListener("scroll", queue, { passive: true });
   still.addEventListener("change", queue);
 }
