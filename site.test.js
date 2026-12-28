@@ -32,6 +32,13 @@ test("a visitor who reads the Terms in Dutch comes back to the Dutch page", () =
   const back = [...read("terms-nl.html").matchAll(/href="(index\.html[^"]*)"/g)].map((m) => m[1]);
   assert.deepEqual(back, ["index.html?lang=nl", "index.html?lang=nl#apply", "index.html?lang=nl#apply"]);
 });
+test("the language buttons can be called by what they show", () => {
+  for (const name of ["index.html", "terms.html", "terms-nl.html"]) {
+    const buttons = [...read(name).matchAll(/data-lang="\w+"[^>]* aria-label="([^"]+)"[^>]*>(\w+)</g)];
+    assert.equal(buttons.length, 2, name);
+    for (const [, label, shown] of buttons) assert.ok(label.startsWith(shown), `${name}: ${label}`);
+  }
+});
 
 /* ---------- The page and lib/fields.js ---------- */
 
