@@ -51,7 +51,10 @@ export function fakeResend({ limit = Infinity, window = 40, delay = 0, next = []
   const refuse = (status, name, headers) => json(status, { statusCode: status, name, message: "Not allowed for private-address@example.com" }, headers);
 
   globalThis.fetch = async (url, { headers, body, signal }) => {
-    const never = () => new Promise((_, fail) => signal.addEventListener("abort", () => fail(signal.reason)));
+    const never = () => new Promise((_, fail) => {
+      const open = setInterval(() => {}, 1000); // keeps Node running, like a real connection does
+      signal.addEventListener("abort", () => { clearInterval(open); fail(signal.reason); });
+    });
     const key = headers["Idempotency-Key"], email = JSON.parse(body), plan = next.shift();
     requests.push({ url, headers, email });
 
