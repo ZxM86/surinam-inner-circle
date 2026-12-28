@@ -9,8 +9,10 @@ const about = { reference: "SIC-7F3K-92QD", submittedAt: new Date("2026-12-28T17
 const email = (body, more) => compose(validate(body).values, { ...about, ...more });
 const readable = (html) => html.replace(/<br>/g, "\n").replace(/<[^>]+>/g, " ").replace(/&#(\d+);/g, (_, code) => String.fromCharCode(code));
 
+const profiles = { linkedin: "test-person", instagram: "@test", facebook: "test.person", tiktok: "test", snapchat: "test", x: "test", youtube: "test", website: "example.com" };
+
 test("both versions hold everything the administrator needs", () => {
-  const { subject, text, html } = email({ ...invited, questions: "When do I hear back?" });
+  const { subject, text, html } = email({ ...invited, ...profiles, questions: "When do I hear back?" });
   assert.equal(subject, "New application: Test Applicant (SIC-7F3K-92QD)");
   for (const version of [text, readable(html)]) {
     for (const part of [
@@ -27,9 +29,19 @@ test("both versions hold everything the administrator needs", () => {
 test("questions that weren't answered are left out", () => {
   const { text, html } = email(good);
   for (const version of [text, html]) {
-    assert.doesNotMatch(version, /Invited by|Got the invite|Found us at|Questions for us/);
+    assert.doesNotMatch(version, /Social media|LinkedIn|Invited by|Got the invite|Found us at|Questions for us/);
     assert.doesNotMatch(version, /undefined|null|NaN|\[object/);
   }
+});
+
+test("profiles can be opened from the email, and a website stays plain text", () => {
+  const { text, html } = email({ ...good, ...profiles });
+  for (const link of ["https://www.linkedin.com/in/test-person", "https://www.instagram.com/test", "https://www.tiktok.com/@test"]) {
+    assert.ok(text.includes(link));
+    assert.ok(html.includes(`<a href="${link}"`), link);
+  }
+  assert.ok(html.includes("https://example.com/"));
+  assert.doesNotMatch(html, /href="https:\/\/example\.com/);
 });
 
 test("what an applicant types can't become part of the page", () => {

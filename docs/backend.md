@@ -28,6 +28,8 @@ JSON, with every value as text. The page sends the same English values in both l
 | `age` | Required, 18 to 110 |
 | `email` | Required, a complete address, up to 200 characters |
 | `phone` | Required, an international number that starts with `+` or `00` |
+| `linkedin`, `instagram`, `facebook`, `tiktok`, `snapchat`, `x`, `youtube` | Optional, up to 200 characters. A username, or a link to that platform. The email always shows the full link |
+| `website` | Optional, up to 200 characters. A web address |
 | `why`, `done`, `bring` | Required, up to 3,000 characters each |
 | `questions` | Optional, up to 2,000 characters |
 | `source` | Required, one of the answers in the list |

@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { beforeEach, test } from "node:test";
 import { POST } from "../api/apply.js";
-import { phoneNumber } from "../lib/fields.js";
+import { phoneNumber, profileLink } from "../lib/fields.js";
 import { captureLogs, configure, fakeResend, good, invited, request } from "./helpers.js";
 import { openPage } from "./page.js";
 
@@ -160,6 +160,35 @@ test("the preview on GitHub Pages shows every step and sends nothing", async () 
   assert.ok(page.shown("sent") && !page.shown("sent-reference"));
   assert.equal(page.text("sent-title"), "This is what an applicant sees next.");
   assert.equal(calls.length, 0);
+});
+
+test("only the social media that someone chose are sent, and wrong ones show a message", async () => {
+  const page = openPage({ fetch: online });
+  assert.ok(!page.shown("social-fields"));
+  page.fill({ ...answers, use_linkedin: "yes", linkedin: "Test Person", use_x: "", x: "not chosen" });
+  assert.ok(page.shown("social-fields") && page.shown("social_linkedin") && !page.shown("social_x"));
+  await page.submit();
+  assert.deepEqual(page.errors(), ["linkedin"]);
+  page.fill({ linkedin: "test-person" });
+  await page.submit();
+  assert.ok(succeeded(page));
+  assert.deepEqual([calls[0].linkedin, calls[0].x], ["test-person", ""]);
+});
+
+test("the page and the function agree on social media", async () => {
+  const page = openPage({ fetch: replies(502) });
+  for (const id of ["linkedin", "instagram", "facebook", "tiktok", "snapchat", "x", "youtube", "website"]) {
+    for (const typed of [
+      "test", "@test", "@@test", "te st", "a", "ab", "Zoë", "test.person", "linkedin.com", "linkedin.com/in/test", "https://www.instagram.com/test/", "https://facebook.com/profile.php?id=1", "fb.com/test", "tiktok.com/@test",
+      "https://snapchat.com/add/test", "x.com/test", "twitter.com/test", "https://youtu.be/test", "https://youtube.com/@test", "https://youtube.com", "https://evil.example/test", "https://x.com.evil.example/test",
+      "https://x.com@evil.example/", "javascript:alert(1)", "example.com", "http://example.com:8080/a?b#c", "https://example.com//a", "x.com//test", "x.com/?a", "https://-", "ftp://x.com/test", "netflix.com/test",
+    ]) {
+      page.fill({ ...answers, [`use_${id}`]: "yes", [id]: typed });
+      await page.submit();
+      assert.equal(page.errors().includes(id), profileLink(id, typed) === "", `${id}: ${typed}`);
+      page.fill({ [`use_${id}`]: "", [id]: "" });
+    }
+  }
 });
 
 test("the page and the function agree on phone numbers", async () => {

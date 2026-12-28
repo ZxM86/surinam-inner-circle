@@ -155,6 +155,57 @@
         <p class="hint" id="phone-hint" data-t="phoneHint">With country code, like +597.</p>
       </div>
     </div>
+    <!-- SOCIAL MEDIA. Optional. Choosing a platform shows its field; main.js leaves out the ones that
+         aren't chosen. Every platform is in four places: here twice, SOCIALS in main.js and SOCIALS in
+         lib/fields.js, which turns a username into a link for the email. -->
+    <fieldset class="socials">
+      <legend data-t="socials">Your social media <em>optional</em></legend>
+      <p class="hint" data-t="socialsHint">Choose the ones you use, so we can see who you are and what you do. A username or a link is enough.</p>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" id="use_linkedin" data-social="linkedin"><span>LinkedIn</span></label>
+        <label class="chip"><input type="checkbox" id="use_instagram" data-social="instagram"><span>Instagram</span></label>
+        <label class="chip"><input type="checkbox" id="use_facebook" data-social="facebook"><span>Facebook</span></label>
+        <label class="chip"><input type="checkbox" id="use_tiktok" data-social="tiktok"><span>TikTok</span></label>
+        <label class="chip"><input type="checkbox" id="use_snapchat" data-social="snapchat"><span>Snapchat</span></label>
+        <label class="chip"><input type="checkbox" id="use_x" data-social="x"><span>X</span></label>
+        <label class="chip"><input type="checkbox" id="use_youtube" data-social="youtube"><span>YouTube</span></label>
+        <label class="chip"><input type="checkbox" id="use_website" data-social="website"><span>Website</span></label>
+      </div>
+      <div class="pair" id="social-fields" hidden>
+        <div class="field" id="social_linkedin" hidden>
+          <label for="linkedin">LinkedIn</label>
+          <input id="linkedin" name="linkedin" maxlength="200" autocomplete="off" autocapitalize="none" spellcheck="false">
+        </div>
+        <div class="field" id="social_instagram" hidden>
+          <label for="instagram">Instagram</label>
+          <input id="instagram" name="instagram" maxlength="200" autocomplete="off" autocapitalize="none" spellcheck="false">
+        </div>
+        <div class="field" id="social_facebook" hidden>
+          <label for="facebook">Facebook</label>
+          <input id="facebook" name="facebook" maxlength="200" autocomplete="off" autocapitalize="none" spellcheck="false">
+        </div>
+        <div class="field" id="social_tiktok" hidden>
+          <label for="tiktok">TikTok</label>
+          <input id="tiktok" name="tiktok" maxlength="200" autocomplete="off" autocapitalize="none" spellcheck="false">
+        </div>
+        <div class="field" id="social_snapchat" hidden>
+          <label for="snapchat">Snapchat</label>
+          <input id="snapchat" name="snapchat" maxlength="200" autocomplete="off" autocapitalize="none" spellcheck="false">
+        </div>
+        <div class="field" id="social_x" hidden>
+          <label for="x">X</label>
+          <input id="x" name="x" maxlength="200" autocomplete="off" autocapitalize="none" spellcheck="false">
+        </div>
+        <div class="field" id="social_youtube" hidden>
+          <label for="youtube">YouTube</label>
+          <input id="youtube" name="youtube" maxlength="200" autocomplete="off" autocapitalize="none" spellcheck="false">
+        </div>
+        <div class="field" id="social_website" hidden>
+          <label for="website">Website</label>
+          <input id="website" name="website" maxlength="200" autocomplete="off" autocapitalize="none" spellcheck="false">
+        </div>
+      </div>
+    </fieldset>
     <div class="field">
       <label for="why" data-t="f_why">Why do you want to join?</label>
       <textarea id="why" name="why" rows="3" maxlength="3000" required></textarea>
@@ -174,10 +225,13 @@
       <select id="source" name="source" required>
         <option value="" data-t="optChoose">Choose one</option>
         <option value="Someone invited me" data-t="optInvited">Someone invited me</option>
-        <option>Facebook</option>
+        <option>LinkedIn</option>
         <option>Instagram</option>
+        <option>Facebook</option>
         <option>TikTok</option>
         <option>Snapchat</option>
+        <option>X</option>
+        <option>YouTube</option>
         <option value="Somewhere else" data-t="optElsewhere">Somewhere else</option>
       </select>
     </div>
@@ -193,10 +247,13 @@
         <label for="via" data-t="f_via">Where did you get the invite?</label>
         <select id="via" name="via" required>
           <option value="" data-t="optChoose">Choose one</option>
-          <option>Facebook</option>
+          <option>LinkedIn</option>
           <option>Instagram</option>
+          <option>Facebook</option>
           <option>TikTok</option>
           <option>Snapchat</option>
+          <option>X</option>
+          <option>YouTube</option>
           <option value="WhatsApp or Telegram" data-t="optApps">WhatsApp or Telegram</option>
           <option value="In person" data-t="optPerson">In person</option>
           <option value="Somewhere else" data-t="optElsewhere">Somewhere else</option>
