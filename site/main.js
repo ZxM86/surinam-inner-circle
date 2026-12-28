@@ -112,27 +112,29 @@ const still = matchMedia("(prefers-reduced-motion: reduce)");
 
 {
   const form = $("#form");
-  const card = $("#card");
-  const cardName = $("#card-name");
   const problem = $("#problem");
   const send = $("#send");
   const sent = $("#sent");
   const preview = document.documentElement.hasAttribute("data-preview");
-  const required = ["name", "email", "whatsapp", "done", "goals", "hope", "source"];
   const field = (id) => document.getElementById(id);
+  const value = (id) => field(id).value.trim();
+  const digits = (text) => text.replace(/\D/g, "");
   let requestId = null;
 
-  const digits = (value) => value.replace(/\D/g, "");
+  // One entry per required answer, in the order of the form. Empty string means it's fine.
   const checks = {
     name: (v) => (v.length < 2 ? "Enter your name." : ""),
+    age: (v) => (!v ? "Enter your age." : !/^\d{1,3}$/.test(v) || v > 110 ? "Enter your age in numbers, like 27." : v < 18 ? "You need to be 18 or older to join." : ""),
     email: (v) => (!v ? "Enter your email address." : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? "" : "This address looks incomplete. It should be like name@example.com."),
     whatsapp: (v) => (!v ? "Enter your WhatsApp number." : !/^(\+|00)/.test(v) ? "Start with your country code, like +597." : !/^[+\d\s().-]+$/.test(v) || digits(v).length < 8 || digits(v).length > 17 ? "Check this number. It has too few or too many digits." : ""),
     done: (v) => (v ? "" : "Tell us what you’ve done so far. A few lines is enough."),
     goals: (v) => (v ? "" : "Tell us your goals. A few lines is enough."),
     hope: (v) => (v ? "" : "Tell us what you hope to achieve in the group."),
     source: (v) => (v ? "" : "Choose how you found us."),
+    inviter: (v) => (!invited() || v.length > 1 ? "" : "Enter the name of the person who invited you."),
+    via: (v) => (!invited() || v ? "" : "Choose where you got the invite."),
   };
-  const value = (id) => field(id).value.trim();
+  const invited = () => value("source") === "Someone invited me";
 
   function showError(id, message) {
     const input = field(id);
@@ -155,31 +157,14 @@ const still = matchMedia("(prefers-reduced-motion: reduce)");
     else input.removeAttribute("aria-describedby");
   }
 
-  function drawCard() {
-    let filled = 0;
-    for (const id of required) {
-      const ok = !checks[id](value(id));
-      filled += ok;
-      card.querySelector(`[data-for="${id}"]`).classList.toggle("on", ok);
-    }
-    const name = value("name");
-    const longest = Math.max(...(name || "Your name").split(/\s+/).map((word) => word.length));
-    cardName.textContent = name || "Your name";
-    cardName.classList.toggle("on", Boolean(name));
-    cardName.style.setProperty("--fit", `${Math.min(12, 145 / longest, name.length > 26 ? 8 : 12)}cqw`);
-    $("#count").textContent = filled === 7 ? "All 7 answered" : `${filled} of 7 answered`;
+  function askMore() {
+    field("invite").hidden = !invited();
+    field("elsewhere").hidden = value("source") !== "Somewhere else";
   }
 
-  function askDetail() {
-    const ask = field("source").selectedOptions[0]?.dataset.ask;
-    field("detail-field").hidden = !ask;
-    if (ask) field("detail-label").textContent = ask;
-  }
-
-  form.addEventListener("input", (event) => {
-    if (event.target.getAttribute("aria-invalid")) showError(event.target.id, checks[event.target.id]?.(event.target.value.trim()));
-    drawCard();
-    askDetail();
+  form.addEventListener("input", ({ target }) => {
+    if (target.getAttribute("aria-invalid")) showError(target.id, checks[target.id]?.(target.value.trim()));
+    askMore();
   });
   form.addEventListener("focusout", ({ target }) => {
     if (checks[target.id] && target.value.trim()) showError(target.id, checks[target.id](target.value.trim()));
@@ -191,8 +176,6 @@ const still = matchMedia("(prefers-reduced-motion: reduce)");
     field("again").hidden = !back;
     form.hidden = true;
     sent.hidden = false;
-    card.classList.add("flipped");
-    $("#count").textContent = back ? "Preview" : "In review";
     $("#apply").scrollIntoView({ behavior: still.matches ? "auto" : "smooth" });
     sent.focus({ preventScroll: true });
   }
@@ -200,8 +183,6 @@ const still = matchMedia("(prefers-reduced-motion: reduce)");
   field("again").addEventListener("click", () => {
     sent.hidden = true;
     form.hidden = false;
-    card.classList.remove("flipped");
-    drawCard();
     field("name").focus();
   });
 
@@ -209,7 +190,7 @@ const still = matchMedia("(prefers-reduced-motion: reduce)");
     event.preventDefault();
     problem.hidden = true;
     let first = null;
-    for (const id of required) {
+    for (const id of Object.keys(checks)) {
       const message = checks[id](value(id));
       showError(id, message);
       if (message && !first) first = field(id);
@@ -217,11 +198,12 @@ const still = matchMedia("(prefers-reduced-motion: reduce)");
     if (first) return first.focus();
 
     if (preview) {
-      return finish("This is where the card turns over.", "You’re looking at the preview, so nothing was sent. On the real site the organisers now get this application by email, and the applicant reads that we’ll contact them on WhatsApp or by email.", true);
+      return finish("This is what an applicant sees next.", "You’re looking at the preview, so nothing was sent. On the real site this reads: your application is in, it’s being processed, and we’ll contact you on WhatsApp or by email.", true);
     }
 
     const data = Object.fromEntries([...new FormData(form)].map(([key, text]) => [key, text.trim()]));
-    if (field("detail-field").hidden) data.detail = "";
+    if (!invited()) data.inviter = data.via = "";
+    if (field("elsewhere").hidden) data.detail = "";
     requestId ??= crypto.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`;
     send.disabled = true;
     send.textContent = "Sending…";
@@ -239,7 +221,7 @@ const still = matchMedia("(prefers-reduced-motion: reduce)");
       }
       if (!response.ok) throw new Error(String(response.status));
       form.reset();
-      finish("Your card is on the table.", "We’ve received your application. We’ll read it, check the details and contact you on WhatsApp or by email.", false);
+      finish("Your application is in.", "It’s being processed now. We’ll contact you on WhatsApp or by email.", false);
     } catch {
       problem.textContent = "Your application didn’t go through. Your answers are still here: check your connection and send it again.";
       problem.hidden = false;
@@ -249,6 +231,5 @@ const still = matchMedia("(prefers-reduced-motion: reduce)");
     }
   });
 
-  drawCard();
-  askDetail();
+  askMore();
 }

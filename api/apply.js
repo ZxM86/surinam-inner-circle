@@ -3,13 +3,16 @@
 
 const FIELDS = {
   name: { label: "Name", max: 120, message: "Enter your name." },
+  age: { label: "Age", max: 3, message: "Enter your age." },
   email: { label: "Email", max: 200, message: "Enter your email address." },
   whatsapp: { label: "WhatsApp", max: 30, message: "Enter your WhatsApp number." },
   done: { label: "What they have done so far", max: 3000, message: "Tell us what you’ve done so far." },
   goals: { label: "Goals for the future", max: 3000, message: "Tell us your goals." },
   hope: { label: "What they hope to achieve in the group", max: 3000, message: "Tell us what you hope to achieve in the group." },
   source: { label: "How they found us", max: 60, message: "Choose how you found us." },
-  detail: { label: "Who or where", max: 200, optional: true },
+  inviter: { label: "Invited by", max: 120, optional: true },
+  via: { label: "Got the invite through", max: 60, optional: true },
+  detail: { label: "Found us at", max: 200, optional: true },
   questions: { label: "Questions for us", max: 2000, optional: true },
 };
 
@@ -28,6 +31,11 @@ export function validate(body) {
     values[key] = value;
   }
   if (!errors.email && !/^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]{2,}$/.test(values.email)) errors.email = "This address looks incomplete.";
+  if (!errors.age && !(/^\d{2,3}$/.test(values.age) && values.age >= 18 && values.age <= 110)) errors.age = "You need to be 18 or older to join.";
+  if (values.source === "Someone invited me") {
+    if (values.inviter.length < 2) errors.inviter = "Enter the name of the person who invited you.";
+    if (!values.via) errors.via = "Choose where you got the invite.";
+  }
   const digits = values.whatsapp.replace(/\D/g, "");
   if (!errors.whatsapp && (!/^(\+|00)[\d\s().-]+$/.test(values.whatsapp) || digits.length < 8 || digits.length > 17)) {
     errors.whatsapp = "Check this number and start with your country code, like +597.";

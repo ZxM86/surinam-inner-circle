@@ -114,33 +114,21 @@
 
 <section class="apply" id="apply">
   <div class="intro">
-    <h2>Apply for a seat</h2>
-    <p>Seven questions, plus room for your own. Every answer fills a spade on your card.</p>
-  </div>
-
-  <div class="card-wrap">
-    <div class="card" id="card" aria-hidden="true">
-      <div class="face">
-        <span class="index">7<svg><use href="#spade"/></svg></span>
-        <svg class="pip" data-for="name" style="--x:29%;--y:19%"><use href="#spade"/></svg>
-        <svg class="pip" data-for="email" style="--x:71%;--y:19%"><use href="#spade"/></svg>
-        <svg class="pip" data-for="whatsapp" style="--x:50%;--y:30%"><use href="#spade"/></svg>
-        <svg class="pip" data-for="done" style="--x:29%;--y:41%"><use href="#spade"/></svg>
-        <svg class="pip" data-for="goals" style="--x:71%;--y:41%"><use href="#spade"/></svg>
-        <strong id="card-name">Your name</strong>
-        <svg class="pip down" data-for="hope" style="--x:29%;--y:81%"><use href="#spade"/></svg>
-        <svg class="pip down" data-for="source" style="--x:71%;--y:81%"><use href="#spade"/></svg>
-        <span class="index end">7<svg><use href="#spade"/></svg></span>
-      </div>
-      <img class="back" src="assets/cards/back.svg" alt="">
-    </div>
-    <p class="count" id="count">0 of 7 answered</p>
+    <h2>Apply to join</h2>
+    <p>It takes about five minutes. A few honest lines per question is enough.</p>
   </div>
 
   <form id="form" action="/api/apply" method="post" novalidate>
-    <div class="field">
-      <label for="name">Name</label>
-      <input id="name" name="name" autocomplete="name" maxlength="120" required>
+    <p class="secure"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.500" y="10.500" width="15" height="10" rx="2"/><path d="M8 10.500V7a4 4 0 0 1 8 0v3.500M12 14.500v2"/></svg><span><strong>Your information is secure.</strong> It’s sent over an encrypted connection, only the organisers read it, and we never sell it.</span></p>
+    <div class="pair name-age">
+      <div class="field">
+        <label for="name">Name</label>
+        <input id="name" name="name" autocomplete="name" maxlength="120" required>
+      </div>
+      <div class="field">
+        <label for="age">Age</label>
+        <input id="age" name="age" inputmode="numeric" autocomplete="off" maxlength="3" required>
+      </div>
     </div>
     <div class="pair">
       <div class="field">
@@ -156,7 +144,7 @@
     <div class="field">
       <label for="done">What have you done so far?</label>
       <textarea id="done" name="done" rows="4" maxlength="3000" aria-describedby="done-hint" required></textarea>
-      <p class="hint" id="done-hint">Businesses, projects, deals, jobs. A link helps us check it.</p>
+      <p class="hint" id="done-hint">Businesses, projects, deals, jobs. A link helps.</p>
     </div>
     <div class="field">
       <label for="goals">What are your goals for the future?</label>
@@ -166,21 +154,41 @@
       <label for="hope">What do you hope to achieve in the group?</label>
       <textarea id="hope" name="hope" rows="3" maxlength="3000" required></textarea>
     </div>
-    <div class="pair">
+    <div class="field">
+      <label for="source">How did you find us?</label>
+      <select id="source" name="source" required>
+        <option value="">Choose one</option>
+        <option>Someone invited me</option>
+        <option>Facebook</option>
+        <option>Instagram</option>
+        <option>TikTok</option>
+        <option>Snapchat</option>
+        <option>Somewhere else</option>
+      </select>
+    </div>
+    <div class="pair" id="invite" hidden>
       <div class="field">
-        <label for="source">How did you find us?</label>
-        <select id="source" name="source" required>
+        <label for="inviter">Who invited you?</label>
+        <input id="inviter" name="inviter" maxlength="120" autocomplete="off" aria-describedby="inviter-hint" required>
+        <p class="hint" id="inviter-hint">First and last name.</p>
+      </div>
+      <div class="field">
+        <label for="via">Where did you get the invite?</label>
+        <select id="via" name="via" required>
           <option value="">Choose one</option>
-          <option value="A member invited me" data-ask="Who invited you?">A member invited me</option>
-          <option value="Someone told me about it" data-ask="Who told you?">Someone told me about it</option>
-          <option value="Social media" data-ask="Which one?">Social media</option>
-          <option value="Somewhere else" data-ask="Where?">Somewhere else</option>
+          <option>Facebook</option>
+          <option>Instagram</option>
+          <option>TikTok</option>
+          <option>Snapchat</option>
+          <option>WhatsApp or Telegram</option>
+          <option>In person</option>
+          <option>Somewhere else</option>
         </select>
       </div>
-      <div class="field" id="detail-field" hidden>
-        <label for="detail"><span id="detail-label">Who invited you?</span> <em>optional</em></label>
-        <input id="detail" name="detail" maxlength="200" autocomplete="off">
-      </div>
+    </div>
+    <div class="field" id="elsewhere" hidden>
+      <label for="detail">Where? <em>optional</em></label>
+      <input id="detail" name="detail" maxlength="200" autocomplete="off">
     </div>
     <div class="field">
       <label for="questions">Any questions for us? <em>optional</em></label>
@@ -189,13 +197,12 @@
     <div class="trap" aria-hidden="true"><label for="company_site">Leave this empty</label><input id="company_site" name="company_site" tabindex="-1" autocomplete="off"></div>
     <p class="problem" id="problem" role="alert" hidden></p>
     <button class="button" type="submit" id="send">Send application</button>
-    <p class="hint">We use your details only to review your application and contact you about it.</p>
     <noscript><p class="problem">This form needs JavaScript. Please turn it on to apply.</p></noscript>
   </form>
 
   <div class="sent" id="sent" tabindex="-1" hidden>
-    <h3 id="sent-title">Your card is on the table.</h3>
-    <p id="sent-text">We’ve received your application. We’ll read it, check the details and contact you on WhatsApp or by email.</p>
+    <h3 id="sent-title">Your application is in.</h3>
+    <p id="sent-text">It’s being processed now. We’ll contact you on WhatsApp or by email.</p>
     <button class="button ghost" type="button" id="again" hidden>Back to the form</button>
   </div>
 </section>
