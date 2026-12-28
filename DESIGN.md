@@ -20,6 +20,7 @@ An exclusive network, not a poker club. Equal points sit on a circle and link to
 - **Divider:** thin silver line with one gold point in the middle.
 - **Texture:** only the network drawing, and never under text. "How the network works" stays completely plain.
 - **You are the gold point** in the three steps: outside, on your way, connected.
+- **Language switch:** EN and NL side by side in the top bar. Phones show only the other language.
 - **Chat:** a small dark round button with a gold line, bottom right. It turns gold when open. It hides on small screens while someone fills in the form.
 - **Logo:** the spade, small, in the top bar and favicon. The card artwork is in `brand/`.
 

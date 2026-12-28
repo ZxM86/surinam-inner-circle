@@ -18,11 +18,12 @@ Copy `.env.example` to `.env` to send real email while testing. Without it the f
 | Path | What |
 | - | - |
 | `site/index.html` | All text and the form |
+| `site/lang.js` | Dutch text, script messages in both languages, and the switch |
 | `site/styles.css` | All styling. Colours and fonts are at the top |
 | `site/main.js` | Network drawings and form |
 | `api/apply.js` | Checks an application and emails it through Resend |
 | `#chat` in `site/index.html` | WhatsApp question box. Set the number in `data-number` |
-| `site/terms.html` | Terms of Service. Change its version date with every edit |
+| `site/terms.html`, `site/terms-nl.html` | Terms of Service in English and Dutch. Make every edit in both, and change the version date |
 | `tools/build_network.py` | Draws the network pictures |
 | `brand/` | The original red logo and the gold versions |
 | `tools/build_logo.py` | Makes the gold versions. Two constants set the colours |
@@ -36,6 +37,14 @@ For showing the site only. Pages can't run the form's function, so it gets the p
 2. Go to Actions > Preview on GitHub Pages > **Run workflow**.
 
 After that, every push to `main` updates it. The repository has to be public, unless the account has a paid plan. When the real site is up, delete `.github/workflows/pages.yml` and turn Pages off.
+
+## Languages
+
+English is the default and is written in `site/index.html`. Dutch is in `site/lang.js` under the same keys (`data-t="key"` in the page). A link with `?lang=nl` opens the site in Dutch. `npm test` fails when a translation is missing.
+
+**For the backend:** the form sends the same English values in both languages, for example `source: "Someone invited me"`. It also sends `language` ("English" or "Dutch"), so the organisers know how to reply. For a 422 the page shows its own message in the visitor's language, so `fields` only needs the right keys.
+
+The JSON that `POST /api/apply` receives: `name`, `age`, `email`, `phone`, `why`, `done`, `bring`, `source`, `inviter`, `via`, `detail`, `questions`, `terms`, `language`, `company_site` (spam trap) and `requestId`. All are strings.
 
 ## Put it online
 

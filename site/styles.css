@@ -231,6 +231,8 @@ footer nav a:hover { color: var(--gold); }
   .join h3 { margin: 0 0 6px; align-self: end; }
   form .button { justify-self: stretch; }
 }
+/* "Aanmelden" is wider than "Apply", so the name in the bar is smaller in Dutch. */
+@media (max-width: 430px) { :lang(nl) .top .button { padding-inline: 10px; } :lang(nl) .brand { font-size: .88rem; } }
 @media (max-width: 380px) { .brand span { display: none; } }
 @media (max-width: 360px) {
   .inside { gap: 16px; }

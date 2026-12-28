@@ -22,6 +22,8 @@ const page = (await readFile(new URL("index.html", from), "utf8"))
   .replace("</body>", `${keep.trim()}\n</body>`);
 if (!page.includes("This is a preview.")) throw new Error("The preview note found no place in index.html. Update the text it looks for.");
 await writeFile(new URL("index.html", to), page);
-const terms = (await readFile(new URL("terms.html", from), "utf8")).replace('<link rel="icon"', '<meta name="robots" content="noindex">\n<link rel="icon"');
-await writeFile(new URL("terms.html", to), terms);
+for (const name of ["terms.html", "terms-nl.html"]) {
+  const terms = (await readFile(new URL(name, from), "utf8")).replace('<link rel="icon"', '<meta name="robots" content="noindex">\n<link rel="icon"');
+  await writeFile(new URL(name, to), terms);
+}
 console.log("preview/ is ready");

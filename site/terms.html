@@ -2,6 +2,7 @@
 <!--
   Terms of Service. Applicants agree to this page, so treat edits as a legal change:
   update the "Version of" date with every edit. The numbers come from CSS (.legal in styles.css).
+  terms-nl.html is the Dutch version: make every edit in both, with the same section ids.
   See "Still open" in README.md.
 -->
 <html lang="en">
@@ -21,6 +22,11 @@
 
 <header class="top">
   <a class="brand" href="index.html"><img src="assets/spade.svg" alt="" width="30" height="33"><span>The Surinam Inner Circle</span></a>
+  <!-- Language. The two Terms pages link to each other; lang.js remembers the choice. -->
+  <div class="lang" role="group" aria-label="Language">
+    <a href="terms.html" data-lang="en" lang="en" aria-label="English" aria-current="page">EN</a>
+    <a href="terms-nl.html" data-lang="nl" lang="nl" aria-label="Nederlands">NL</a>
+  </div>
   <a class="button small" href="index.html#apply">Apply</a>
 </header>
 
@@ -112,6 +118,8 @@
 
   <a class="button" href="index.html#apply">Go to the application</a>
 </main>
+
+<script src="lang.js"></script>
 
 </body>
 </html>
