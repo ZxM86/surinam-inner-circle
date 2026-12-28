@@ -237,8 +237,10 @@ function fit(canvas, changed) {
   const preview = document.documentElement.hasAttribute("data-preview");
   const field = (id) => document.getElementById(id);
   const value = (id) => (field(id).type === "checkbox" ? (field(id).checked ? "yes" : "") : field(id).value.trim());
-  const digits = (text) => text.replace(/\D/g, "");
-  let requestId = null; // stays the same when someone retries, so the email arrives once
+  // A whole international number. Keep it the same as phoneNumber() in lib/fields.js, which explains it.
+  const isPhone = (text) => /^(597\d{6,7}|(?!597)[1-9]\d{7,14})$/.test(text.replace("(0)", "").replace(/\D/g, "").replace(/^00/, "").replace(/^(31|32|33|44|49|594|597)0/, "$1"));
+  let requestId = null; // the same for every try from this page, so a corrected application keeps its number
+  let lastAnswers = "", firstTried = ""; // the same answers keep the same time, so a retry arrives once
 
   // One entry per required answer, in the order of the form. Returns the key of a message in
   // lang.js, or an empty string when the answer is fine.
@@ -246,7 +248,7 @@ function fit(canvas, changed) {
     name: (v) => (v.length < 2 ? "needName" : ""),
     age: (v) => (!v ? "needAge" : !/^\d{1,3}$/.test(v) || v > 110 ? "badAge" : v < 18 ? "tooYoung" : ""),
     email: (v) => (!v ? "needEmail" : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? "" : "badEmail"),
-    phone: (v) => (!v ? "needPhone" : !/^(\+|00)/.test(v) ? "needCode" : !/^[+\d\s().-]+$/.test(v) || digits(v).length < 8 || digits(v).length > 17 ? "badPhone" : ""),
+    phone: (v) => (!v ? "needPhone" : !/^(\+|00)/.test(v) ? "needCode" : !/^[+\d\s().-]+$/.test(v) || !isPhone(v) ? "badPhone" : ""),
     why: (v) => (v ? "" : "needWhy"),
     done: (v) => (v ? "" : "needDone"),
     bring: (v) => (v ? "" : "needBring"),
@@ -312,6 +314,7 @@ function fit(canvas, changed) {
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (send.disabled) return; // still sending
     problem.hidden = true;
     let first = null;
     for (const id of Object.keys(checks)) {
@@ -329,33 +332,47 @@ function fit(canvas, changed) {
     if (!invited()) data.inviter = data.via = "";
     if (field("elsewhere").hidden) data.detail = "";
     requestId ??= crypto.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    const answers = { ...data, language: lang.now === "nl" ? "Dutch" : "English", requestId };
+    if (lastAnswers !== JSON.stringify(answers)) {
+      lastAnswers = JSON.stringify(answers);
+      firstTried = new Date().toISOString();
+    }
     send.disabled = true;
     lang.say(send, "sending");
+    let status = 0, result = {};
     try {
       const response = await fetch(form.action, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, language: lang.now === "nl" ? "Dutch" : "English", requestId }),
+        body: JSON.stringify({ ...answers, submittedAt: firstTried }),
+        signal: AbortSignal.timeout?.(40_000), // longer than the server ever takes
       });
-      const result = await response.json().catch(() => ({}));
-      // The server checks everything again. 422 means it found a problem in these fields.
-      if (response.status === 422 && result.fields) {
-        Object.keys(result.fields).forEach((id) => field(id) && showError(id, checks[id]?.(value(id)) || "checkAnswer"));
-        field(Object.keys(result.fields)[0])?.focus();
-        return;
-      }
-      if (!response.ok) throw new Error(String(response.status));
-      form.reset();
-      finish("sentTitle", "sentText", false);
+      status = response.status;
+      result = (await response.json()) ?? {};
     } catch {
-      lang.say(problem, "notSent");
-      problem.hidden = false;
-    } finally {
-      send.disabled = false;
-      lang.say(send, "send");
+      // No answer, or not one of ours. It may still have arrived, and sending it again is safe.
     }
+    send.disabled = false;
+    lang.say(send, "send");
+
+    if (result.ok) {
+      form.reset();
+      requestId = null;
+      field("reference").textContent = result.reference;
+      field("sent-reference").hidden = false;
+      return finish("sentTitle", "sentText", false);
+    }
+    // The server checks everything again, and names the fields that have a problem.
+    const wrong = Object.keys(result.fields ?? {}).filter((id) => field(id));
+    if (wrong.length) {
+      wrong.forEach((id) => showError(id, checks[id]?.(value(id)) || "checkAnswer"));
+      return field(wrong[0]).focus();
+    }
+    lang.say(problem, status === 429 ? "tooMany" : status >= 400 ? "notSentByUs" : "notSent");
+    problem.hidden = false;
   });
 
+  send.disabled = false; // older versions of Firefox remember it when someone reloads while sending
   askMore();
 }
 
