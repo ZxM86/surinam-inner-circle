@@ -1,4 +1,6 @@
-"""Cuts brand/original/logo-4-court-cards.svg into the files the site uses.
+"""Cuts brand/original/logo-4-court-cards.svg into gold versions.
+
+The site uses the spade and the favicon. The full logo and the cards go to brand/gold.
 
 Red becomes gold, and the K, Q and J indices become outlines so that they
 render without the Anton font. To go back to the red logo, set GOLD_ON_CARD
@@ -16,6 +18,7 @@ from fontTools.ttLib import TTFont
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "site" / "assets"
+GOLD_DIR = ROOT / "brand" / "gold"
 RED = "#CE1730"
 GOLD_ON_CARD = "#B5862A"
 GOLD_ON_DARK = "#D3A94C"
@@ -53,7 +56,7 @@ def dump(el):
 
 
 def write(name, viewbox, body, gold):
-    path = OUT / name
+    path = (OUT if name == "spade.svg" else GOLD_DIR) / name
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(f'<svg xmlns="{SVG}" viewBox="{viewbox}">{body.replace(RED, gold)}</svg>\n')
 
