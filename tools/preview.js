@@ -2,6 +2,7 @@
 // as a Claude artifact or on GitHub Pages. The form shows every step, but sends nothing.
 // SITE_URL, when set, is the preview's address. Chat apps need it to show the share image.
 // Without it this is the build for Claude, where the Terms open from the GitHub Pages copy.
+import { createHash } from "node:crypto";
 import { cp, readFile, rm, writeFile } from "node:fs/promises";
 
 const from = new URL("../site/", import.meta.url), to = new URL("../preview/", import.meta.url);
@@ -25,5 +26,16 @@ await writeFile(new URL("index.html", to), page);
 for (const name of ["terms.html", "terms-nl.html"]) {
   const terms = (await readFile(new URL(name, from), "utf8")).replace('<link rel="icon"', '<meta name="robots" content="noindex">\n<link rel="icon"');
   await writeFile(new URL(name, to), terms);
+}
+
+// GitHub Pages lets browsers keep files for ten minutes, so new HTML could meet an old stylesheet.
+// A version from the file's content makes browsers fetch it again exactly when it changed.
+const versions = {};
+for (const name of ["styles.css", "lang.js", "main.js"]) {
+  versions[name] = createHash("sha256").update(await readFile(new URL(name, from))).digest("hex").slice(0, 8);
+}
+for (const name of ["index.html", "terms.html", "terms-nl.html"]) {
+  const html = (await readFile(new URL(name, to), "utf8")).replace(/(href|src)="(styles\.css|lang\.js|main\.js)"/g, (_, kind, file) => `${kind}="${file}?v=${versions[file]}"`);
+  await writeFile(new URL(name, to), html);
 }
 console.log("preview/ is ready");
