@@ -1,6 +1,6 @@
 # The Surinam Inner Circle
 
-The landing page and application form. Plain HTML, CSS and JavaScript, plus one serverless function that emails each application to the administrator. There is no build step.
+The landing page and application form. Plain HTML, CSS and JavaScript, plus one serverless function that emails each application to the organisers. There is no build step.
 
 ## Run it
 
@@ -53,7 +53,7 @@ English is the default and is written in `site/index.html`. Dutch is in `site/la
 
 ## Good to know
 
-- Applications exist only in email, and go to one address. Nothing is stored in a database.
+- Applications exist only in email, and go to one mailbox that the organisers share. Nothing is stored in a database.
 - "Sent" means that Resend accepted the email. Look in Resend every week for emails that didn't arrive ([docs/setup.md](docs/setup.md#every-week)).
 - People decide who is admitted. The site never accepts, scores or invites anyone.
 - Spam protection is a hidden field, a limit per visitor and Vercel's firewall.

@@ -20,7 +20,6 @@ Tried out on the earlier version of `api/apply.js`, with a stand-in for Resend. 
 | **Low** | Invisible characters stayed in the answers | A name or link that looks different from what it is | They're removed |
 | **Low** | Numbers like `+31 (0)6 1234 5678` gave a link to the wrong number | The administrator reaches nobody, or someone else | The number is corrected, and the email shows both |
 | **Low** | The security policy allowed inline styles and more sources than the site uses | Less protection if a mistake gets into a page later | Only the site's own files, and no inline code |
-| **Low** | Several addresses in `MAIL_TO` worked without a warning | Applications in more mailboxes than intended | One address, unless someone changes it on purpose |
 
 Already right in the earlier version: typed text was escaped in the email, the settings came from environment variables, `.gitignore` covers `.env`, and there are no packages that can bring in a problem. We searched the whole Git history and found no keys or private addresses.
 

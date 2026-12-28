@@ -4,12 +4,15 @@ Do the steps in this order. Until everything is right, the form tells applicants
 
 You need the domain's DNS settings, a Vercel account, a Resend account, one mailbox, and the owner of this GitHub repository for steps 3 and 5. `your-domain.com` stands for the real domain everywhere below.
 
-## 1. The administrator's mailbox
+## 1. The shared mailbox
 
-Every application goes to one address. Make it a role address that can change hands, like `applications@your-domain.com`, and not someone's personal mail.
+Every application goes to one address, and all organisers open that same mailbox. Make it a role address that can change hands, like `applications@your-domain.com`, and not someone's personal mail.
 
-- Turn on two-step verification. This mailbox holds every application.
-- To let more people work in it later, share this mailbox instead of adding addresses. [administrators.md](administrators.md) says how.
+- **Make it a real mailbox.** A free Gmail account made for this works, and so does a mailbox on your own domain. An alias or a forwarding address has no inbox to share.
+- **Give every organiser access with their own login,** and keep the password to one person. In Gmail that's under **Settings > See all settings > Accounts and Import > Grant access to your account**, on a computer. The invitation expires after a week. With Google Workspace, every organiser needs an account in the same organisation. [Google explains every step](https://support.google.com/mail/answer/138350).
+- **Turn on two-step verification** for this mailbox and for every account that can open it. It holds every application.
+- **Applicants see who answers.** Gmail shows the address of the organiser who replies. In Google Workspace the administrator can choose to [show only the shared address](https://support.google.com/a/answer/7223765).
+- **Agree on who looks, and when.** Gmail's phone app has no notification settings for a mailbox that someone else shared.
 
 ## 2. Resend
 
@@ -59,6 +62,7 @@ Vercel puts every push to `main` online. In **Settings > Rules > Rulesets**, the
 Send one application in English and one in Dutch, at least one of them from a phone. Then check:
 
 - [ ] Both arrive in the inbox, not in spam, and once, also after a double click on the button.
+- [ ] Every organiser can open them in the shared mailbox, with their own login.
 - [ ] The reference number and the time (Paramaribo) match what you saw on the page.
 - [ ] Reply goes to the applicant. The Telegram and WhatsApp buttons open the right person.
 - [ ] The email's original source says `dkim=pass` and `dmarc=pass`.
@@ -72,11 +76,13 @@ In Resend, open **Emails** and look for **Bounced** and **Suppressed**. Those ap
 
 A mailbox gets suppressed after one permanent bounce or one spam report. Resend then skips it for every new application until someone removes it from the list.
 
-## Change the administrator's address
+## Change who gets the applications
 
-Change `MAIL_TO` in Vercel, redeploy and send a test. Nothing in the code changes.
+**An organiser joins or leaves:** give or remove their access to the mailbox, as in step 1. Nothing changes in Vercel.
 
-The form refuses to send when `MAIL_TO` has more than one address, so that applications don't go to more people by accident. To allow it, raise `MOST_RECIPIENTS` in `lib/settings.js` and separate the addresses with commas. Every address counts as an email in Resend's limits, and everyone sees the other addresses.
+**Another address:** change `MAIL_TO` in Vercel, redeploy and send a test. Nothing in the code changes.
+
+The form refuses to send when `MAIL_TO` has more than one address, so that applications don't go to more mailboxes by accident. To allow it, raise `MOST_RECIPIENTS` in `lib/settings.js` and separate the addresses with commas. Every address counts as an email in Resend's limits, and everyone sees the other addresses.
 
 ## If a key leaks
 

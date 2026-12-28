@@ -1,4 +1,4 @@
-// Receives an application from the form, checks it and emails it to the administrator.
+// Receives an application from the form, checks it and emails it to the organisers' mailbox.
 // How it works and why: docs/backend.md. Settings: .env.example.
 //
 // Answers with JSON. site/main.js turns it into a message in the applicant's language.

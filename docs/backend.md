@@ -58,7 +58,7 @@ Resend remembers an *idempotency key* for 24 hours. A second request with the sa
 - **The same answers again**, after a double click, a lost connection or an automatic retry, give the same email and so the same key. One email.
 - **Corrected answers** give a different email with its own key. It goes out as a new email under the same reference number, so the administrator can see that it replaces the earlier one.
 
-This only works while the same answers always give exactly the same email. So nothing in `lib/email.js` may depend on the current time or on chance, and that's why the page sends `submittedAt`. The function only believes that time when it's at most an hour old. Otherwise it uses its own.
+This only works while the same answers always give exactly the same email. So nothing in `lib/email.js` may depend on the current time or on chance, and that's why the page sends `submittedAt`. The function only believes that time when it's at most an hour old, and at most 5 minutes ahead for a clock that isn't exact. Otherwise it uses its own.
 
 ## When Resend is slow or refuses
 
@@ -72,7 +72,7 @@ Resend accepts 10 requests a second. In a simulation of that limit, 60 applicati
 - **After one permanent bounce or spam report, Resend skips that mailbox** for every new application, while it still accepts them. The weekly look in [setup.md](setup.md#every-week) is there for this.
 - **On the free plan, 100 emails a day is the end.** After that the applicant hears that sending failed.
 - **There is one copy.** Resend deletes its own after 30 days. An email that is deleted by mistake after that is gone.
-- **A duplicate is still possible,** when an applicant reloads the page and fills in everything again, or corrects something after a try that did arrive. In the second case the reference number is the same.
+- **A duplicate is still possible** in three cases: an applicant reloads the page and fills in everything again, corrects something after a try that did arrive, or sends again from a device with a wrong clock. In the last two the reference number is the same. A clock counts as wrong when it's more than 5 minutes ahead or an hour behind. The function then uses its own time, and the email shows that to the minute, so a second try in a later minute is a new email.
 
 A database solves the first four. [administrators.md](administrators.md#more-administrators) says when that's worth it.
 
