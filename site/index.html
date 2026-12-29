@@ -4,7 +4,7 @@
   Start with README.md. DESIGN.md has the rules for the look, PRODUCT.md what the site is for.
 
   Styling is in styles.css, behaviour in main.js, sending the email in api/apply.js.
-  Section order: hero, about, rules, join, apply, footer. The menu links to the section ids.
+  Section order: hero, motto, about, rules, join, apply, footer. The menu links to the section ids.
   English text is here and is the default. Dutch is in lang.js: every data-t="key" below has its
   translation there under the same key. Change both, then run: npm test
   Use curly apostrophes in visible text. Avoid casino words (table, seat, dealt) and ranks.
@@ -61,6 +61,14 @@
     <a class="button" href="#apply" data-t="applyJoin">Apply to join</a>
     <p class="terms" data-t="heroTerms">By invitation and application only<br>Established in 2026</p>
   </div>
+</section>
+
+<div class="rule" aria-hidden="true"></div>
+
+<!-- MOTTO. The logo and what the network stands for. -->
+<section class="motto" id="motto">
+  <img src="assets/logo.webp" alt="" width="880" height="880" loading="lazy">
+  <p data-t="motto">Suriname made us.<br>Ambition drives us.<br>Brotherhood binds us.</p>
 </section>
 
 <div class="rule" aria-hidden="true"></div>

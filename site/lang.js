@@ -89,6 +89,7 @@ const TEXT = {
     heroLead: "Surinaamse ambitie zit over de hele wereld. Hier komt het samen.",
     heroWhat: "Een besloten netwerk van ondernemers, bouwers en doeners.",
     heroTerms: "Alleen via uitnodiging en aanmelding<br>Opgericht in 2026",
+    motto: "Suriname maakte ons.<br>Ambitie drijft ons.<br>Broederschap bindt ons.",
     aboutTitle: "Er is al genoeg ruis.",
     aboutLead: "Daarom houden we de cirkel klein.",
     aboutProblem: "Je kunt duizend contacten hebben en toch niemand om te bellen. Niemand die al heeft gedaan wat jij probeert. Niemand die zegt dat er een gat in je plan zit.",

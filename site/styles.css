@@ -103,6 +103,11 @@ p { max-width: 62ch; text-wrap: pretty; }
 .inside .button { margin-top: 8px; }
 .terms { color: var(--silver); font-size: 1rem; line-height: 1.4; }
 
+/* Motto: the logo next to three short lines. */
+.motto { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: clamp(40px, 7vw, 112px); padding: 104px var(--side) 112px; }
+.motto img { width: 100%; max-width: 440px; height: auto; justify-self: end; }
+.motto p { max-width: none; color: var(--white); font: 400 clamp(1.9rem, 4.3vw, 3.7rem)/1.28 var(--display); letter-spacing: -.005em; }
+
 /* Noise becomes signal */
 .noise { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; min-height: min(860px, 94vh); padding-left: var(--side); }
 .noise .words { display: grid; gap: 24px; padding-block: 96px; }
@@ -216,6 +221,8 @@ footer nav a:hover { color: var(--gold); }
   .noise { grid-template-columns: minmax(0, 1fr); padding-inline: 0; min-height: 0; }
   .noise .words { padding: 72px var(--gutter) 0; }
   .noise canvas { height: 440px; min-height: 0; -webkit-mask: linear-gradient(transparent, #000 14%); mask: linear-gradient(transparent, #000 14%); }
+  .motto { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-block: 72px 80px; text-align: center; }
+  .motto img { justify-self: center; width: min(300px, 74vw); }
   .rules, .join { padding-block: 80px 88px; }
   .apply { padding-block: 80px 96px; }
   .rules dl div { grid-template-columns: minmax(0, 1fr); }
