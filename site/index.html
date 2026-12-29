@@ -238,7 +238,7 @@
       <label for="source" data-t="f_source">How did you find us?</label>
       <select id="source" name="source" required>
         <option value="" data-t="optChoose">Choose one</option>
-        <option value="Someone invited me" data-t="optInvited">Someone invited me</option>
+        <option value="A member proposed me" data-t="optProposed">A member proposed me</option>
         <option>LinkedIn</option>
         <option>Instagram</option>
         <option>Facebook</option>
@@ -249,16 +249,16 @@
         <option value="Somewhere else" data-t="optElsewhere">Somewhere else</option>
       </select>
     </div>
-    <!-- Shown and required only when the answer above is "Someone invited me". main.js compares
+    <!-- Shown and required only when the answer above is "A member proposed me". main.js compares
          that exact value, and so does lib/fields.js. Option values stay English in both languages. -->
     <div class="pair" id="invite" hidden>
       <div class="field">
-        <label for="inviter" data-t="f_inviter">Who invited you?</label>
+        <label for="inviter" data-t="f_inviter">Which member proposed you?</label>
         <input id="inviter" name="inviter" maxlength="120" autocomplete="off" aria-describedby="inviter-hint" required>
         <p class="hint" id="inviter-hint" data-t="inviterHint">First and last name.</p>
       </div>
       <div class="field">
-        <label for="via" data-t="f_via">Where did you get the invite?</label>
+        <label for="via" data-t="f_via">Where are you in touch with this member?</label>
         <select id="via" name="via" required>
           <option value="" data-t="optChoose">Choose one</option>
           <option>LinkedIn</option>

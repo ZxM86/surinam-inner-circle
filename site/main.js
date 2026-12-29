@@ -263,11 +263,11 @@ function fit(canvas, changed) {
     done: (v) => (v ? "" : "needDone"),
     bring: (v) => (v ? "" : "needBring"),
     source: (v) => (v ? "" : "needSource"),
-    inviter: (v) => (!invited() || isName(v) ? "" : "needInviter"),
-    via: (v) => (!invited() || v ? "" : "needVia"),
+    inviter: (v) => (!proposed() || isName(v) ? "" : "needInviter"),
+    via: (v) => (!proposed() || v ? "" : "needVia"),
     terms: (v) => (v ? "" : "needTerms"),
   };
-  const invited = () => value("source") === "Someone invited me";
+  const proposed = () => value("source") === "A member proposed me";
 
   // Shows a message under a field, or removes it when the message is empty.
   function showError(id, message) {
@@ -293,7 +293,7 @@ function fit(canvas, changed) {
 
   // Shows the follow-up questions that belong to the chosen source.
   function askMore() {
-    field("invite").hidden = !invited();
+    field("invite").hidden = !proposed();
     field("elsewhere").hidden = value("source") !== "Somewhere else";
     const open = Object.keys(SOCIALS).filter(chosen);
     Object.keys(SOCIALS).forEach((id) => { field(`social_${id}`).hidden = !open.includes(id); });
@@ -342,7 +342,7 @@ function fit(canvas, changed) {
     }
 
     const data = Object.fromEntries([...new FormData(form)].map(([key, text]) => [key, text.trim()]));
-    if (!invited()) data.inviter = data.via = "";
+    if (!proposed()) data.inviter = data.via = "";
     if (field("elsewhere").hidden) data.detail = "";
     Object.keys(SOCIALS).forEach((id) => { if (!chosen(id)) data[id] = ""; });
     requestId ??= crypto.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`;

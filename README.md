@@ -45,7 +45,7 @@ After that, every push to `main` updates it. The repository has to be public, un
 
 English is the default and is written in `site/index.html`. Dutch is in `site/lang.js` under the same keys (`data-t="key"` in the page). A link with `?lang=nl` opens the site in Dutch. `npm test` fails when a translation is missing.
 
-**For the backend:** the form sends the same English values in both languages, for example `source: "Someone invited me"`. It also sends `language` ("English" or "Dutch"), so the administrator knows how to reply. For a 422 the page shows its own message in the visitor's language, so `fields` only needs the right keys. [docs/backend.md](docs/backend.md) lists everything the page sends and gets back.
+**For the backend:** the form sends the same English values in both languages, for example `source: "A member proposed me"`. It also sends `language` ("English" or "Dutch"), so the administrator knows how to reply. For a 422 the page shows its own message in the visitor's language, so `fields` only needs the right keys. [docs/backend.md](docs/backend.md) lists everything the page sends and gets back.
 
 ## Put it online
 

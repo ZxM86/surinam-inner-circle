@@ -15,7 +15,7 @@ export const good = {
   source: "Instagram", inviter: "", via: "", detail: "", questions: "", leave_empty: "", terms: "yes",
   language: "Dutch", requestId: "abcd-1234-efgh",
 };
-export const invited = { ...good, source: "Someone invited me", inviter: "A Member", via: "TikTok" };
+export const proposed = { ...good, source: "A member proposed me", inviter: "A Member", via: "TikTok" };
 
 export function configure(settings) {
   Object.assign(process.env, { RESEND_API_KEY: "re_test", MAIL_FROM: "The Suriname Inner Circle <apply@example.com>", MAIL_TO: "admin@example.com", ...settings });

@@ -2,13 +2,13 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { FIELDS, phoneNumber, validate, profileLink } from "../lib/fields.js";
-import { good, invited } from "./helpers.js";
+import { good, proposed } from "./helpers.js";
 
 const wrong = (body) => Object.keys(validate(body).errors);
 
 test("a complete application has no problems", () => {
   assert.deepEqual(wrong(good), []);
-  assert.deepEqual(wrong(invited), []);
+  assert.deepEqual(wrong(proposed), []);
   assert.deepEqual(wrong({ ...good, source: "Somewhere else", detail: "A podcast", questions: "When?" }), []);
 });
 
@@ -16,7 +16,7 @@ test("every required answer is required, and blanks or other types don't count",
   for (const [key, rule] of Object.entries(FIELDS)) {
     if (rule.optional) continue;
     for (const value of [undefined, null, "", "   ", "\n\t", 27, true, {}, ["x"]]) {
-      assert.deepEqual(wrong({ ...invited, [key]: value }).slice(0, 1), [key], `${key} = ${JSON.stringify(value)}`);
+      assert.deepEqual(wrong({ ...proposed, [key]: value }).slice(0, 1), [key], `${key} = ${JSON.stringify(value)}`);
     }
   }
 });
@@ -26,7 +26,7 @@ test("an empty body reports every required field", () => {
 });
 
 test("an answer may be as long as the limit, and not one longer", () => {
-  const base = { ...invited, questions: "x" };
+  const base = { ...proposed, questions: "x" };
   for (const key of ["name", "why", "done", "bring", "questions", "inviter"]) {
     assert.deepEqual(wrong({ ...base, [key]: "x".repeat(FIELDS[key].max) }), []);
     assert.deepEqual(wrong({ ...base, [key]: "x".repeat(FIELDS[key].max + 1) }), [key]);
@@ -73,22 +73,22 @@ test("dropdown answers have to come from the dropdown", () => {
   assert.deepEqual(wrong({ ...good, source: "Twitter" }), ["source"]);
   assert.deepEqual(wrong({ ...good, source: "instagram" }), ["source"]);
   assert.deepEqual(wrong({ ...good, language: "Klingon" }), ["language"]);
-  assert.deepEqual(wrong({ ...invited, via: "Carrier pigeon" }), ["via"]);
+  assert.deepEqual(wrong({ ...proposed, via: "Carrier pigeon" }), ["via"]);
 });
 
-test("an invited applicant has to say who invited them and where", () => {
-  assert.deepEqual(wrong({ ...good, source: "Someone invited me" }), ["inviter", "via"]);
-  assert.deepEqual(wrong({ ...invited, inviter: "" }), ["inviter"]);
-  assert.deepEqual(wrong({ ...invited, inviter: "A" }), ["inviter"]);
-  assert.deepEqual(wrong({ ...invited, inviter: "12345" }), ["inviter"]);
-  assert.deepEqual(wrong({ ...invited, via: "" }), ["via"]);
+test("a proposed applicant has to name the member and where they are in touch", () => {
+  assert.deepEqual(wrong({ ...good, source: "A member proposed me" }), ["inviter", "via"]);
+  assert.deepEqual(wrong({ ...proposed, inviter: "" }), ["inviter"]);
+  assert.deepEqual(wrong({ ...proposed, inviter: "A" }), ["inviter"]);
+  assert.deepEqual(wrong({ ...proposed, inviter: "12345" }), ["inviter"]);
+  assert.deepEqual(wrong({ ...proposed, via: "" }), ["via"]);
 });
 
 test("follow-up answers that don't belong to the chosen source are left out", () => {
   const { values, errors } = validate({ ...good, inviter: "Someone Famous", via: "nonsense", detail: "x".repeat(9999) });
   assert.deepEqual(errors, {});
   assert.deepEqual([values.inviter, values.via, values.detail], ["", "", ""]);
-  assert.equal(validate({ ...invited, detail: "Elsewhere" }).values.detail, "");
+  assert.equal(validate({ ...proposed, detail: "Elsewhere" }).values.detail, "");
 });
 
 test("only known fields come out, whatever goes in", () => {
@@ -129,7 +129,7 @@ test("invisible characters are taken out, and ordinary writing stays", () => {
 test("no answer can keep the checks busy", () => {
   const started = performance.now();
   for (const text of ["a".repeat(50_000), "a.".repeat(25_000), `a@${"a-".repeat(25_000)}`, `a@${"a.".repeat(25_000)}`, "+".repeat(50_000), `+${"1 ".repeat(25_000)}`, "\r\n".repeat(25_000), "\u202e".repeat(50_000)]) {
-    for (const key of Object.keys(FIELDS)) validate({ ...invited, [key]: text });
+    for (const key of Object.keys(FIELDS)) validate({ ...proposed, [key]: text });
   }
   assert.ok(performance.now() - started < 1500, `took ${Math.round(performance.now() - started)} ms`);
 });

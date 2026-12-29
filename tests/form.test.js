@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { beforeEach, test } from "node:test";
 import { POST } from "../api/apply.js";
 import { phoneNumber, profileLink } from "../lib/fields.js";
-import { captureLogs, configure, fakeResend, good, invited, request } from "./helpers.js";
+import { captureLogs, configure, fakeResend, good, proposed, request } from "./helpers.js";
 import { openPage } from "./page.js";
 
 const { language, requestId, ...answers } = good;
@@ -114,7 +114,7 @@ for (const [code, text] of Object.entries(TEXTS)) {
 test("the page and the function agree on names", async () => {
   const page = openPage({ fetch: replies(502) });
   for (const [name, fine] of [["Ann Lee", true], ["Li", true], ["李娜", true], ["Ünal-2", true], ["A", false], ["12", false], ["+597 812 3456", false], ["--", false], ["😀😀", false]]) {
-    const typed = { ...answers, name, source: invited.source, inviter: name, via: invited.via };
+    const typed = { ...answers, name, source: proposed.source, inviter: name, via: proposed.via };
     page.fill(typed);
     await page.submit();
     assert.deepEqual(page.errors(), fine ? [] : ["name", "inviter"], name);
@@ -122,21 +122,21 @@ test("the page and the function agree on names", async () => {
     assert.deepEqual(Object.keys(answer.fields ?? {}), page.errors(), name);
   }
   assert.equal(page.text("name-error"), "Enter your name.");
-  assert.equal(page.text("inviter-error"), "Enter the name of the person who invited you.");
+  assert.equal(page.text("inviter-error"), "Enter the name of the member who proposed you.");
 });
 
 test("follow-up answers are only sent when they belong to the choice", async () => {
   const page = openPage({ fetch: online });
-  page.fill({ ...answers, source: "Someone invited me" });
+  page.fill({ ...answers, source: "A member proposed me" });
   assert.ok(page.shown("invite") && !page.shown("elsewhere"));
   await page.submit();
   assert.deepEqual(page.errors(), ["inviter", "via"]);
-  page.fill({ inviter: invited.inviter, via: invited.via });
+  page.fill({ inviter: proposed.inviter, via: proposed.via });
   await page.submit();
-  assert.match(resend.emails[0].text, /Invited by: A Member/);
+  assert.match(resend.emails[0].text, /Proposed by: A Member/);
 
   const other = openPage({ fetch: online });
-  other.fill({ ...answers, source: "Someone invited me", inviter: "A Member", via: "TikTok" });
+  other.fill({ ...answers, source: "A member proposed me", inviter: "A Member", via: "TikTok" });
   other.fill({ source: "Somewhere else", detail: "A podcast" });
   await other.submit();
   assert.match(resend.emails[1].text, /Found us at: A podcast/);
