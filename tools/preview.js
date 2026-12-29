@@ -10,7 +10,7 @@ const site = process.env.SITE_URL?.replace(/\/$/, "");
 await rm(to, { recursive: true, force: true });
 await cp(from, to, { recursive: true });
 
-const about = "Landing page of The Surinam Inner Circle, a vetted global network of Surinamese entrepreneurs, builders and operators. It explains who the group is for and how to join, and has an application form. Black ground, gold and white type, and a fine line drawing of equal points on a circle, all linked.";
+const about = "Landing page of The Suriname Inner Circle, a vetted global network of Surinamese entrepreneurs, builders and operators. It explains who the group is for and how to join, and has an application form. Black ground, gold and white type, and a fine line drawing of equal points on a circle, all linked.";
 const keep = await readFile(new URL("./preview-keep-form.html", import.meta.url), "utf8");
 const page = (await readFile(new URL("index.html", from), "utf8"))
   .replace('<html lang="en">', '<html lang="en" data-preview>')
@@ -23,6 +23,10 @@ const page = (await readFile(new URL("index.html", from), "utf8"))
   .replace("</body>", `${keep.trim()}\n</body>`);
 if (!page.includes("This is a preview.")) throw new Error("The preview note found no place in index.html. Update the text it looks for.");
 await writeFile(new URL("index.html", to), page);
+// The page for a wrong address starts its links with a slash, and the preview may live in a folder.
+const lost = new URL("404.html", to);
+if (site) await writeFile(lost, (await readFile(lost, "utf8")).replace(/(href|src)="\//g, `$1="${new URL(site).pathname.replace(/\/$/, "")}/`));
+else await rm(lost);
 for (const name of ["terms.html", "terms-nl.html"]) {
   const terms = (await readFile(new URL(name, from), "utf8")).replace('<link rel="icon"', '<meta name="robots" content="noindex">\n<link rel="icon"');
   await writeFile(new URL(name, to), terms);

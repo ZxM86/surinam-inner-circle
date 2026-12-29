@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { compose, referenceFor } from "../lib/email.js";
 import { FIELDS, validate } from "../lib/fields.js";
-import { good, invited } from "./helpers.js";
+import { good, proposed } from "./helpers.js";
 
 const about = { reference: "SIC-7F3K-92QD", submittedAt: new Date("2026-12-28T17:05:30Z") };
 const email = (body, more) => compose(validate(body).values, { ...about, ...more });
@@ -12,13 +12,13 @@ const readable = (html) => html.replace(/<br>/g, "\n").replace(/<[^>]+>/g, " ").
 const profiles = { linkedin: "test-person", instagram: "@test", facebook: "test.person", tiktok: "test", snapchat: "test", x: "test", youtube: "test", website: "example.com" };
 
 test("both versions hold everything the administrator needs", () => {
-  const { subject, text, html } = email({ ...invited, ...profiles, questions: "When do I hear back?" });
+  const { subject, text, html } = email({ ...proposed, ...profiles, questions: "When do I hear back?" });
   assert.equal(subject, "New application: Test Applicant (SIC-7F3K-92QD)");
   for (const version of [text, readable(html)]) {
     for (const part of [
       "SIC-7F3K-92QD", "28 December 2026, 14:05 (Paramaribo time)", "Test Applicant", "27", "test@example.com", "+597 812 3456",
       "Dutch", "Meet partners", "Built <b>a shop</b>", "Ten years in retail", "When do I hear back?",
-      "Someone invited me", "A Member", "TikTok", "Yes, the version of", "18 or older",
+      "A member proposed me", "A Member", "TikTok", "Yes, the version of", "18 or older",
       "Reply to this email", "Check a link before you open it", "don’t report it as spam", "delete this email by",
     ]) assert.ok(version.includes(part), `missing: ${part}`);
     for (const { label } of Object.values(FIELDS).filter(({ label }) => label !== "Found us at")) assert.ok(version.includes(label), `missing label: ${label}`);
@@ -29,7 +29,7 @@ test("both versions hold everything the administrator needs", () => {
 test("questions that weren't answered are left out", () => {
   const { text, html } = email(good);
   for (const version of [text, html]) {
-    assert.doesNotMatch(version, /Social media|LinkedIn|Invited by|Got the invite|Found us at|Questions for us/);
+    assert.doesNotMatch(version, /Social media|LinkedIn|Proposed by|In touch|Found us at|Questions for us/);
     assert.doesNotMatch(version, /undefined|null|NaN|\[object/);
   }
 });
@@ -46,10 +46,10 @@ test("profiles can be opened from the email, and a website stays plain text", ()
 
 test("what an applicant types can't become part of the page", () => {
   const nasty = `<script>alert(1)</script><img src=x onerror=alert(1)>"'></td></table><a href="https://evil.example">Click</a>&lt;`;
-  const { html } = email({ ...invited, name: nasty.slice(0, 120), why: nasty, done: nasty, bring: nasty, questions: nasty, inviter: nasty.slice(0, 120) });
+  const { html } = email({ ...proposed, name: nasty.slice(0, 120), why: nasty, done: nasty, bring: nasty, questions: nasty, inviter: nasty.slice(0, 120) });
   assert.doesNotMatch(html, /<script|<img|onerror=[^&]*>|<a href="https:\/\/evil/);
   const plain = email(good).html, tags = (text) => text.match(/<\/?[a-z][^>]*>/gi).filter((tag) => tag !== "<br>").length;
-  const extra = tags(email({ ...invited, questions: "x" }).html) - tags(html);
+  const extra = tags(email({ ...proposed, questions: "x" }).html) - tags(html);
   assert.equal(extra, 0, "typed text added or removed tags");
   assert.ok(tags(plain) > 20);
 });
@@ -68,7 +68,7 @@ test("the contact links open the right person", () => {
   assert.match(text, /https:\/\/t\.me\/\+31612345678\n/);
   assert.match(text, /https:\/\/wa\.me\/31612345678\n/);
   assert.match(text, /\+31 \(0\)6 1234 5678 \(international: \+31612345678\)/);
-  assert.match(html, /href="mailto:o&#39;brien%2Bx%26y@example\.com\?subject=Je%20aanmelding%20bij%20The%20Surinam%20Inner%20Circle%20\(SIC-7F3K-92QD\)"/);
+  assert.match(html, /href="mailto:o&#39;brien%2Bx%26y@example\.com\?subject=Je%20aanmelding%20bij%20The%20Suriname%20Inner%20Circle%20\(SIC-7F3K-92QD\)"/);
   assert.match(email({ ...good, language: "English" }).html, /\?subject=Your%20application%20to/);
   assert.doesNotMatch(email(good).text, /international:/); // already typed that way
 });
@@ -84,7 +84,7 @@ test("the date to delete by is always within the 6 months that the Terms promise
 });
 
 test("the same application always gives exactly the same email", () => {
-  assert.deepEqual(email(invited), email(structuredClone(invited)));
+  assert.deepEqual(email(proposed), email(structuredClone(proposed)));
   assert.deepEqual(email(good, { submittedAt: new Date("2026-12-28T17:05:59Z") }), email(good)); // seconds aren't shown
 });
 

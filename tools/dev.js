@@ -10,7 +10,7 @@ import { POST } from "../api/apply.js";
 const root = fileURLToPath(new URL("../site/", import.meta.url));
 const env = fileURLToPath(new URL("../.env", import.meta.url));
 if (existsSync(env)) process.loadEnvFile(env);
-const types = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".png": "image/png", ".txt": "text/plain" };
+const types = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".png": "image/png", ".webp": "image/webp", ".txt": "text/plain" };
 const port = process.env.PORT || 3000;
 const { headers: rules } = JSON.parse(await readFile(new URL("../vercel.json", import.meta.url), "utf8"));
 const headersFor = (path) => Object.fromEntries(rules.filter(({ source }) => new RegExp(`^${source}$`).test(path)).flatMap(({ headers }) => headers.map(({ key, value }) => [key, value])));
@@ -31,6 +31,7 @@ createServer(async (req, res) => {
     res.writeHead(200, { ...headersFor(pathname), "Content-Type": types[extname(path)] ?? "application/octet-stream" });
     res.end(file);
   } catch {
-    res.writeHead(404).end("Not found");
+    const lost = await readFile(join(root, "404.html"));
+    res.writeHead(404, { ...headersFor(pathname), "Content-Type": types[".html"] }).end(lost);
   }
 }).listen(port, "127.0.0.1", () => console.log(`http://localhost:${port}`));

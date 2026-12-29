@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { beforeEach, test } from "node:test";
 import * as api from "../api/apply.js";
 import { FIELDS } from "../lib/fields.js";
-import { captureLogs, configure, fakeResend, good, invited, newVisitor, send } from "./helpers.js";
+import { captureLogs, configure, fakeResend, good, proposed, newVisitor, send } from "./helpers.js";
 
 let logs, resend;
 beforeEach(() => { configure(); logs = captureLogs(); resend = fakeResend(); });
@@ -22,15 +22,15 @@ test("a complete application goes to the one administrator, who can reply to the
   const [email] = resend.emails;
   assert.equal(resend.emails.length, 1);
   assert.deepEqual(email.to, ["admin@example.com"]);
-  assert.equal(email.from, "The Surinam Inner Circle <apply@example.com>");
+  assert.equal(email.from, "The Suriname Inner Circle <apply@example.com>");
   assert.equal(email.reply_to, "test@example.com");
   assert.equal(email.subject, `New application: Test Applicant (${reference})`);
   assert.match(email.text, /https:\/\/wa\.me\/5978123456\n/);
   assert.ok(!email.html.includes("<b>a shop"));
 });
-test("an invitation names who invited them and where", async () => {
-  await send(invited);
-  assert.match(resend.emails[0].text, /Invited by: A Member\nGot the invite through: TikTok/);
+test("a proposed applicant names the member and where they are in touch", async () => {
+  await send(proposed);
+  assert.match(resend.emails[0].text, /Proposed by: A Member\nIn touch through: TikTok/);
 });
 test("missing and wrong answers come back per field, and nothing is sent", async () => {
   const response = await send({ ...good, name: " ", email: "nope", phone: "8123456", terms: "no" });
@@ -78,7 +78,7 @@ test("a body that is too large is refused, also when it lies about its size", as
   assert.ok(pulled < 10, `read ${pulled} parts`);
 });
 test("the longest application that the form allows still fits", async () => {
-  const longest = { ...invited, questions: "x" };
+  const longest = { ...proposed, questions: "x" };
   for (const [key, { max, lines }] of Object.entries(FIELDS)) if (lines || key === "name" || key === "inviter") longest[key] = "\u0905".repeat(max - 2) + (lines ? "\n" : " ") + "\u0905";
   assert.equal(await status({ ...longest, submittedAt: new Date().toISOString() }), 200);
 });
@@ -162,7 +162,7 @@ test("without a usable id every application still gets its own reference", async
 test("60 people at the same moment: every application arrives once, whole and unmixed", async () => {
   resend = fakeResend({ limit: 10, delay: 3 }); // above 10 at a time Resend refuses, like the real one
   const people = Array.from({ length: 60 }, (_, i) => ({
-    ...invited, name: `Person p${i}p`, email: `person${i}@example.com`, phone: `+59781${String(10_000 + i)}`,
+    ...proposed, name: `Person p${i}p`, email: `person${i}@example.com`, phone: `+59781${String(10_000 + i)}`,
     why: `why w${i}w`, done: `done d${i}d`, bring: `bring b${i}b`, inviter: `Member m${i}m`, language: i % 2 ? "Dutch" : "English",
     requestId: `request-${i}-abcdef`, submittedAt: now(),
   }));
@@ -197,7 +197,7 @@ test("when Resend refuses or doesn't answer, the applicant hears that it failed,
 test("missing or wrong settings: nothing is sent, and the log says which one without repeating it", async () => {
   const cases = [
     [{ RESEND_API_KEY: "" }, "RESEND_API_KEY"], [{ RESEND_API_KEY: "  " }, "RESEND_API_KEY"], [{ MAIL_FROM: "" }, "MAIL_FROM"], [{ MAIL_TO: "" }, "MAIL_TO"], [{ MAIL_TO: " , " }, "MAIL_TO"],
-    [{ MAIL_FROM: '"Quoted <apply@example.com>"' }, "MAIL_FROM"], [{ MAIL_FROM: "The Surinam Inner Circle" }, "MAIL_FROM"], [{ MAIL_TO: "not an address" }, "MAIL_TO"],
+    [{ MAIL_FROM: '"Quoted <apply@example.com>"' }, "MAIL_FROM"], [{ MAIL_FROM: "The Suriname Inner Circle" }, "MAIL_FROM"], [{ MAIL_TO: "not an address" }, "MAIL_TO"],
     [{ MAIL_TO: "first@private.example, second@private.example" }, "MAIL_TO has 2 addresses"],
   ];
   for (const [settings, expected] of cases) {
@@ -223,7 +223,7 @@ test("a mistake in the code gives a plain 500, without details", async () => {
   assert.doesNotMatch(logs.join(), /secret detail/);
 });
 test("the log never holds anything personal, whatever happens", async () => {
-  const address = "203.0.113.77", person = { ...invited, name: "Zanzibar Quux", email: "zanzibar@quux.example", phone: "+597 899 9999", why: "whywhy", inviter: "Invisible Friend" };
+  const address = "203.0.113.77", person = { ...proposed, name: "Zanzibar Quux", email: "zanzibar@quux.example", phone: "+597 899 9999", why: "whywhy", inviter: "Invisible Friend" };
   const run = (body, headers) => send(body, { "x-forwarded-for": address, ...headers });
   await run(person);
   await run({ ...person, leave_empty: "spamspam" });

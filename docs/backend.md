@@ -33,7 +33,7 @@ JSON, with every value as text. The page sends the same English values in both l
 | `why`, `done`, `bring` | Required, up to 3,000 characters each |
 | `questions` | Optional, up to 2,000 characters |
 | `source` | Required, one of the answers in the list |
-| `inviter`, `via` | Required after "Someone invited me", and ignored otherwise |
+| `inviter`, `via` | Required after "A member proposed me", and ignored otherwise |
 | `detail` | Optional after "Somewhere else", and ignored otherwise |
 | `terms` | Exactly `yes` |
 | `language` | `English` or `Dutch` |

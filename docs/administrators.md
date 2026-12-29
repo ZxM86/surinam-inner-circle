@@ -4,9 +4,9 @@ For the organisers. Every application is one email in the mailbox they share, an
 
 ## An application comes in
 
-1. Read it. The buttons at the top open a chat with the applicant in Telegram or WhatsApp, and Reply answers by email. The email says which language they prefer.
+1. Read it. The buttons at the top open a chat with the applicant in Telegram or WhatsApp (applicants give their WhatsApp number, which isn't always on Telegram), and Reply answers by email. The email says which language they prefer.
 2. Give the email a label for where it stands: **Pending**, **Under review**, **Approved**, **Rejected** or **Added to Telegram**. Add a second label with your name before you contact the applicant, so nobody else does the same.
-3. Check who it is before you admit anyone. The form can't know whether a name, number or invitation is real. Ask the person who is named as the inviter.
+3. Check who it is before you admit anyone. The form can't know whether a name, number or proposal is real. Ask the member who is named.
 4. Approved? Add the person to the Telegram group by hand, with their phone number. Some people don't allow that in their privacy settings. Send them a personal invite link then.
 
 Good to know:

@@ -6,13 +6,14 @@ import { test } from "node:test";
 import { FIELDS, TERMS_VERSION } from "./lib/fields.js";
 
 const read = (name) => readFileSync(new URL(`./site/${name}`, import.meta.url), "utf8");
+const PAGES = ["index.html", "404.html", "terms.html", "terms-nl.html"];
 const page = read("index.html").replace(/<!--[\s\S]*?-->/g, ""), script = read("main.js");
 // lang.js is a plain browser script, so take only its TEXT object.
 const source = read("lang.js");
 const TEXT = new Function(`${source.slice(source.indexOf("const TEXT"), source.indexOf("const lang ="))}; return TEXT;`)();
-const marked = [...page.matchAll(/data-t(?:-label)?="(\w+)"/g)].map((m) => m[1]);
+const marked = [...(page + read("404.html")).matchAll(/data-t(?:-label)?="(\w+)"/g)].map((m) => m[1]);
 
-test("every marked text in index.html has a Dutch version", () => {
+test("every marked text has a Dutch version", () => {
   assert.deepEqual(marked.filter((key) => !TEXT.nl[key]), []);
 });
 test("every script message exists in both languages", () => {
@@ -33,7 +34,7 @@ test("a visitor who reads the Terms in Dutch comes back to the Dutch page", () =
   assert.deepEqual(back, ["index.html?lang=nl", "index.html?lang=nl#apply", "index.html?lang=nl#apply"]);
 });
 test("the language buttons can be called by what they show", () => {
-  for (const name of ["index.html", "terms.html", "terms-nl.html"]) {
+  for (const name of PAGES) {
     const buttons = [...read(name).matchAll(/data-lang="\w+"[^>]* aria-label="([^"]+)"[^>]*>(\w+)</g)];
     assert.equal(buttons.length, 2, name);
     for (const [, label, shown] of buttons) assert.ok(label.startsWith(shown), `${name}: ${label}`);
@@ -81,6 +82,19 @@ test("the share image is small enough for WhatsApp and has the size that the pag
   const says = (name) => Number(page.match(new RegExp(`og:image:${name}" content="(\\d+)"`))?.[1]);
   assert.deepEqual([says("width"), says("height")], [image.readUInt32BE(16), image.readUInt32BE(20)]);
 });
+test("every picture, style and script that a page names exists", () => {
+  for (const name of [...PAGES, "styles.css"]) {
+    const text = read(name).replace(/<!--[\s\S]*?-->/g, "");
+    for (const [, path] of text.matchAll(/(?:src|href|content)="\/?((?:assets\/)?[\w./-]+\.(?:webp|png|svg|woff2|css|js))"|url\("(assets\/[^"]+)"\)/g)) if (path) readFileSync(new URL(`./site/${path}`, import.meta.url));
+  }
+});
+test("the page for a wrong address works at any depth", () => {
+  const links = [...read("404.html").matchAll(/(?:src|href)="([^"]*)"/g)].map((m) => m[1]);
+  assert.deepEqual(links.filter((link) => !link.startsWith("/")), []);
+});
+test("the chat has a complete WhatsApp number", () => {
+  assert.match(page, /id="chat" data-number="[1-9]\d{7,14}"/);
+});
 test("the spam trap has no name that a browser fills in by itself", () => {
   const trap = page.match(/<div class="trap"[\s\S]*?<\/div>/)[0];
   assert.match(trap, /name="leave_empty" tabindex="-1" autocomplete="off"/);
@@ -94,11 +108,11 @@ test("the pages need nothing that the security policy blocks", () => {
   const policy = headers[0].headers.find(({ key }) => key === "Content-Security-Policy").value;
   assert.match(policy, /default-src 'none'.*script-src 'self';.*frame-ancestors 'none'/);
   assert.doesNotMatch(policy, /unsafe|https?:|\*/);
-  for (const name of ["index.html", "terms.html", "terms-nl.html"]) {
+  for (const name of PAGES) {
     const html = read(name).replace(/<!--[\s\S]*?-->/g, "");
     assert.doesNotMatch(html, /<style|\sstyle="|\son\w+="|<script(?![^>]*\ssrc=)|<(?:script|img|link)[^>]*(?:src|href)="(?:https?:)?\/\//, name);
   }
 });
 test("nothing that belongs on the server is in the pages", () => {
-  for (const name of ["index.html", "terms.html", "terms-nl.html", "main.js", "lang.js"]) assert.doesNotMatch(read(name), /RESEND|MAIL_TO|MAIL_FROM|re_[A-Za-z0-9]{8}/, name);
+  for (const name of [...PAGES, "main.js", "lang.js"]) assert.doesNotMatch(read(name), /RESEND|MAIL_TO|MAIL_FROM|re_[A-Za-z0-9]{8}/, name);
 });
