@@ -22,6 +22,7 @@ Copy `.env.example` to `.env` to send real email while testing. Without it the f
 | `site/styles.css` | All styling. Colours and fonts are at the top |
 | `site/main.js` | Network drawings and form |
 | `api/apply.js` | Receives an application and answers the page |
+| `worker.js`, `wrangler.jsonc`, `site/_headers` | How Cloudflare runs the site |
 | `lib/` | The parts of that function. The questions and their rules are in `lib/fields.js` |
 | `site.test.js`, `tests/` | The tests |
 | `docs/` | [Put it online](docs/setup.md), [how the function works](docs/backend.md), [security and privacy](docs/security.md), [working with applications](docs/administrators.md) |
@@ -51,14 +52,14 @@ English is the default and is written in `site/index.html`. Dutch is in `site/la
 
 ## Put it online
 
-[docs/setup.md](docs/setup.md) has every step for Resend, Vercel and its firewall, with the costs and what to do when something goes wrong. In short: verify a sending domain in Resend, set `RESEND_API_KEY`, `MAIL_FROM` and `MAIL_TO` in Vercel, add the firewall rule, and send a test in both languages.
+[docs/setup.md](docs/setup.md) has every step for the domain, Resend, Cloudflare and its firewall, with the costs and what to do when something goes wrong. In short: verify a sending domain in Resend, set `RESEND_API_KEY`, `MAIL_FROM` and `MAIL_TO` in Cloudflare, add the firewall rule, and send a test in both languages.
 
 ## Good to know
 
 - Applications exist only in email, and go to one mailbox that the organisers share. Nothing is stored in a database.
 - "Sent" means that Resend accepted the email. Look in Resend every week for emails that didn't arrive ([docs/setup.md](docs/setup.md#every-week)).
 - People decide who is admitted. The site never accepts, scores or invites anyone.
-- Spam protection is a hidden field, a limit per visitor and Vercel's firewall.
+- Spam protection is a hidden field, a limit per visitor and Cloudflare's firewall.
 - Keys and private addresses belong in environment variables, never in this repository. It's public.
 
 ## Working on it together
@@ -72,7 +73,6 @@ English is the default and is written in `site/index.html`. Dutch is in `site/la
 
 - The real form isn't connected. It needs a domain, hosting and the settings under "Put it online".
 - The Terms still have to say who is responsible for the information, and need a public contact address and a legal review. [docs/security.md](docs/security.md#privacy-for-the-organisers-to-decide) lists the points for it. The organisers also have to agree to what the Terms promise: 18 or older, 14 days to object, applications deleted within 6 months.
-- The owner chose Cloudflare as the host, and the Terms say so. The function and [docs/setup.md](docs/setup.md) are still made for Vercel.
 - When membership becomes paid, the site and both Terms pages have to change.
 
 ## Going back

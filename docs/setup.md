@@ -2,14 +2,17 @@
 
 Do the steps in this order. Until everything is right, the form tells applicants that sending failed and keeps their answers, so a half-finished setup doesn't lose anything.
 
-You need the domain's DNS settings, a Vercel account, a Resend account, one mailbox, and the owner of this GitHub repository for steps 3 and 5. `your-domain.com` stands for the real domain everywhere below.
+You need a domain, a Cloudflare account, a Resend account, one mailbox, and the owner of this GitHub repository for steps 3 and 5. Cloudflare hosts the site and the form. The domain can be registered anywhere, like Squarespace. `your-domain.com` stands for the real domain everywhere below.
+
+**No domain yet?** You can already try the whole form. Make the Resend account with the address of the shared mailbox, and skip the parts about the domain. In step 3, use `The Suriname Inner Circle <onboarding@resend.dev>` for `MAIL_FROM`. Resend [delivers from that address only to the account's own address](https://resend.com/docs/knowledge-base/403-error-resend-dev-domain), so `MAIL_TO` has to be exactly the same one. This is for testing, not for the real launch.
 
 ## Buying the domain
 
 - **Use an account that belongs to the group,** with two-step verification, and let two organisers have access to it. Whoever has this account controls the website and its email.
 - **Turn on automatic renewal and WHOIS privacy.** Without privacy, the owner's name and address can become public.
 - **Confirm the owner's email address** when the registrar asks for it. Until that's done, the domain can be taken offline.
-- **Is the DNS at Cloudflare? Set the records for Vercel to "DNS only".** Cloudflare turns its proxy on by default. All visitors then seem to come from a few addresses, and the limit in step 4 refuses real applicants. [Vercel advises against an extra proxy](https://vercel.com/docs/security/reverse-proxy) too.
+- **Let Cloudflare manage the DNS.** In Cloudflare, add the domain on the Free plan. It gives you two nameservers. At Squarespace, open the domain and choose **DNS > Domain Nameservers > Use Custom Nameservers**, and paste both. It can take a day.
+- **Does the domain already have email or a website?** Check first that Cloudflare copied every record. The records at Squarespace stop counting after the change.
 
 ## 1. The shared mailbox
 
@@ -25,45 +28,44 @@ Every application goes to one address, and all organisers open that same mailbox
 ## 2. Resend
 
 1. **Domains > Add domain.** Use a subdomain, like `mail.your-domain.com`. If something goes wrong with its reputation, the main domain doesn't suffer. Any region works, and Resend stores its data in the United States whichever you choose.
-2. Add the DNS records it shows (SPF and DKIM) where the domain is managed. Wait until the status is **Verified**.
+2. Click **Sign in to Cloudflare**, and Resend adds the DNS records (SPF and DKIM) itself. Wait until the status is **Verified**.
 3. Leave open and click tracking off, which is the default. It would change the links in the email and tell Resend when an application is read.
 4. If the domain has no DMARC record yet, add one: name `_dmarc.your-domain.com`, type TXT, value `v=DMARC1; p=none; rua=mailto:you@your-domain.com`. When the reports look good for a few weeks, change `none` to `quarantine`. The reports need a mailbox on your own domain. If there is none, leave out `; rua=…`.
-5. **API keys > Create API key.** Permission **Sending access**, and only for this domain. Copy it straight into Vercel in the next step, because Resend shows it once.
+5. **API keys > Create API key.** Permission **Sending access**, and only for this domain. Copy it straight into Cloudflare in the next step, because Resend shows it once.
 
-## 3. Vercel
+## 3. Cloudflare
 
-1. The owner of the GitHub repository imports it. Vercel [doesn't let collaborators do that](https://vercel.com/docs/git/vercel-for-github) for a repository on a personal account. There is nothing to fill in, because `vercel.json` has the settings.
-2. In **Settings > Environment Variables**, add these for **Production** only:
+1. The owner of the GitHub repository goes to **Workers & Pages > Create application > Import a repository** and chooses this one. Leave the build command empty and the deploy command on `npx wrangler deploy`. `wrangler.jsonc` has the other settings.
+2. The site is now on an address that ends in `workers.dev`. The form says that something went wrong on our side, because it has no settings yet.
+3. In the Worker, go to **Settings > Variables & Secrets** and add these for production. Choose the type **Secret** for all three: a new version of the site removes plain variables that aren't in `wrangler.jsonc`.
 
-   | Name | Value | Type |
-   | - | - | - |
-   | `RESEND_API_KEY` | `re_xxxxxxxxxxxx` | Secret |
-   | `MAIL_FROM` | `The Suriname Inner Circle <apply@mail.your-domain.com>`, without quotes | Config |
-   | `MAIL_TO` | `applications@your-domain.com`, one address | Secret |
+   | Name | Value |
+   | - | - |
+   | `RESEND_API_KEY` | `re_xxxxxxxxxxxx` |
+   | `MAIL_FROM` | `The Suriname Inner Circle <apply@mail.your-domain.com>`, without quotes |
+   | `MAIL_TO` | `applications@your-domain.com`, one address |
 
-   With Production only, test versions of the site can't send applications.
-3. Redeploy. Settings only reach new deployments.
-4. Connect the domain in **Settings > Domains**, with and without `www`. Vercel shows the DNS records to add and takes care of HTTPS.
-5. In `site/index.html`, change `og:image` to the full address, like `https://your-domain.com/assets/og.png`. Chat apps need that to show the image, and WhatsApp skips a large one, so keep it under 300 KB.
+4. Under **Domains** (or **Settings > Domains & Routes**), add the domain as a custom domain, with and without `www`. Cloudflare makes the DNS records and takes care of HTTPS.
+5. When the domain works, turn off the `workers.dev` address in the same place. The firewall below only protects the domain.
+6. In `site/index.html`, change `og:image` to the full address, like `https://your-domain.com/assets/og.png`. Chat apps need that to show the image, and WhatsApp skips a large one, so keep it under 300 KB.
 
-Vercel's terms allow the free Hobby plan only for personal or non-commercial use. A site made for a client, or a network that earns money, needs Pro. On Hobby, keep the repository public: from a private one, Vercel only puts the owner's own commits online.
+Leave **Bot Fight Mode** and **Web Analytics** off. Both add a script to the pages, which our security policy blocks, and the Terms don't mention them.
 
-## 4. Vercel's firewall
+## 4. Cloudflare's firewall
 
-The function stops an address after 20 applications in 10 minutes, but Vercel can run several copies of it and each counts for itself. The firewall counts for all of them together, per region, and stops requests before they cost anything.
+The function stops an address after 20 applications in 10 minutes, but Cloudflare runs many copies of it and each counts for itself. The firewall counts for a whole location, and stops requests before they reach the function.
 
-1. **Firewall > Configure > + New Rule.** Name it `Limit applications`.
-2. If **Request Path** equals `/api/apply`, and **Method** equals `POST`.
-3. Then **Rate Limit**, fixed window, **600 seconds**, **30 requests**, key **IP Address**. Save it and publish the change.
-4. **Firewall > Rules > Bot Management:** set **Bot Protection** to **Log** and publish. After a week, look in **Firewall > Traffic** whether it only matched bots. If so, change it to **Challenge**.
+1. Open the domain, then **Security > Security rules > Create rule > Rate limiting rules**. Name it `Limit applications`.
+2. When **URI Path** equals `/api/apply`.
+3. Count per **IP**, **10 requests** in **10 seconds**, then **Block**. The Free plan has one rule and only this period.
 
-During a real attack, choose **Enable Attack Mode** in the **⋯** menu at the top right of **Firewall**. Every visitor then gets a short browser check first, for as long as you choose. Someone who already has the form open can't send it until they reload the page, and loses their answers, so don't leave it on for longer than needed.
+During a real attack, turn on **Under Attack mode**. Every visitor then gets a short browser check first. Someone who already has the form open can't send it until they reload the page, and loses their answers, so don't leave it on for longer than needed.
 
-At an event where many people apply over one Wi-Fi network, raise both limits for that day: the rule here, and `max` in `api/apply.js`.
+At an event where many people apply over one Wi-Fi network, raise `max` in `api/apply.js` for that day.
 
 ## 5. GitHub
 
-Vercel puts every push to `main` online. In **Settings > Rules > Rulesets**, the owner can add a rule for `main`: require a pull request with one approval, require the **Tests** checks to pass, and block force pushes.
+Cloudflare puts every push to `main` online. In **Settings > Rules > Rulesets**, the owner can add a rule for `main`: require a pull request with one approval, require the **Tests** checks to pass, and block force pushes.
 
 ## 6. Test it
 
@@ -74,11 +76,11 @@ Send one application in English and one in Dutch, at least one of them from a ph
 - [ ] The reference number and the time (Paramaribo) match what you saw on the page.
 - [ ] Reply goes to the applicant. The Telegram and WhatsApp buttons open the right person.
 - [ ] The email's original source says `dkim=pass` and `dmarc=pass`.
-- [ ] **Logs** in Vercel shows `"event":"sent"`, without a name or an address.
+- [ ] **Observability** in the Worker shows `"event":"sent"`, without a name or an address.
 - [ ] The address opens with and without `www`, and `http://` goes to `https://`.
 - [ ] A link to the site in WhatsApp and Telegram shows the title and the image.
 
-Nothing arrived? Look in Resend under **Emails**. If it says **Bounced**, `MAIL_TO` was wrong: correct it, redeploy, and remove the address from **Emails > Suppressions** if it's listed there.
+Nothing arrived? Look in Resend under **Emails**. If it says **Bounced**, `MAIL_TO` was wrong: correct it, and remove the address from **Emails > Suppressions** if it's listed there.
 
 ## Every week
 
@@ -88,15 +90,15 @@ A mailbox gets suppressed after one permanent bounce or one spam report. Resend 
 
 ## Change who gets the applications
 
-**An organiser joins or leaves:** give or remove their access to the mailbox, as in step 1. Nothing changes in Vercel.
+**An organiser joins or leaves:** give or remove their access to the mailbox, as in step 1. Nothing changes in Cloudflare.
 
-**Another address:** change `MAIL_TO` in Vercel, redeploy and send a test. Nothing in the code changes.
+**Another address:** change `MAIL_TO` in Cloudflare and send a test. Nothing in the code changes.
 
 The form refuses to send when `MAIL_TO` has more than one address, so that applications don't go to more mailboxes by accident. To allow it, raise `MOST_RECIPIENTS` in `lib/settings.js` and separate the addresses with commas. Every address counts as an email in Resend's limits, and everyone sees the other addresses.
 
 ## If a key leaks
 
-Remove it in Resend under **API keys**, create a new one, change it in Vercel and redeploy.
+Remove it in Resend under **API keys**, create a new one, and change it in Cloudflare.
 
 ## What it costs
 
@@ -104,17 +106,17 @@ Prices in US dollars before tax, checked on 28 December 2026.
 
 | | To start | When it grows |
 | - | - | - |
-| [Vercel](https://vercel.com/pricing) | $0 on Hobby, only when non-commercial | $20 a month on Pro, per person who deploys |
+| [Cloudflare Workers](https://developers.cloudflare.com/workers/platform/pricing/) | $0, up to 100,000 form requests a day. Pages are free | $5 a month |
 | [Resend](https://resend.com/docs/knowledge-base/what-is-resend-pricing) | $0, up to 100 emails a day and 3,000 a month | $20 a month for 50,000, without a daily limit |
-| Firewall rule and Bot Protection | $0 | $0.50 per million allowed requests on Pro |
+| Firewall rule | $0 | $0 |
 | Mailbox | $0 with an existing one | [$7 to $8.40](https://support.google.com/a/answer/15400543) a month per person for Google Workspace |
-| **Together, a month** | **$0, or about $20 on Pro** | **about $40 to $50** |
+| **Together, a month** | **$0** | **about $25 to $35** |
 
 The domain comes on top, usually $10 to $20 a year.
 
 ## When something goes wrong
 
-**Logs** in Vercel has one line per event. Hobby keeps them for an hour and Pro for a day. They never hold personal information, only the reference number.
+**Observability** in the Worker has one line per event. They never hold personal information, only the reference number.
 
 | `event` | What it means | What to do |
 | - | - | - |
@@ -122,7 +124,7 @@ The domain comes on top, usually $10 to $20 a year.
 | `not_sent`, `401` or `403` | The key is wrong, or the domain isn't verified | Check steps 2 and 3 |
 | `not_sent`, `daily_quota_exceeded` | 100 emails today. It resets at 21:00 in Paramaribo | Go to Resend Pro if it happens more often |
 | `not_sent`, `timeout`, `unreachable` or `500` | Resend has a problem | Look at [Resend's status page](https://resend-status.com). Applicants can try again |
-| `not_configured` | A setting is missing or wrong. `problem` says which | Correct it and redeploy |
+| `not_configured` | A setting is missing or wrong. `problem` says which | Correct it in Cloudflare |
 | `too_many` | One address reached the limit | Nothing, unless it's an event (step 4) |
 | `spam_trap` | A bot filled in the hidden field | Nothing |
 | `unexpected_error` | A mistake in the code | Run `npm test`, and look at the last change |

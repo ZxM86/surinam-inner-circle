@@ -1,6 +1,6 @@
 # Security and privacy
 
-A review of the form and its function, on 28 December 2026. It lowers the known risks and doesn't prove that the form is secure. Nobody from outside has tested it, and it hasn't run on Vercel yet.
+A review of the form and its function, on 28 December 2026. It lowers the known risks and doesn't prove that the form is secure. Nobody from outside has tested it, and it hasn't run on Cloudflare itself yet, only in Cloudflare's local version.
 
 ## What was wrong and is fixed
 
@@ -9,12 +9,12 @@ Tried out on the earlier version of `api/apply.js`, with a stand-in for Resend. 
 | | Problem | What could happen | Now |
 | - | - | - | - |
 | **High** | The hidden spam trap was called `company_site`. Chrome recognises names with "company" and can fill them in by itself | A real applicant reads that the application is in, while it was thrown away as spam. We didn't see it happen, but the name fits the pattern in Chromium's source code | A name that browsers don't recognise, and a test that keeps it that way |
-| **High** | No limit. 200 applications in a row from one address gave 200 emails | A flooded mailbox, and Resend's 100 emails a day used up, so everyone else is refused | A limit per address in the function, and a firewall rule in [setup.md](setup.md#4-vercels-firewall) |
+| **High** | No limit. 200 applications in a row from one address gave 200 emails | A flooded mailbox, and Resend's 100 emails a day used up, so everyone else is refused | A limit per address in the function, and a firewall rule in [setup.md](setup.md#4-cloudflares-firewall) |
 | **Medium** | The function accepted `terms: "no"` | An application without permission to use the information | Only an explicit yes counts, and the email names the version of the Terms |
 | **Medium** | Other websites could send applications through their visitors | Spam from thousands of innocent addresses | Requests from other websites and other content types are refused |
 | **Medium** | A corrected application used the key of the first try | Resend refuses that, so the applicant was stuck until they reloaded the page and lost their answers | Every version of the answers has its own key |
 | **Medium** | One refusal by Resend was final, also when it was only busy | Applications failed when several people applied in the same second | It waits and tries again, up to 25 seconds |
-| **Medium** | Resend's error message went to the log as it was | Private email addresses in Vercel's logs | Only an error code and the reference number |
+| **Medium** | Resend's error message went to the log as it was | Private email addresses in the host's logs | Only an error code and the reference number |
 | **Medium** | Only the size that the sender claimed was checked | A large request was read completely before it was refused | It stops reading at 50 kB |
 | **Low** | Made-up answers for the dropdowns and the language were accepted | Misleading text in the email, like a member's name for someone who wasn't proposed | Only the answers on the form are accepted |
 | **Low** | Invisible characters stayed in the answers | A name or link that looks different from what it is | They're removed |
@@ -27,16 +27,16 @@ Already right in the earlier version: typed text was escaped in the email, the s
 
 | | Risk | What helps |
 | - | - | - |
-| **High until it's set** | The firewall rule doesn't exist by itself. Without it, only the function counts, and each copy of it counts for itself | [setup.md, step 4](setup.md#4-vercels-firewall) |
-| **High until it's set** | `main` isn't protected. Once Vercel is connected, one push by anyone with write access changes the live form | [setup.md, step 5](setup.md#5-github) |
+| **High until it's set** | The firewall rule doesn't exist by itself. Without it, only the function counts, and each copy of it counts for itself | [setup.md, step 4](setup.md#4-cloudflares-firewall) |
+| **High until it's set** | `main` isn't protected. Once Cloudflare is connected, one push by anyone with write access changes the live form | [setup.md, step 5](setup.md#5-github) |
 | **Medium** | The mailbox bounces or gets suppressed, and applications go missing while applicants read "sent" | [A weekly look](setup.md#every-week) in Resend, and later a database |
-| **Medium** | Someone with many addresses can still use up the 100 emails of a day | Bot Protection, Attack Mode, or Resend Pro |
+| **Medium** | Someone with many addresses can still use up the 100 emails of a day | The firewall rule, Under Attack mode, or Resend Pro |
 | **Medium** | Whoever gets into the mailbox can read every application | Two-step verification, and deleting on time |
 | **Medium** | Names, numbers and proposals can be false. The form doesn't check who owns them | The administrator checks before admitting anyone |
 | **Low** | A link in an application can be a trap for the administrator | The email warns about it. Mail apps can make a typed web address clickable by themselves |
-| **Low** | The hidden field only stops simple bots | Bot Protection |
+| **Low** | The hidden field only stops simple bots | Turnstile, if it becomes a problem |
 
-**Cloudflare Turnstile** isn't used. It works and is free, but it loads another company's script for every visitor, needs two more settings and exceptions in the security policy, and has to be in the Terms. Vercel's Bot Protection does the same job without that. If the site ever moves to another host, Turnstile is the right choice.
+**Cloudflare Turnstile** isn't used. It works and is free, but it loads another company's script for every visitor, needs two more settings and exceptions in the security policy, and has to be in the Terms. It's the first thing to add if bots get through.
 
 **A confirmation email to the applicant** isn't sent, on purpose. Anyone could then use the form to send our email to strangers. The page shows the reference number instead.
 
@@ -48,7 +48,6 @@ The code can't solve these. Most belong in the legal review of the Terms. This i
 2. **One checkbox covers three things:** being 18 or older, the Terms, and permission to use the information. EU law wants permission to be clearly separate from the rest, and part of the applicants will live there.
 3. **Deleting within 6 months is manual.** Every email shows the date, but nothing checks that it happens.
 4. **The proposing member's name** is information about someone who didn't fill in the form.
-5. **The Terms name the host.** They say Cloudflare, because the owner chose it. If the site goes to another host, change both pages and their date.
 
 Settled on 29 December 2026: the text above the form promises only the encrypted connection, and the Terms name the services, say that Resend keeps the email for 30 days in the United States, and mention internet addresses.
 
