@@ -9,8 +9,10 @@
     "run_worker_first": ["/api/*"],
     "not_found_handling": "404-page"
   },
-  // Every branch would get its own address with a form that sends real applications.
+  // No public address for older versions of the site: their form would send real applications.
   "preview_urls": false,
+  // Cloudflare builds every branch too, and that fails without this. A branch doesn't get the secrets.
+  "previews": {},
   // Keep our own log lines. The automatic ones hold details about the visitor.
   "observability": { "enabled": true, "logs": { "invocation_logs": false } }
 }
