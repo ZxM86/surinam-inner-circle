@@ -200,6 +200,10 @@ const lang = {
     document.querySelectorAll('a[href*="terms"]').forEach((e) => {
       e.setAttribute("href", e.getAttribute("href").replace(/terms(-nl)?\.html/, lang.now === "nl" ? "terms-nl.html" : "terms.html"));
     });
+    // On the page for a wrong address, the links to the home page keep the language too.
+    document.querySelectorAll('a[href^="/"]').forEach((e) => {
+      e.setAttribute("href", e.getAttribute("href").replace("?lang=nl", "").replace(/(?=#|$)/, lang.now === "nl" ? "?lang=nl" : ""));
+    });
     document.dispatchEvent(new Event("lang")); // main.js listens, because texts change size
   },
 
