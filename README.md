@@ -27,9 +27,11 @@ Copy `.env.example` to `.env` to send real email while testing. Without it the f
 | `docs/` | [Put it online](docs/setup.md), [how the function works](docs/backend.md), [security and privacy](docs/security.md), [working with applications](docs/administrators.md) |
 | `#chat` in `site/index.html` | WhatsApp question box. Set the number in `data-number` |
 | `site/terms.html`, `site/terms-nl.html` | Terms of Service in English and Dutch. Make every edit in both, and change the version date |
+| `site/404.html` | Page for an address that doesn't exist |
 | `tools/build_network.py` | Draws the network pictures |
-| `brand/` | The original red logo and the gold versions |
-| `tools/build_logo.py` | Makes the gold versions. Two constants set the colours |
+| `brand/original/logo-official.jpg` | The official logo. `tools/cut_logo.py` makes every size for the site from it, without the text |
+| `tools/share_image.html` | The picture that chat apps show with a link |
+| `brand/`, `tools/build_logo.py` | Earlier logos, no longer on the site |
 | `PRODUCT.md`, `DESIGN.md` | What the site is for, and the rules behind the look |
 
 ## Show it on GitHub Pages
@@ -68,10 +70,10 @@ English is the default and is written in `site/index.html`. Dutch is in `site/la
 
 ### Still open
 
-- The WhatsApp number for the chat isn't set (`data-number` on `#chat` in `site/index.html`). Until then the preview says so and the real site hides the chat.
 - The real form isn't connected. It needs a domain, hosting and the settings under "Put it online".
-- The Terms need a public contact address and a legal review. [docs/security.md](docs/security.md#privacy-for-the-organisers-to-decide) lists the points for it. The organisers also have to agree to what the Terms promise: 18 or older, 14 days to object, applications deleted within 6 months.
-- The client still has to confirm the name ("The Suriname Inner Circle" or "Suriname Inner Circle") and whether the spade stays as the logo.
+- The Terms still have to say who is responsible for the information, and need a public contact address and a legal review. [docs/security.md](docs/security.md#privacy-for-the-organisers-to-decide) lists the points for it. The organisers also have to agree to what the Terms promise: 18 or older, 14 days to object, applications deleted within 6 months.
+- The owner chose Cloudflare as the host, and the Terms say so. The function and [docs/setup.md](docs/setup.md) are still made for Vercel.
+- When membership becomes paid, the site and both Terms pages have to change.
 
 ## Going back
 
