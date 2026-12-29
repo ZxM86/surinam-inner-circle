@@ -1,6 +1,6 @@
-"""Cuts brand/original/logo-4-court-cards.svg into gold versions.
+"""Cuts brand/original/logo-4-court-cards.svg into gold versions, in brand/gold.
 
-The site uses the spade and the favicon. The full logo and the cards go to brand/gold.
+The site no longer uses these. Its logo is brand/original/logo-official.jpg, see cut_logo.py.
 
 Red becomes gold, and the K, Q and J indices become outlines so that they
 render without the Anton font. To go back to the red logo, set GOLD_ON_CARD
@@ -17,7 +17,6 @@ from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.ttLib import TTFont
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "site" / "assets"
 GOLD_DIR = ROOT / "brand" / "gold"
 RED = "#CE1730"
 GOLD_ON_CARD = "#B5862A"
@@ -56,7 +55,7 @@ def dump(el):
 
 
 def write(name, viewbox, body, gold):
-    path = (OUT if name == "spade.svg" else GOLD_DIR) / name
+    path = GOLD_DIR / name
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(f'<svg xmlns="{SVG}" viewBox="{viewbox}">{body.replace(RED, gold)}</svg>\n')
 
@@ -90,7 +89,7 @@ write("cards/back.svg", "0 0 250 350", back, GOLD_ON_DARK)
 
 # Small sizes: the plain spade, because the detail inside it is lost there.
 plain = spade[0].get("d")
-(OUT / "favicon.svg").write_text(
+(GOLD_DIR / "favicon.svg").write_text(
     f'<svg xmlns="{SVG}" viewBox="0 0 440 440"><rect width="440" height="440" rx="88" fill="#0D0B0B"/>'
     f'<path transform="translate(52 44) scale(.84)" fill="{GOLD_ON_DARK}" d="{plain}"/></svg>\n')
 print("wrote", len(names) + 4, "files")
