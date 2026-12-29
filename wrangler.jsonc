@@ -1,0 +1,18 @@
+// Settings for Cloudflare, see docs/setup.md. The secrets are in Cloudflare, never here.
+{
+  "name": "surinam-inner-circle", // the same as the project in Cloudflare, or the deploy fails
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"], // for node:crypto and process.env
+  "assets": {
+    "directory": "site",
+    "run_worker_first": ["/api/*"],
+    "not_found_handling": "404-page"
+  },
+  // No public address for older versions of the site: their form would send real applications.
+  "preview_urls": false,
+  // Cloudflare builds every branch too, and that fails without this. A branch doesn't get the secrets.
+  "previews": {},
+  // Keep our own log lines. The automatic ones hold details about the visitor.
+  "observability": { "enabled": true, "logs": { "invocation_logs": false } }
+}

@@ -10,6 +10,8 @@ const site = process.env.SITE_URL?.replace(/\/$/, "");
 await rm(to, { recursive: true, force: true });
 await cp(from, to, { recursive: true });
 
+await rm(new URL("_headers", to)); // only Cloudflare reads it
+
 const about = "Landing page of The Suriname Inner Circle, a vetted global network of Surinamese entrepreneurs, builders and operators. It explains who the group is for and how to join, and has an application form. Black ground, gold and white type, and a fine line drawing of equal points on a circle, all linked.";
 const keep = await readFile(new URL("./preview-keep-form.html", import.meta.url), "utf8");
 const page = (await readFile(new URL("index.html", from), "utf8"))

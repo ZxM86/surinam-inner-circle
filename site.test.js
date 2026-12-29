@@ -104,8 +104,7 @@ test("/api holds only what should have a public address", () => {
   assert.deepEqual(readdirSync(new URL("./api/", import.meta.url)), ["apply.js"]);
 });
 test("the pages need nothing that the security policy blocks", () => {
-  const { headers } = JSON.parse(readFileSync(new URL("./vercel.json", import.meta.url), "utf8"));
-  const policy = headers[0].headers.find(({ key }) => key === "Content-Security-Policy").value;
+  const policy = read("_headers").match(/^\/\*\n(?:  .*\n)*?  Content-Security-Policy: (.*)$/m)[1];
   assert.match(policy, /default-src 'none'.*script-src 'self';.*frame-ancestors 'none'/);
   assert.doesNotMatch(policy, /unsafe|https?:|\*/);
   for (const name of PAGES) {

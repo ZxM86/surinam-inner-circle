@@ -1,5 +1,5 @@
 // Serves the site and the form's function on http://localhost:3000, with the headers from
-// vercel.json, so a header that breaks the page shows up here first. Reads .env if there is one.
+// site/_headers, so a header that breaks the page shows up here first. Reads .env if there is one.
 import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
@@ -12,8 +12,11 @@ const env = fileURLToPath(new URL("../.env", import.meta.url));
 if (existsSync(env)) process.loadEnvFile(env);
 const types = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".png": "image/png", ".webp": "image/webp", ".txt": "text/plain" };
 const port = process.env.PORT || 3000;
-const { headers: rules } = JSON.parse(await readFile(new URL("../vercel.json", import.meta.url), "utf8"));
-const headersFor = (path) => Object.fromEntries(rules.filter(({ source }) => new RegExp(`^${source}$`).test(path)).flatMap(({ headers }) => headers.map(({ key, value }) => [key, value])));
+const rules = (await readFile(join(root, "_headers"), "utf8")).replace(/^#.*\n/gm, "").trim().split(/\n\n+/).map((block) => {
+  const [path, ...lines] = block.split("\n");
+  return { path: new RegExp(`^${path.replace("*", ".*")}$`), headers: lines.map((line) => line.trim().split(/: (.*)/).slice(0, 2)) };
+});
+const headersFor = (path) => Object.fromEntries(rules.filter((rule) => rule.path.test(path)).flatMap(({ headers }) => headers));
 
 createServer(async (req, res) => {
   const { pathname } = new URL(req.url, "http://localhost");

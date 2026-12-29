@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { beforeEach, test } from "node:test";
 import * as api from "../api/apply.js";
 import { FIELDS } from "../lib/fields.js";
+import worker from "../worker.js";
 import { captureLogs, configure, fakeResend, good, proposed, newVisitor, send } from "./helpers.js";
 
 let logs, resend;
@@ -53,8 +54,16 @@ test("the time comes from the first attempt when that's believable, and else fro
 
 /* ---------- Requests that aren't an application ---------- */
 
-test("only POST exists, so Vercel answers other methods with 405", () => {
+test("an address that the visitor made up doesn't get around the limit", async () => {
+  const address = newVisitor(), statuses = [];
+  for (let i = 1; i <= 21; i++) statuses.push(await status(good, { "cf-connecting-ip": address, "x-forwarded-for": `198.51.100.${i}` }));
+  assert.deepEqual([statuses.filter((code) => code === 200).length, statuses.at(-1)], [20, 429]);
+});
+
+test("only POST exists, and worker.js answers the rest", async () => {
   assert.deepEqual(Object.keys(api), ["POST"]);
+  const ask = async (path, method) => (await worker.fetch(new Request(`https://circle.example${path}`, { method }))).status;
+  assert.deepEqual([await ask("/api/apply", "GET"), await ask("/api/apply", "DELETE"), await ask("/api/other", "POST"), await ask("/api/apply", "POST")], [405, 405, 404, 415]);
 });
 test("a body that isn't a JSON object is refused", async () => {
   for (const body of ["x", "", "{", "null", "[]", "1", '"text"', '{"name":']) assert.equal(await status(body), 400, body);
@@ -104,7 +113,7 @@ test("bots that fill in the hidden field get a normal answer, and nothing is sen
   assert.equal(resend.requests.length, 1); // only the second one
 });
 test("one address can send 20 applications in ten minutes, and other visitors don't notice", async () => {
-  const address = newVisitor(), from = (body = good) => send(body, { "x-forwarded-for": address });
+  const address = newVisitor(), from = (body = good) => send(body, { "cf-connecting-ip": address });
   for (let i = 0; i < 30; i++) assert.equal((await from({ ...good, email: "nope" })).status, 422); // mistakes don't count
   for (let i = 0; i < 20; i++) assert.equal((await from({ ...good, why: `Reason ${i}` })).status, 200);
   const refused = await from();
@@ -117,12 +126,12 @@ test("one connection doesn't get more room by changing its IPv6 address", async 
   // The second one is written with "::" early on: its first half is 2001:db8:0:0.
   for (const address of [(i) => `2001:db8:77:1:${i}::1`, (i) => `2001:DB8::${i}:2:3:4`]) {
     const statuses = [];
-    for (let i = 1; i <= 21; i++) statuses.push(await status(good, { "x-forwarded-for": address(i) }));
+    for (let i = 1; i <= 21; i++) statuses.push(await status(good, { "cf-connecting-ip": address(i) }));
     assert.deepEqual([statuses.slice(0, 20).every((s) => s === 200), statuses[20]], [true, 429]);
   }
-  assert.equal(await status(good, { "x-forwarded-for": "2001:db8:77:2::1" }), 200);
+  assert.equal(await status(good, { "cf-connecting-ip": "2001:db8:77:2::1" }), 200);
   // IPv4 written as IPv6: these are 21 different connections.
-  for (let i = 1; i <= 21; i++) assert.equal(await status(good, { "x-forwarded-for": `::ffff:203.0.113.${i}` }), 200);
+  for (let i = 1; i <= 21; i++) assert.equal(await status(good, { "cf-connecting-ip": `::ffff:203.0.113.${i}` }), 200);
 });
 
 /* ---------- Sending twice ---------- */
@@ -224,7 +233,7 @@ test("a mistake in the code gives a plain 500, without details", async () => {
 });
 test("the log never holds anything personal, whatever happens", async () => {
   const address = "203.0.113.77", person = { ...proposed, name: "Zanzibar Quux", email: "zanzibar@quux.example", phone: "+597 899 9999", why: "whywhy", inviter: "Invisible Friend" };
-  const run = (body, headers) => send(body, { "x-forwarded-for": address, ...headers });
+  const run = (body, headers) => send(body, { "cf-connecting-ip": address, ...headers });
   await run(person);
   await run({ ...person, leave_empty: "spamspam" });
   await run({ ...person, email: "zanzibar" });

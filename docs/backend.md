@@ -1,14 +1,15 @@
 # How the form's function works
 
 ```
-form in the browser  →  POST /api/apply on Vercel  →  Resend  →  the administrator's mailbox
-site/main.js            api/apply.js and lib/
+form in the browser  →  POST /api/apply on Cloudflare  →  Resend  →  the administrator's mailbox
+site/main.js            worker.js, api/apply.js and lib/
 ```
 
 There is no database, and there are no packages to install. An application exists only in memory while it's handled, and after that only in the email.
 
 | File | What |
 | - | - |
+| `worker.js` | Gives Cloudflare's request to `api/apply.js` |
 | `api/apply.js` | Takes the request and decides the answer |
 | `lib/fields.js` | Every question with its rules, in one list |
 | `lib/email.js` | Turns the answers into the email, as HTML and as plain text |
@@ -16,7 +17,7 @@ There is no database, and there are no packages to install. An application exist
 | `lib/limit.js` | Limits how often one visitor can send |
 | `lib/settings.js` | Reads and checks the environment variables |
 
-Vercel gives every file in `api/` its own public address. So only `apply.js` is there.
+`wrangler.jsonc` sends only `/api/*` to the function. Cloudflare serves the files in `site/` itself, with the headers in `site/_headers`.
 
 ## What the page sends
 
@@ -88,11 +89,11 @@ The comment above the form in `site/index.html` lists the places. `npm test` fai
 
 | File | What it checks |
 | - | - |
-| `site.test.js` | Both languages are complete, and the page, the function and `vercel.json` agree |
+| `site.test.js` | Both languages are complete, and the page, the function and `site/_headers` agree |
 | `tests/form.test.js` | The real page script with the real function, in English and Dutch |
 | `tests/apply.test.js` | The function as a whole: duplicates, many applicants at once, spam, failures, settings, logs |
 | `tests/fields.test.js`, `email`, `resend`, `limit` | Each part by itself |
 
 ## On another host
 
-`api/apply.js` exports a standard `POST(request)` that returns a `Response`, so it runs in most places. Check that the host sets the `x-forwarded-for` header itself. If visitors can choose it, they can get around the limit.
+`api/apply.js` exports a standard `POST(request)` that returns a `Response`, so it runs in most places. It needs three things from another host: the three settings in `process.env`, the headers from `site/_headers`, and the visitor's address. Change `visitor()` for that, because `cf-connecting-ip` only exists on Cloudflare. If visitors can choose the header it reads, they can get around the limit.

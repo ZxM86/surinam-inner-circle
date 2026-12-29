@@ -8,8 +8,7 @@
 //   429  too many from one address
 //   500  a mistake in this code 502  Resend refused or didn't answer   503  settings missing or wrong
 //
-// GitHub Pages can't run this file. Vercel does so by itself because it is in /api. Vercel gives
-// every file in /api its own public address, so the parts live in /lib and the tests in /tests.
+// GitHub Pages can't run this file. On Cloudflare, worker.js hands it every application.
 
 import { randomUUID } from "node:crypto";
 import { compose, referenceFor } from "../lib/email.js";
@@ -114,10 +113,11 @@ function parseObject(text) {
   }
 }
 
-// Vercel writes this header itself, so visitors can't choose their address. With IPv6 one
+// Cloudflare writes this header itself, so visitors can't choose their address. Don't use
+// x-forwarded-for: visitors can put anything in that one and get around the limit. With IPv6 one
 // connection has countless addresses, and only the first four groups stay the same.
 function visitor(request) {
-  const address = (request.headers.get("x-forwarded-for") ?? "").split(",")[0].trim().toLowerCase();
+  const address = (request.headers.get("cf-connecting-ip") ?? "").trim().toLowerCase();
   if (!address.includes(":") || address.includes(".")) return address;
   const groups = address.split("::")[0].split(":"); // "::" stands for zeros that were left out
   return [...groups, "0", "0", "0"].slice(0, 4).join(":");
