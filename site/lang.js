@@ -125,7 +125,7 @@ const TEXT = {
     step3Text: "Je wordt lid van de broederschap. Vanaf daar is het aan jou.",
     applyTitle: "Je kunt alleen blijven bouwen. Het hoeft niet.",
     applyIntro: "Meedoen is nu gratis en wordt later betaald, dus meld je snel aan. Het kost ongeveer vijf minuten. Een paar eerlijke zinnen per vraag is genoeg.",
-    secure: "<strong>Je gegevens zijn veilig.</strong> Ze gaan via een versleutelde verbinding, alleen de organisatoren lezen ze, en we verkopen ze nooit.",
+    secure: "<strong>Je gegevens gaan via een versleutelde verbinding.</strong> Alleen de organisatoren lezen ze, en we verkopen ze nooit.",
     f_name: "Naam",
     f_age: "Leeftijd",
     f_email: "E-mail",
