@@ -50,7 +50,7 @@ for (const [code, text] of Object.entries(TEXTS)) {
   test(`${code}: every kind of failure has its own message, and the answers stay`, async () => {
     for (const [fetch, message] of [
       [offline, text.connection], [replies(200, "<html>hotel wifi</html>"), text.connection], [replies(200), text.connection],
-      [replies(429), text.limit], [replies(429, "<html>Too many requests</html>"), text.limit], // Vercel's firewall doesn't answer with JSON
+      [replies(429), text.limit], [replies(429, "<html>Too many requests</html>"), text.limit], // Cloudflare's firewall doesn't answer with JSON
       [replies(502), text.ours], [replies(503), text.ours], [replies(504, "FUNCTION_INVOCATION_TIMEOUT"), text.ours], [replies(422, '{"fields":{"language":"x"}}'), text.ours],
     ]) {
       const page = open(fetch);

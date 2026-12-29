@@ -1,0 +1,16 @@
+// Settings for Cloudflare, see docs/setup.md. The secrets are in Cloudflare, never here.
+{
+  "name": "suriname-inner-circle",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"], // for node:crypto and process.env
+  "assets": {
+    "directory": "site",
+    "run_worker_first": ["/api/*"],
+    "not_found_handling": "404-page"
+  },
+  // Every branch would get its own address with a form that sends real applications.
+  "preview_urls": false,
+  // Keep our own log lines. The automatic ones hold details about the visitor.
+  "observability": { "enabled": true, "logs": { "invocation_logs": false } }
+}

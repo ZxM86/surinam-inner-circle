@@ -25,7 +25,7 @@ export function configure(settings) {
 let visitors = 0;
 export const newVisitor = () => `10.${visitors >> 16 & 255}.${visitors >> 8 & 255}.${visitors++ & 255}`;
 export function request(body, changes = {}) {
-  const headers = new Headers({ "content-type": "application/json", host: "circle.example", origin: "https://circle.example", "sec-fetch-site": "same-origin", "x-forwarded-for": newVisitor() });
+  const headers = new Headers({ "content-type": "application/json", host: "circle.example", origin: "https://circle.example", "sec-fetch-site": "same-origin", "cf-connecting-ip": newVisitor() });
   for (const [name, value] of Object.entries(changes)) headers.set(name, value);
   return new Request("https://circle.example/api/apply", { method: "POST", headers, body: typeof body === "string" ? body : JSON.stringify(body) });
 }
