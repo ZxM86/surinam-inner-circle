@@ -304,10 +304,6 @@ function fit(canvas, changed) {
     if (target.getAttribute("aria-invalid")) showError(target.id, checks[target.id]?.(value(target.id)));
     askMore();
   });
-  // Someone who taps a platform wants to type next. A script that restores the form doesn't.
-  form.addEventListener("change", ({ target, isTrusted }) => {
-    if (isTrusted && target.dataset.social && target.checked) field(target.dataset.social).focus();
-  });
   form.addEventListener("focusout", ({ target }) => {
     if (checks[target.id] && value(target.id)) showError(target.id, checks[target.id](value(target.id)));
   });

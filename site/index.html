@@ -162,9 +162,9 @@
     <!-- SOCIAL MEDIA. Optional. Choosing a platform shows its field; main.js leaves out the ones that
          aren't chosen. Every platform is in four places: here twice, SOCIALS in main.js and SOCIALS in
          lib/fields.js, which turns a username into a link for the email. -->
-    <fieldset class="socials">
+    <fieldset class="socials" aria-describedby="socials-hint">
       <legend data-t="socials">Your social media <em>optional</em></legend>
-      <p class="hint" data-t="socialsHint">Choose the ones you use, so we can see who you are and what you do. A username or a link is enough.</p>
+      <p class="hint" id="socials-hint" data-t="socialsHint">Choose the ones you use, so we can see who you are and what you do. A username or a link is enough.</p>
       <div class="chips">
         <label class="chip"><input type="checkbox" id="use_linkedin" data-social="linkedin"><span>LinkedIn</span></label>
         <label class="chip"><input type="checkbox" id="use_instagram" data-social="instagram"><span>Instagram</span></label>
