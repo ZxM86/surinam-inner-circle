@@ -416,6 +416,10 @@ function fit(canvas, changed) {
     (open ? text : button).focus();
   }
 
+  // On a short phone the button would cover the last lines at the top of the page. styles.css hides
+  // it there until those lines have scrolled away.
+  new IntersectionObserver(([lines]) => chat.classList.toggle("waits", lines.isIntersecting)).observe($(".hero .terms"));
+
   if (!number) lang.say($("#chat-note"), "chatPreview");
   chat.hidden = !number && !preview;
   text.addEventListener("input", link);

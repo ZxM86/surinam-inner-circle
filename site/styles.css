@@ -234,6 +234,7 @@ footer nav a:hover { color: var(--gold); }
   /* Out of the way while someone fills in the form with a phone keyboard open. */
   body:has(#form :is(input:not([type="checkbox"]), textarea, select):focus) .chat { display: none; }
 }
+@media (max-width: 660px) and (max-height: 660px) { .chat.waits .chat-button[aria-expanded="false"] { display: none; } }
 @media (max-width: 660px) {
   /* The name on two lines, so that it fits next to the longer Dutch button. */
   .brand { gap: 9px; font-size: 1rem; line-height: 1.15; white-space: normal; }
