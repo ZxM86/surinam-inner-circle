@@ -3,7 +3,7 @@
 
    Order: tokens, base, buttons, dividers, texture, then the page from top to bottom,
    the Terms page, and the smaller screens at the end.
-   Breakpoints: 1100 texture, 1000 menu, 860 one column, 560 phone, 360 small phone.
+   Breakpoints: 1100 texture, 1000 menu, 860 one column, 660 the name on two lines, 560 phone, 360 small phone.
 
    --side is the space left and right of the content. Use it for full-width sections. */
 
@@ -84,7 +84,7 @@ p { max-width: 62ch; text-wrap: pretty; }
 /* Top bar */
 .top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 32px; height: var(--bar); padding-inline: var(--gutter); background: var(--black); border-bottom: 1px solid var(--silver-line); }
 .brand { display: flex; align-items: center; gap: 12px; margin-right: auto; min-height: 44px; color: var(--white); font: 400 1.15rem/1 var(--display); text-decoration: none; white-space: nowrap; }
-.brand img { width: 48px; height: 48px; }
+.brand img { flex: none; width: 48px; height: 48px; }
 .lang { display: flex; border: 1px solid var(--silver-line); border-radius: 6px; }
 .lang > * { display: grid; place-items: center; min-width: 42px; min-height: 42px; padding: 0 8px; border: 0; border-radius: 5px; background: none; color: var(--silver); font: 500 .95rem/1 var(--body); text-decoration: none; cursor: pointer; }
 .lang > *:hover { color: var(--white); }
@@ -101,7 +101,8 @@ p { max-width: 62ch; text-wrap: pretty; }
 .inside .lead { max-width: 30ch; }
 .inside .what { color: var(--text); max-width: 34ch; }
 .inside .button { margin-top: 8px; }
-.terms { color: var(--silver); font-size: 1rem; line-height: 1.4; }
+.terms { color: var(--silver); font-size: 1rem; line-height: 1.5; }
+.terms strong { color: var(--white); font-weight: 500; }
 
 /* Motto: the logo next to three short lines. */
 .motto { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: clamp(40px, 7vw, 112px); padding: 104px var(--side) 112px; }
@@ -233,10 +234,16 @@ footer nav a:hover { color: var(--gold); }
   /* Out of the way while someone fills in the form with a phone keyboard open. */
   body:has(#form :is(input:not([type="checkbox"]), textarea, select):focus) .chat { display: none; }
 }
+@media (max-width: 660px) {
+  /* The name on two lines, so that it fits next to the longer Dutch button. */
+  .brand { gap: 9px; font-size: 1rem; line-height: 1.15; white-space: normal; }
+  .brand img { width: 42px; height: 42px; }
+  .brand span { width: min-content; min-width: 6.4em; }
+}
 @media (max-width: 560px) {
   .top { gap: 10px; }
   .top .button { padding-inline: 14px; }
-  .brand { gap: 9px; font-size: 1rem; }
+  .motto p { font-size: min(1.9rem, 8vw); }
   /* One button on phones: it shows the language you can switch to. */
   .lang > [aria-pressed="true"], .lang > [aria-current] { display: none; }
   .ways div { grid-template-columns: minmax(0, 1fr); }
@@ -253,9 +260,7 @@ footer nav a:hover { color: var(--gold); }
   .join h3 { margin: 0 0 6px; align-self: end; }
   form .button { justify-self: stretch; }
 }
-/* "Aanmelden" is wider than "Apply", so the name in the bar is smaller in Dutch. */
-@media (max-width: 430px) { :lang(nl) .top .button { padding-inline: 10px; } :lang(nl) .brand { font-size: .88rem; } }
-@media (max-width: 380px) { .brand span { display: none; } }
+@media (max-width: 340px) { .brand span { display: none; } }
 @media (max-width: 360px) {
   .inside { gap: 16px; }
 }
