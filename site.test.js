@@ -28,6 +28,18 @@ test("both Terms pages have the same sections", () => {
   assert.deepEqual(ids("terms-nl.html"), ids("terms.html"));
 });
 
+test("a visitor who reads the Terms in Dutch comes back to the Dutch page", () => {
+  const back = [...read("terms-nl.html").matchAll(/href="(index\.html[^"]*)"/g)].map((m) => m[1]);
+  assert.deepEqual(back, ["index.html?lang=nl", "index.html?lang=nl#apply", "index.html?lang=nl#apply"]);
+});
+test("the language buttons can be called by what they show", () => {
+  for (const name of ["index.html", "terms.html", "terms-nl.html"]) {
+    const buttons = [...read(name).matchAll(/data-lang="\w+"[^>]* aria-label="([^"]+)"[^>]*>(\w+)</g)];
+    assert.equal(buttons.length, 2, name);
+    for (const [, label, shown] of buttons) assert.ok(label.startsWith(shown), `${name}: ${label}`);
+  }
+});
+
 /* ---------- The page and lib/fields.js ---------- */
 
 const attributes = (id) => page.match(new RegExp(`<(?:input|textarea|select)[^>]* id="${id}"[^>]*>`))?.[0] ?? "";
@@ -63,6 +75,12 @@ test("the email names the version of the Terms that is online, and both language
 
 /* ---------- What goes online ---------- */
 
+test("the share image is small enough for WhatsApp and has the size that the page says", () => {
+  const image = readFileSync(new URL("./site/assets/og.png", import.meta.url));
+  assert.ok(image.length < 300_000, `${image.length} bytes`);
+  const says = (name) => Number(page.match(new RegExp(`og:image:${name}" content="(\\d+)"`))?.[1]);
+  assert.deepEqual([says("width"), says("height")], [image.readUInt32BE(16), image.readUInt32BE(20)]);
+});
 test("the spam trap has no name that a browser fills in by itself", () => {
   const trap = page.match(/<div class="trap"[\s\S]*?<\/div>/)[0];
   assert.match(trap, /name="leave_empty" tabindex="-1" autocomplete="off"/);
