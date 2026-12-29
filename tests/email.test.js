@@ -68,7 +68,7 @@ test("the contact links open the right person", () => {
   assert.match(text, /https:\/\/t\.me\/\+31612345678\n/);
   assert.match(text, /https:\/\/wa\.me\/31612345678\n/);
   assert.match(text, /\+31 \(0\)6 1234 5678 \(international: \+31612345678\)/);
-  assert.match(html, /href="mailto:o&#39;brien%2Bx%26y@example\.com\?subject=Je%20aanmelding%20bij%20The%20Surinam%20Inner%20Circle%20\(SIC-7F3K-92QD\)"/);
+  assert.match(html, /href="mailto:o&#39;brien%2Bx%26y@example\.com\?subject=Je%20aanmelding%20bij%20The%20Suriname%20Inner%20Circle%20\(SIC-7F3K-92QD\)"/);
   assert.match(email({ ...good, language: "English" }).html, /\?subject=Your%20application%20to/);
   assert.doesNotMatch(email(good).text, /international:/); // already typed that way
 });

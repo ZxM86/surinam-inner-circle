@@ -38,7 +38,7 @@ Every application goes to one address, and all organisers open that same mailbox
    | Name | Value | Type |
    | - | - | - |
    | `RESEND_API_KEY` | `re_xxxxxxxxxxxx` | Secret |
-   | `MAIL_FROM` | `The Surinam Inner Circle <apply@mail.your-domain.com>`, without quotes | Config |
+   | `MAIL_FROM` | `The Suriname Inner Circle <apply@mail.your-domain.com>`, without quotes | Config |
    | `MAIL_TO` | `applications@your-domain.com`, one address | Secret |
 
    With Production only, test versions of the site can't send applications.

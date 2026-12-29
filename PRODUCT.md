@@ -32,7 +32,7 @@ Questions come in through WhatsApp: the chat box on the site only opens WhatsApp
 - Open: hard admission requirements, domain name, membership cost (none stated, so the site doesn't mention one).
 
 ## Brand Commitments
-- Name: The Surinam Inner Circle (the country is spelled Suriname). A later brief wrote "Suriname Inner Circle (SIC)": to be confirmed.
+- Name: The Suriname Inner Circle, with the "e", as on the official logo.
 - Exclusive network, not a poker club.
 - Dark background, gold and white text, silver or grey dividers.
 - Logo: concept 4, traditional court cards, without text. Red is replaced by gold.

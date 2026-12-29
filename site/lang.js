@@ -42,7 +42,7 @@ const TEXT = {
     previewText: "You’re looking at the preview, so nothing was sent. On the real site this reads: your application is in, it’s being processed, and you’ll get a message on Telegram, WhatsApp or by email.",
     chatPreview: "This is a preview. Questions can’t be sent yet, because the WhatsApp number isn’t set.",
     chatClose: "Close the chat",
-    chatDefault: "Hi, I have a question about The Surinam Inner Circle.",
+    chatDefault: "Hi, I have a question about The Suriname Inner Circle.",
   },
 
   nl: {
@@ -75,7 +75,7 @@ const TEXT = {
     previewText: "Je bekijkt de voorbeeldversie, dus er is niets verstuurd. Op de echte site staat hier: je aanmelding is binnen, hij wordt verwerkt en je krijgt bericht via Telegram, WhatsApp of e-mail.",
     chatPreview: "Dit is een voorbeeldversie. Vragen versturen kan nog niet, omdat het WhatsApp-nummer nog niet is ingesteld.",
     chatClose: "Sluit de chat",
-    chatDefault: "Hoi, ik heb een vraag over The Surinam Inner Circle.",
+    chatDefault: "Hoi, ik heb een vraag over The Suriname Inner Circle.",
 
     // The page, from top to bottom
     skip: "Naar de inhoud",
@@ -92,7 +92,7 @@ const TEXT = {
     aboutTitle: "Er is al genoeg ruis.",
     aboutLead: "Daarom houden we de cirkel klein.",
     aboutProblem: "Je kunt duizend contacten hebben en toch niemand om te bellen. Niemand die al heeft gedaan wat jij probeert. Niemand die zegt dat er een gat in je plan zit.",
-    aboutAnswer: "In The Surinam Inner Circle vind je die mensen wel: Surinaamse ondernemers, bouwers en doeners, waar ter wereld ze ook terecht zijn gekomen. Iedereen bouwt. Iedereen helpt.",
+    aboutAnswer: "In The Suriname Inner Circle vind je die mensen wel: Surinaamse ondernemers, bouwers en doeners, waar ter wereld ze ook terecht zijn gekomen. Iedereen bouwt. Iedereen helpt.",
     connect: "Verbinden",
     share: "Delen",
     help: "Helpen",

@@ -1,4 +1,4 @@
-# The Surinam Inner Circle
+# The Suriname Inner Circle
 
 The landing page and application form. Plain HTML, CSS and JavaScript, plus one serverless function that emails each application to the organisers. There is no build step.
 
@@ -71,7 +71,7 @@ English is the default and is written in `site/index.html`. Dutch is in `site/la
 - The WhatsApp number for the chat isn't set (`data-number` on `#chat` in `site/index.html`). Until then the preview says so and the real site hides the chat.
 - The real form isn't connected. It needs a domain, hosting and the settings under "Put it online".
 - The Terms need a public contact address and a legal review. [docs/security.md](docs/security.md#privacy-for-the-organisers-to-decide) lists the points for it. The organisers also have to agree to what the Terms promise: 18 or older, 14 days to object, applications deleted within 6 months.
-- The client still has to confirm the name ("The Surinam Inner Circle" or "Suriname Inner Circle") and whether the spade stays as the logo.
+- The client still has to confirm the name ("The Suriname Inner Circle" or "Suriname Inner Circle") and whether the spade stays as the logo.
 
 ## Going back
 

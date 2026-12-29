@@ -18,7 +18,7 @@ export const good = {
 export const invited = { ...good, source: "Someone invited me", inviter: "A Member", via: "TikTok" };
 
 export function configure(settings) {
-  Object.assign(process.env, { RESEND_API_KEY: "re_test", MAIL_FROM: "The Surinam Inner Circle <apply@example.com>", MAIL_TO: "admin@example.com", ...settings });
+  Object.assign(process.env, { RESEND_API_KEY: "re_test", MAIL_FROM: "The Suriname Inner Circle <apply@example.com>", MAIL_TO: "admin@example.com", ...settings });
 }
 
 // Every call is a different visitor, unless the test gives an address.

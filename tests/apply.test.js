@@ -22,7 +22,7 @@ test("a complete application goes to the one administrator, who can reply to the
   const [email] = resend.emails;
   assert.equal(resend.emails.length, 1);
   assert.deepEqual(email.to, ["admin@example.com"]);
-  assert.equal(email.from, "The Surinam Inner Circle <apply@example.com>");
+  assert.equal(email.from, "The Suriname Inner Circle <apply@example.com>");
   assert.equal(email.reply_to, "test@example.com");
   assert.equal(email.subject, `New application: Test Applicant (${reference})`);
   assert.match(email.text, /https:\/\/wa\.me\/5978123456\n/);
@@ -197,7 +197,7 @@ test("when Resend refuses or doesn't answer, the applicant hears that it failed,
 test("missing or wrong settings: nothing is sent, and the log says which one without repeating it", async () => {
   const cases = [
     [{ RESEND_API_KEY: "" }, "RESEND_API_KEY"], [{ RESEND_API_KEY: "  " }, "RESEND_API_KEY"], [{ MAIL_FROM: "" }, "MAIL_FROM"], [{ MAIL_TO: "" }, "MAIL_TO"], [{ MAIL_TO: " , " }, "MAIL_TO"],
-    [{ MAIL_FROM: '"Quoted <apply@example.com>"' }, "MAIL_FROM"], [{ MAIL_FROM: "The Surinam Inner Circle" }, "MAIL_FROM"], [{ MAIL_TO: "not an address" }, "MAIL_TO"],
+    [{ MAIL_FROM: '"Quoted <apply@example.com>"' }, "MAIL_FROM"], [{ MAIL_FROM: "The Suriname Inner Circle" }, "MAIL_FROM"], [{ MAIL_TO: "not an address" }, "MAIL_TO"],
     [{ MAIL_TO: "first@private.example, second@private.example" }, "MAIL_TO has 2 addresses"],
   ];
   for (const [settings, expected] of cases) {
