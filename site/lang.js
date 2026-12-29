@@ -164,6 +164,11 @@ const TEXT = {
     optApps: "WhatsApp of Telegram",
     optPerson: "Persoonlijk",
     langLabel: "Taal",
+
+    // 404.html
+    lostTitle: "Hier is niets.",
+    lostText: "De link is misschien oud, of er zit een typefout in het adres.",
+    lostHome: "Naar de homepage",
   },
 };
 

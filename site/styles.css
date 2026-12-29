@@ -189,6 +189,10 @@ form .button { justify-self: start; }
 .legal ul li::marker { color: var(--gold); }
 .legal strong { color: var(--white); font-weight: 650; }
 
+/* Page not found */
+.lost { display: grid; align-content: center; justify-items: center; gap: 24px; min-height: calc(100svh - var(--bar)); padding: 40px var(--gutter); text-align: center; }
+.lost .button { margin-top: 8px; }
+
 /* Close: the page ends inside the circle too. */
 footer { --ring: max(1080px, 84vw); display: grid; align-content: end; justify-items: center; gap: 12px; height: calc(var(--ring) * .5); padding-bottom: 40px; text-align: center; overflow: hidden; background: url("assets/network.svg") 50% 0 / var(--ring) no-repeat; }
 .sign { text-transform: uppercase; letter-spacing: .02em; color: var(--gold); font: 400 clamp(1.5rem, 2.2vw, 2rem)/1.15 var(--display); max-width: none; }
