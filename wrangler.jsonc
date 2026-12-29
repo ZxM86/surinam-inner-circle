@@ -1,6 +1,6 @@
 // Settings for Cloudflare, see docs/setup.md. The secrets are in Cloudflare, never here.
 {
-  "name": "suriname-inner-circle",
+  "name": "surinam-inner-circle", // the same as the project in Cloudflare, or the deploy fails
   "main": "worker.js",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"], // for node:crypto and process.env
