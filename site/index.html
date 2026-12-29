@@ -164,9 +164,9 @@
         <input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="200" required>
       </div>
       <div class="field">
-        <label for="phone" data-t="f_phone">Telegram / WhatsApp number</label>
+        <label for="phone" data-t="f_phone">WhatsApp number</label>
         <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" aria-describedby="phone-hint" required>
-        <p class="hint" id="phone-hint" data-t="phoneHint">With country code, like +597.</p>
+        <p class="hint" id="phone-hint" data-t="phoneHint">Include country code, like +597.</p>
       </div>
     </div>
     <!-- SOCIAL MEDIA. Optional. Choosing a platform shows its field; main.js leaves out the ones that
@@ -300,7 +300,7 @@
   <!-- Replaces the form after sending. main.js sets the text. -->
   <div class="sent" id="sent" tabindex="-1" hidden>
     <h3 id="sent-title" data-t="sentTitle">Your application is in.</h3>
-    <p id="sent-text" data-t="sentText">It’s being processed now. You’ll get a message on Telegram, WhatsApp or by email.</p>
+    <p id="sent-text" data-t="sentText">It’s being processed now. You’ll get a message on WhatsApp or by email.</p>
     <p class="hint" id="sent-reference" hidden><span data-t="yourReference">Your reference number:</span> <strong id="reference"></strong></p>
     <button class="button ghost" type="button" id="again" hidden data-t="again">Back to the form</button>
   </div>
@@ -321,7 +321,7 @@
      nothing is sent or stored by this site.
      data-number is the WhatsApp number that receives the questions: country code first, digits only,
      like 5978123456. Everyone can see it. While it's empty the real site hides the chat. -->
-<div class="chat" id="chat" data-number="" hidden>
+<div class="chat" id="chat" data-number="5978950530" hidden>
   <section class="chat-box" id="chat-box" role="dialog" aria-labelledby="chat-title" hidden>
     <h2 id="chat-title" data-t="chatTitle">Have a question?</h2>
     <p id="chat-note" data-t="chatNote">Type it here and send it to us on WhatsApp.</p>
