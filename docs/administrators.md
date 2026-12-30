@@ -19,8 +19,9 @@ Good to know:
 
 - **Not admitted:** delete the application within 6 months. Every email ends with the last date. Empty the bin too, and delete chats and notes about that person.
 - **Admitted:** delete it within 6 months after the membership ends.
-- **Someone asks to see, correct or delete their information:** search the mailbox for their email address and their number.
-- Only the organisers may read applications. Don't forward them, and don't put them in a chat.
+- **Someone asks to see, correct or delete their information:** they write to privacy@surinameinnercircle.com, which arrives in the shared mailbox. Search that mailbox for their email address and their number.
+- Only the organisers may read applications. Don't forward them, and don't put them in a chat with other people.
+- **You can use Claude to help read applications,** because the Terms name it. A person makes every decision. In Claude's privacy settings, turn off using chats to improve its models, and delete the chat when you delete the application. Don't use another AI assistant: the Terms don't name it.
 
 A reminder every month to delete what's too old keeps this doable.
 
