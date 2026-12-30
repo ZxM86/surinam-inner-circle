@@ -44,12 +44,12 @@ Already right in the earlier version: typed text was escaped in the email, the s
 
 The code can't solve these. Most belong in the legal review of the Terms. This isn't legal advice.
 
-1. **There is no address for privacy requests.** Applicants can reach the organisers through the WhatsApp chat, and the Terms say so. The Terms don't say yet which person or organisation is responsible.
-2. **One checkbox covers three things:** being 18 or older, the Terms, and permission to use the information. EU law wants permission to be clearly separate from the rest, and part of the applicants will live there.
-3. **Deleting within 6 months is manual.** Every email shows the date, but nothing checks that it happens.
-4. **The proposing member's name** is information about someone who didn't fill in the form.
+1. **The Terms don't say which country's law applies.** The organisers have to choose that.
+2. **Deleting within 6 months is manual.** Every email shows the date, but nothing checks that it happens.
+3. **The proposing member's name** is information about someone who didn't fill in the form.
+4. **A new service that handles applications** has to be added to both Terms pages before anyone uses it.
 
-Settled on 29 December 2026: the text above the form promises only the encrypted connection, and the Terms name the services, say that Resend keeps the email for 30 days in the United States, and mention internet addresses.
+Settled on 30 December 2026: the Terms name the person who is responsible, a contact address, every service that handles applications and what isn't allowed. Permission to use the information has its own checkbox, also for what Surinamese roots can say about ethnic origin.
 
 What the code does: it stores nothing, logs no personal information, sends to one mailbox, and uses no cookies or tracking.
 
@@ -57,7 +57,7 @@ What the code does: it stores nothing, logs no personal information, sends to on
 
 It's public, so everyone can read it.
 
-- Never commit a key or a private address. `.env` stays on your own computer.
+- Never commit a key or a private address. The contact address in the Terms is public on purpose. `.env` stays on your own computer.
 - Never log what an applicant typed, an internet address or an error message from Resend.
 - Everything an applicant typed goes through `escape()` in `lib/email.js` before it enters the HTML.
 - New server files go in `lib/`, because every file in `api/` gets a public address. A test checks that.

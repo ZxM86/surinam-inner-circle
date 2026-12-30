@@ -188,6 +188,7 @@ form .button { justify-self: start; }
 .legal h2::before { content: counter(part) ". "; }
 .legal ul { display: grid; gap: 6px; padding-left: 1.2em; list-style: disc; }
 .legal ul li::marker { color: var(--gold); }
+.legal p a { color: var(--gold); overflow-wrap: anywhere; }
 .legal strong { color: var(--white); font-weight: 650; }
 
 /* Page not found */
