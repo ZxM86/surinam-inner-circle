@@ -266,6 +266,7 @@ function fit(canvas, changed) {
     inviter: (v) => (!proposed() || isName(v) ? "" : "needInviter"),
     via: (v) => (!proposed() || v ? "" : "needVia"),
     terms: (v) => (v ? "" : "needTerms"),
+    consent: (v) => (v ? "" : "needConsent"),
   };
   const proposed = () => value("source") === "A member proposed me";
 
@@ -415,6 +416,10 @@ function fit(canvas, changed) {
     lang.label(button, open ? "chatClose" : "chatOpen");
     (open ? text : button).focus();
   }
+
+  // On a short phone the button would cover the last lines at the top of the page. styles.css hides
+  // it there until those lines have scrolled away.
+  new IntersectionObserver(([lines]) => chat.classList.toggle("waits", lines.isIntersecting)).observe($(".hero .terms"));
 
   if (!number) lang.say($("#chat-note"), "chatPreview");
   chat.hidden = !number && !preview;

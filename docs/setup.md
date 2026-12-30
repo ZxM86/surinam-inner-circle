@@ -4,7 +4,7 @@ Do the steps in this order. Until everything is right, the form tells applicants
 
 You need a domain, a Cloudflare account, a Resend account, one mailbox, and the owner of this GitHub repository for steps 3 and 5. Cloudflare hosts the site and the form. The domain can be registered anywhere, like Squarespace. `your-domain.com` stands for the real domain everywhere below.
 
-**No domain yet?** You can already try the whole form. Make the Resend account with the address of the shared mailbox, and skip the parts about the domain. In step 3, use `The Suriname Inner Circle <onboarding@resend.dev>` for `MAIL_FROM`. Resend [delivers from that address only to the account's own address](https://resend.com/docs/knowledge-base/403-error-resend-dev-domain), so `MAIL_TO` has to be exactly the same one. This is for testing, not for the real launch.
+**No domain yet?** You can already try the whole form. Make the Resend account with the address of the shared mailbox, and skip the parts about the domain. Set `workers_dev` to `true` in `wrangler.jsonc`, because the site has no address without it. In step 3, use `The Suriname Inner Circle <onboarding@resend.dev>` for `MAIL_FROM`. Resend [delivers from that address only to the account's own address](https://resend.com/docs/knowledge-base/403-error-resend-dev-domain), so `MAIL_TO` has to be exactly the same one. This is for testing, not for the real launch.
 
 ## Buying the domain
 
@@ -36,7 +36,7 @@ Every application goes to one address, and all organisers open that same mailbox
 ## 3. Cloudflare
 
 1. The owner of the GitHub repository goes to **Workers & Pages > Create application > Import a repository** and chooses this one. Leave the build command empty and the deploy command on `npx wrangler deploy`. `wrangler.jsonc` has the other settings.
-2. The site is now on an address that ends in `workers.dev`. The form says that something went wrong on our side, because it has no settings yet.
+2. The site has no address until you add the domain. Cloudflare can also give it one that ends in `workers.dev`, but the firewall in step 4 doesn't protect that one. `"workers_dev": false` in `wrangler.jsonc` keeps it off. Don't remove that line: the next deploy would turn the address on, even if someone turned it off in Cloudflare.
 3. In the Worker, go to **Settings > Variables & Secrets** and add these for production. Choose the type **Secret** for all three: a new version of the site removes plain variables that aren't in `wrangler.jsonc`.
 
    | Name | Value |
@@ -45,8 +45,8 @@ Every application goes to one address, and all organisers open that same mailbox
    | `MAIL_FROM` | `The Suriname Inner Circle <apply@mail.your-domain.com>`, without quotes |
    | `MAIL_TO` | `applications@your-domain.com`, one address |
 
-4. Under **Domains** (or **Settings > Domains & Routes**), add the domain as a custom domain, with and without `www`. Cloudflare makes the DNS records and takes care of HTTPS.
-5. When the domain works, turn off the `workers.dev` address in the same place. The firewall below only protects the domain.
+4. Under **Domains** (or **Settings > Domains & Routes**), add the domain as a custom domain, with and without `www`. Cloudflare makes the DNS records and the certificate for HTTPS.
+5. Open the domain, go to **SSL/TLS > Edge Certificates** and turn on **Always Use HTTPS**. Without it, `http://` opens the site without encryption.
 6. In `site/index.html`, change `og:image` to the full address, like `https://your-domain.com/assets/og.png`. Chat apps need that to show the image, and WhatsApp skips a large one, so keep it under 300 KB.
 
 Leave **Bot Fight Mode** and **Web Analytics** off. Both add a script to the pages, which our security policy blocks, and the Terms don't mention them.
@@ -74,11 +74,12 @@ Send one application in English and one in Dutch, at least one of them from a ph
 - [ ] Both arrive in the inbox, not in spam, and once, also after a double click on the button.
 - [ ] Every organiser can open them in the shared mailbox, with their own login.
 - [ ] The reference number and the time (Paramaribo) match what you saw on the page.
-- [ ] Reply goes to the applicant. The Telegram and WhatsApp buttons open the right person.
+- [ ] Reply goes to the applicant. The WhatsApp button opens the right person.
 - [ ] The email's original source says `dkim=pass` and `dmarc=pass`.
 - [ ] **Observability** in the Worker shows `"event":"sent"`, without a name or an address.
 - [ ] The address opens with and without `www`, and `http://` goes to `https://`.
-- [ ] A link to the site in WhatsApp and Telegram shows the title and the image.
+- [ ] The address that ends in `workers.dev` doesn't open the site.
+- [ ] A link to the site in WhatsApp shows the title and the image.
 
 Nothing arrived? Look in Resend under **Emails**. If it says **Bounced**, `MAIL_TO` was wrong: correct it, and remove the address from **Emails > Suppressions** if it's listed there.
 

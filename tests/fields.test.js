@@ -22,7 +22,7 @@ test("every required answer is required, and blanks or other types don't count",
 });
 
 test("an empty body reports every required field", () => {
-  assert.deepEqual(wrong({}), ["name", "age", "email", "phone", "language", "why", "done", "bring", "source", "terms"]);
+  assert.deepEqual(wrong({}), ["name", "age", "email", "phone", "language", "why", "done", "bring", "source", "terms", "consent"]);
 });
 
 test("an answer may be as long as the limit, and not one longer", () => {
@@ -45,7 +45,7 @@ test("only complete email addresses are accepted", () => {
   }
 });
 
-test("international phone numbers become what WhatsApp and Telegram need", () => {
+test("international phone numbers become what WhatsApp needs", () => {
   const numbers = {
     "+597 812 3456": "5978123456", "+597-8123456": "5978123456", "00597 8123456": "5978123456", "+597 42-1234": "597421234", // Suriname: mobile and landline
     "+31 6 1234 5678": "31612345678", "+31 (0)6 1234 5678": "31612345678", "+31 06 12345678": "31612345678", "0031 (0)6-12345678": "31612345678",
@@ -66,7 +66,10 @@ test("applicants have to be 18 or older", () => {
 });
 
 test("the Terms are only accepted by the exact answer the checkbox gives", () => {
-  for (const terms of ["no", "YES", "on", "true", "1", "yes please", true]) assert.deepEqual(wrong({ ...good, terms }), ["terms"], String(terms));
+  for (const terms of ["no", "YES", "on", "true", "1", "yes please", true]) {
+    assert.deepEqual(wrong({ ...good, terms }), ["terms"], String(terms));
+    assert.deepEqual(wrong({ ...good, consent: terms }), ["consent"], String(terms));
+  }
 });
 
 test("dropdown answers have to come from the dropdown", () => {

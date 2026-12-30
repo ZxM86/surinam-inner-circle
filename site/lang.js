@@ -32,6 +32,7 @@ const TEXT = {
     needInviter: "Enter the name of the member who proposed you.",
     needVia: "Choose where you’re in touch with this member.",
     needTerms: "Agree to the Terms of Service to send your application.",
+    needConsent: "Give your permission to send your application.",
     checkAnswer: "Check this answer.",
     sending: "Sending…",
     notSent: "Your application didn’t go through. Your answers are still here: check your connection and send it again.",
@@ -65,6 +66,7 @@ const TEXT = {
     needInviter: "Vul de naam in van het lid dat je heeft voorgedragen.",
     needVia: "Kies waar je contact hebt met dit lid.",
     needTerms: "Ga akkoord met de voorwaarden om je aanmelding te versturen.",
+    needConsent: "Geef je toestemming om je aanmelding te versturen.",
     checkAnswer: "Controleer dit antwoord.",
     sending: "Bezig met versturen…",
     notSent: "Je aanmelding is niet verstuurd. Je antwoorden staan er nog: controleer je verbinding en verstuur opnieuw.",
@@ -118,14 +120,14 @@ const TEXT = {
     rule6Text: "Niemand komt hier om iets aangesmeerd te krijgen.",
     joinTitle: "Zo kom je erin",
     step1: "Je meldt je aan",
-    step1Text: "Vertel wie je bent, wat je hebt gedaan en wat je meebrengt. Een gelikte pitch hoeft niet. Heeft een lid je voorgedragen? Dan meld je je ook aan, maar is je kans groter.",
+    step1Text: "Vul de aanmelding in. Vertel wie je bent, wat je hebt gedaan en wat je meebrengt.",
     step2: "Het wordt verwerkt",
-    step2Text: "Elke aanmelding wordt gelezen. Je krijgt bericht zodra er een besluit is.",
+    step2Text: "Elke aanmelding wordt afzonderlijk verwerkt. Er wordt contact met je opgenomen zodra er een besluit is.",
     step3: "Je bent verbonden",
     step3Text: "Je wordt lid van de broederschap. Vanaf daar is het aan jou.",
-    applyTitle: "Je kunt alleen blijven bouwen. Het hoeft niet.",
+    applyTitle: "Je kunt alleen blijven bouwen, maar het hoeft niet.",
     applyIntro: "Meedoen is nu nog gratis. Later wordt het betaald, dus meld je snel aan. Het kost ongeveer vijf minuten. Een paar eerlijke zinnen per vraag is genoeg.",
-    secure: "<strong>Je gegevens gaan via een versleutelde verbinding.</strong> Alleen de organisatoren lezen ze, en we verkopen ze nooit.",
+    secure: "<strong>Je gegevens gaan via een versleutelde verbinding.</strong> De organisatoren lezen ze, en we verkopen ze nooit.",
     f_name: "Naam",
     f_age: "Leeftijd",
     f_email: "E-mail",
@@ -144,7 +146,8 @@ const TEXT = {
     f_via: "Waar heb je contact met dit lid?",
     f_detail: "Waar? <em>niet verplicht</em>",
     f_questions: "Heb je vragen voor ons? <em>niet verplicht</em>",
-    agree: "Ik ben 18 of ouder en ga akkoord met de voorwaarden, ook met hoe mijn gegevens worden gebruikt.",
+    agree: "Ik ben 18 of ouder en ga akkoord met de voorwaarden.",
+    permit: "Ik geef toestemming om wat ik hier invul te gebruiken voor mijn aanmelding. Daar hoort bij dat ik Surinaamse roots heb.",
     readTerms: "Lees de voorwaarden",
     send: "Verstuur aanmelding",
     sentTitle: "Je aanmelding is binnen.",
@@ -161,7 +164,6 @@ const TEXT = {
     optChoose: "Maak een keuze",
     optProposed: "Een lid heeft me voorgedragen",
     optElsewhere: "Ergens anders",
-    optApps: "WhatsApp of Telegram",
     optPerson: "Persoonlijk",
     langLabel: "Taal",
 
@@ -199,6 +201,10 @@ const lang = {
     document.querySelectorAll("button[data-lang]").forEach((e) => e.setAttribute("aria-pressed", String(e.dataset.lang === lang.now)));
     document.querySelectorAll('a[href*="terms"]').forEach((e) => {
       e.setAttribute("href", e.getAttribute("href").replace(/terms(-nl)?\.html/, lang.now === "nl" ? "terms-nl.html" : "terms.html"));
+    });
+    // On the page for a wrong address, the links to the home page keep the language too.
+    document.querySelectorAll('a[href^="/"]').forEach((e) => {
+      e.setAttribute("href", e.getAttribute("href").replace("?lang=nl", "").replace(/(?=#|$)/, lang.now === "nl" ? "?lang=nl" : ""));
     });
     document.dispatchEvent(new Event("lang")); // main.js listens, because texts change size
   },

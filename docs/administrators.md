@@ -4,10 +4,10 @@ For the organisers. Every application is one email in the mailbox they share, an
 
 ## An application comes in
 
-1. Read it. The buttons at the top open a chat with the applicant in Telegram or WhatsApp (applicants give their WhatsApp number, which isn't always on Telegram), and Reply answers by email. The email says which language they prefer.
-2. Give the email a label for where it stands: **Pending**, **Under review**, **Approved**, **Rejected** or **Added to Telegram**. Add a second label with your name before you contact the applicant, so nobody else does the same.
+1. Read it. The WhatsApp button at the top opens a chat with the applicant, and Reply answers by email. The email says which language they prefer.
+2. Give the email a label for where it stands: **Pending**, **Under review**, **Approved**, **Rejected** or **Added to group**. Add a second label with your name before you contact the applicant, so nobody else does the same.
 3. Check who it is before you admit anyone. The form can't know whether a name, number or proposal is real. Ask the member who is named.
-4. Approved? Add the person to the Telegram group by hand, with their phone number. Some people don't allow that in their privacy settings. Send them a personal invite link then.
+4. Approved? Add the person to the group by hand, with their phone number. Some people don't allow that in their privacy settings. Send them a personal invite link then.
 
 Good to know:
 
@@ -19,8 +19,9 @@ Good to know:
 
 - **Not admitted:** delete the application within 6 months. Every email ends with the last date. Empty the bin too, and delete chats and notes about that person.
 - **Admitted:** delete it within 6 months after the membership ends.
-- **Someone asks to see, correct or delete their information:** search the mailbox for their email address and their number.
-- Only the organisers may read applications. Don't forward them, and don't put them in a chat.
+- **Someone asks to see, correct or delete their information:** they write to privacy@surinameinnercircle.com, which arrives in the shared mailbox. Search that mailbox for their email address and their number.
+- Only the organisers may read applications. Don't forward them, and don't put them in a chat with other people.
+- **You can use Claude to help read applications,** because the Terms name it. A person makes every decision. In Claude's privacy settings, turn off using chats to improve its models, and delete the chat when you delete the application. Don't use another AI assistant: the Terms don't name it.
 
 A reminder every month to delete what's too old keeps this doable.
 
@@ -54,7 +55,7 @@ create table applications (
   submitted_at timestamptz not null,
   answers      jsonb not null,
   status       text not null default 'pending'
-               check (status in ('pending', 'under_review', 'approved', 'rejected', 'added_to_telegram')),
+               check (status in ('pending', 'under_review', 'approved', 'rejected', 'added_to_group')),
   reviewer     text,
   delete_after date not null
 );

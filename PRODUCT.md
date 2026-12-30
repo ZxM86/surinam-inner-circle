@@ -15,15 +15,15 @@ Ambitious Surinamese entrepreneurs, builders and operators, anywhere in the worl
 Second audience: the organisers, who read each application by hand.
 
 ## Product Purpose
-A vetted, global network. The mission: bridge Surinamese talent worldwide, share real opportunities, build strategic partnerships, and push each other to execute at the highest level. Members meet in the group, in calls and in person. The landing page explains the network and takes applications. The group itself lives in Telegram.
+A vetted, global network. The mission: bridge Surinamese talent worldwide, share real opportunities, build strategic partnerships, and push each other to execute at the highest level. Members meet in the group, in calls and in person. The landing page explains the network and takes applications.
 
 ## Positioning
 For people with Surinamese roots, wherever they live. Everyone applies; a member’s proposal raises the chances. Free now, paid later. No spam. Strict confidentiality.
 
 ## Operating Context
-Application form, then an e-mail to the organisers, then a manual check that the details are right, then the applicant's number is added to the Telegram group.
+Application form, then an e-mail to the organisers, then a manual check that the details are right, then the applicant's number is added to the group.
 
-Questions come in through WhatsApp: the chat box on the site only opens WhatsApp with the question filled in. The public text says "group" and doesn't name Telegram in the steps.
+Questions come in through WhatsApp: the chat box on the site only opens WhatsApp with the question filled in. The texts say "group" and don't name an app.
 
 ## Capabilities and Constraints
 - Form: name, age (18 or older), email, WhatsApp number, social media (optional), why they want to join, what they have done so far, what value they can bring, how they found us, other questions (optional). Applicants proposed by a member must name that member and where they are in touch. Everyone agrees to the Terms of Service.

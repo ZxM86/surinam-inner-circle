@@ -71,8 +71,7 @@ English is the default and is written in `site/index.html`. Dutch is in `site/la
 
 ### Still open
 
-- The real form isn't connected. It needs a domain, hosting and the settings under "Put it online".
-- The Terms still have to say who is responsible for the information, and need a public contact address and a legal review. [docs/security.md](docs/security.md#privacy-for-the-organisers-to-decide) lists the points for it. The organisers also have to agree to what the Terms promise: 18 or older, 14 days to object, applications deleted within 6 months.
+- The Terms still need a legal review, and don't say yet which country's law applies. [docs/security.md](docs/security.md#privacy-for-the-organisers-to-decide) lists the points for it. The organisers also have to agree to what the Terms promise: 18 or older, 14 days to object, applications deleted within 6 months.
 - When membership becomes paid, the site and both Terms pages have to change.
 
 ## Going back

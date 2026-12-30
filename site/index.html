@@ -118,11 +118,11 @@
   <ol>
     <li>
       <img src="assets/step-1.svg" alt="" width="240" height="240" loading="lazy">
-      <h3 data-t="step1">You apply</h3><p data-t="step1Text">Say who you are, what you’ve done and what you bring. It doesn’t have to be a polished pitch. Did a member propose you? You still apply, but your chances are higher.</p>
+      <h3 data-t="step1">You apply</h3><p data-t="step1Text">Fill in the application. Tell us who you are, what you’ve done and what you bring.</p>
     </li>
     <li>
       <img src="assets/step-2.svg" alt="" width="240" height="240" loading="lazy">
-      <h3 data-t="step2">It gets processed</h3><p data-t="step2Text">Every application is read. You get a message as soon as there’s a decision.</p>
+      <h3 data-t="step2">It gets processed</h3><p data-t="step2Text">Every application is individually processed. You will be contacted as soon as there’s a decision.</p>
     </li>
     <li>
       <img src="assets/step-3.svg" alt="" width="240" height="240" loading="lazy">
@@ -142,12 +142,12 @@
      and adds the preview note after it. -->
 <section class="apply" id="apply">
   <div class="intro">
-    <h2 data-t="applyTitle">You can keep building alone. You don’t have to.</h2>
+    <h2 data-t="applyTitle">You can keep building alone, but you don’t have to.</h2>
     <p data-t="applyIntro">Joining is free now. Later it will be paid, so apply soon. It takes about five minutes. A few honest lines per question is enough.</p>
   </div>
 
   <form id="form" action="/api/apply" method="post" novalidate>
-    <p class="secure"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.500" y="10.500" width="15" height="10" rx="2"/><path d="M8 10.500V7a4 4 0 0 1 8 0v3.500M12 14.500v2"/></svg><span data-t="secure"><strong>Your information is sent over an encrypted connection.</strong> Only the organisers read it, and we never sell it.</span></p>
+    <p class="secure"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.500" y="10.500" width="15" height="10" rx="2"/><path d="M8 10.500V7a4 4 0 0 1 8 0v3.500M12 14.500v2"/></svg><span data-t="secure"><strong>Your information is sent over an encrypted connection.</strong> The organisers read it, and we never sell it.</span></p>
     <div class="pair name-age">
       <div class="field">
         <label for="name" data-t="f_name">Name</label>
@@ -268,7 +268,7 @@
           <option>Snapchat</option>
           <option>X</option>
           <option>YouTube</option>
-          <option value="WhatsApp or Telegram" data-t="optApps">WhatsApp or Telegram</option>
+          <option value="WhatsApp">WhatsApp</option>
           <option value="In person" data-t="optPerson">In person</option>
           <option value="Somewhere else" data-t="optElsewhere">Somewhere else</option>
         </select>
@@ -289,8 +289,13 @@
     <div class="trap" aria-hidden="true"><label for="leave_empty">Leave this empty</label><input id="leave_empty" name="leave_empty" tabindex="-1" autocomplete="off"></div>
     <!-- Required. When terms.html changes, change its version date too. -->
     <div class="field agree">
-      <div class="check"><input type="checkbox" id="terms" name="terms" value="yes" required><label for="terms" data-t="agree">I’m 18 or older and I agree to the Terms of Service, including how my information is used.</label></div>
+      <div class="check"><input type="checkbox" id="terms" name="terms" value="yes" required><label for="terms" data-t="agree">I’m 18 or older and I agree to the Terms of Service.</label></div>
       <a class="button ghost small" href="terms.html" target="_blank" rel="noopener" data-t="readTerms">Read the Terms of Service</a>
+    </div>
+    <!-- Apart from the Terms, because EU law wants permission to stand on its own. Surinamese roots
+         can say something about ethnic origin, which needs explicit permission. -->
+    <div class="field agree">
+      <div class="check"><input type="checkbox" id="consent" name="consent" value="yes" required><label for="consent" data-t="permit">I give permission to use what I fill in here to handle my application. That includes that I have Surinamese roots.</label></div>
     </div>
     <p class="problem" id="problem" role="alert" hidden></p>
     <button class="button" type="submit" id="send" data-t="send">Send application</button>
@@ -321,7 +326,7 @@
      nothing is sent or stored by this site.
      data-number is the WhatsApp number that receives the questions: country code first, digits only,
      like 5978123456. Everyone can see it. While it's empty the real site hides the chat. -->
-<div class="chat" id="chat" data-number="5978950530" hidden>
+<div class="chat waits" id="chat" data-number="5978950530" hidden>
   <section class="chat-box" id="chat-box" role="dialog" aria-labelledby="chat-title" hidden>
     <h2 id="chat-title" data-t="chatTitle">Have a question?</h2>
     <p id="chat-note" data-t="chatNote">Type it here and send it to us on WhatsApp.</p>
