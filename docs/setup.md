@@ -74,12 +74,12 @@ Send one application in English and one in Dutch, at least one of them from a ph
 - [ ] Both arrive in the inbox, not in spam, and once, also after a double click on the button.
 - [ ] Every organiser can open them in the shared mailbox, with their own login.
 - [ ] The reference number and the time (Paramaribo) match what you saw on the page.
-- [ ] Reply goes to the applicant. The Telegram and WhatsApp buttons open the right person.
+- [ ] Reply goes to the applicant. The WhatsApp button opens the right person.
 - [ ] The email's original source says `dkim=pass` and `dmarc=pass`.
 - [ ] **Observability** in the Worker shows `"event":"sent"`, without a name or an address.
 - [ ] The address opens with and without `www`, and `http://` goes to `https://`.
 - [ ] The address that ends in `workers.dev` doesn't open the site.
-- [ ] A link to the site in WhatsApp and Telegram shows the title and the image.
+- [ ] A link to the site in WhatsApp shows the title and the image.
 
 Nothing arrived? Look in Resend under **Emails**. If it says **Bounced**, `MAIL_TO` was wrong: correct it, and remove the address from **Emails > Suppressions** if it's listed there.
 

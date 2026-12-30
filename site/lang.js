@@ -164,7 +164,6 @@ const TEXT = {
     optChoose: "Maak een keuze",
     optProposed: "Een lid heeft me voorgedragen",
     optElsewhere: "Ergens anders",
-    optApps: "WhatsApp of Telegram",
     optPerson: "Persoonlijk",
     langLabel: "Taal",
 

@@ -65,7 +65,6 @@ test("times are Paramaribo times, also when it's already tomorrow in UTC", () =>
 
 test("the contact links open the right person", () => {
   const { text, html } = email({ ...good, phone: "+31 (0)6 1234 5678", email: "o'brien+x&y@example.com" });
-  assert.match(text, /https:\/\/t\.me\/\+31612345678\n/);
   assert.match(text, /https:\/\/wa\.me\/31612345678\n/);
   assert.match(text, /\+31 \(0\)6 1234 5678 \(international: \+31612345678\)/);
   assert.match(html, /href="mailto:o&#39;brien%2Bx%26y@example\.com\?subject=Je%20aanmelding%20bij%20The%20Suriname%20Inner%20Circle%20\(SIC-7F3K-92QD\)"/);

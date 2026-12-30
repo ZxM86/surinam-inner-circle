@@ -45,7 +45,7 @@ test("only complete email addresses are accepted", () => {
   }
 });
 
-test("international phone numbers become what WhatsApp and Telegram need", () => {
+test("international phone numbers become what WhatsApp needs", () => {
   const numbers = {
     "+597 812 3456": "5978123456", "+597-8123456": "5978123456", "00597 8123456": "5978123456", "+597 42-1234": "597421234", // Suriname: mobile and landline
     "+31 6 1234 5678": "31612345678", "+31 (0)6 1234 5678": "31612345678", "+31 06 12345678": "31612345678", "0031 (0)6-12345678": "31612345678",
