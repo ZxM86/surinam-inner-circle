@@ -42,7 +42,7 @@ for (const [code, text] of Object.entries(TEXTS)) {
   test(`${code}: an empty form says what is missing and sends nothing`, async () => {
     const page = openPage({ language: code, fetch: online });
     await page.submit();
-    assert.deepEqual(page.errors(), ["name", "age", "email", "phone", "why", "done", "bring", "source", "terms"]);
+    assert.deepEqual(page.errors(), ["name", "age", "email", "phone", "why", "done", "bring", "source", "terms", "consent"]);
     assert.equal(page.focused(), "name");
     assert.equal(calls.length, 0);
   });

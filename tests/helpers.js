@@ -12,7 +12,7 @@ export const good = {
   name: "Test Applicant", age: "27", email: "test@example.com", phone: "+597 812 3456",
   linkedin: "", instagram: "", facebook: "", tiktok: "", snapchat: "", x: "", youtube: "", website: "",
   why: "Meet partners", done: "Built <b>a shop</b>", bring: "Ten years in retail",
-  source: "Instagram", inviter: "", via: "", detail: "", questions: "", leave_empty: "", terms: "yes",
+  source: "Instagram", inviter: "", via: "", detail: "", questions: "", leave_empty: "", terms: "yes", consent: "yes",
   language: "Dutch", requestId: "abcd-1234-efgh",
 };
 export const proposed = { ...good, source: "A member proposed me", inviter: "A Member", via: "TikTok" };

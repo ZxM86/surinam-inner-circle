@@ -266,6 +266,7 @@ function fit(canvas, changed) {
     inviter: (v) => (!proposed() || isName(v) ? "" : "needInviter"),
     via: (v) => (!proposed() || v ? "" : "needVia"),
     terms: (v) => (v ? "" : "needTerms"),
+    consent: (v) => (v ? "" : "needConsent"),
   };
   const proposed = () => value("source") === "A member proposed me";
 

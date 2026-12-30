@@ -36,7 +36,7 @@ JSON, with every value as text. The page sends the same English values in both l
 | `source` | Required, one of the answers in the list |
 | `inviter`, `via` | Required after "A member proposed me", and ignored otherwise |
 | `detail` | Optional after "Somewhere else", and ignored otherwise |
-| `terms` | Exactly `yes` |
+| `terms`, `consent` | Exactly `yes` |
 | `language` | `English` or `Dutch` |
 | `leave_empty` | The spam trap, which people don't see. Has to stay empty |
 | `requestId` | Made by the page. The same for every try from that page |

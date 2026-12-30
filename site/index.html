@@ -147,7 +147,7 @@
   </div>
 
   <form id="form" action="/api/apply" method="post" novalidate>
-    <p class="secure"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.500" y="10.500" width="15" height="10" rx="2"/><path d="M8 10.500V7a4 4 0 0 1 8 0v3.500M12 14.500v2"/></svg><span data-t="secure"><strong>Your information is sent over an encrypted connection.</strong> Only the organisers read it, and we never sell it.</span></p>
+    <p class="secure"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.500" y="10.500" width="15" height="10" rx="2"/><path d="M8 10.500V7a4 4 0 0 1 8 0v3.500M12 14.500v2"/></svg><span data-t="secure"><strong>Your information is sent over an encrypted connection.</strong> The organisers read it, and we never sell it.</span></p>
     <div class="pair name-age">
       <div class="field">
         <label for="name" data-t="f_name">Name</label>
@@ -289,8 +289,13 @@
     <div class="trap" aria-hidden="true"><label for="leave_empty">Leave this empty</label><input id="leave_empty" name="leave_empty" tabindex="-1" autocomplete="off"></div>
     <!-- Required. When terms.html changes, change its version date too. -->
     <div class="field agree">
-      <div class="check"><input type="checkbox" id="terms" name="terms" value="yes" required><label for="terms" data-t="agree">I’m 18 or older and I agree to the Terms of Service, including how my information is used.</label></div>
+      <div class="check"><input type="checkbox" id="terms" name="terms" value="yes" required><label for="terms" data-t="agree">I’m 18 or older and I agree to the Terms of Service.</label></div>
       <a class="button ghost small" href="terms.html" target="_blank" rel="noopener" data-t="readTerms">Read the Terms of Service</a>
+    </div>
+    <!-- Apart from the Terms, because EU law wants permission to stand on its own. Surinamese roots
+         can say something about ethnic origin, which needs explicit permission. -->
+    <div class="field agree">
+      <div class="check"><input type="checkbox" id="consent" name="consent" value="yes" required><label for="consent" data-t="permit">I give permission to use what I fill in here to handle my application. That includes that I have Surinamese roots.</label></div>
     </div>
     <p class="problem" id="problem" role="alert" hidden></p>
     <button class="button" type="submit" id="send" data-t="send">Send application</button>

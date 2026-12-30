@@ -22,7 +22,7 @@ test("every required answer is required, and blanks or other types don't count",
 });
 
 test("an empty body reports every required field", () => {
-  assert.deepEqual(wrong({}), ["name", "age", "email", "phone", "language", "why", "done", "bring", "source", "terms"]);
+  assert.deepEqual(wrong({}), ["name", "age", "email", "phone", "language", "why", "done", "bring", "source", "terms", "consent"]);
 });
 
 test("an answer may be as long as the limit, and not one longer", () => {
@@ -66,7 +66,10 @@ test("applicants have to be 18 or older", () => {
 });
 
 test("the Terms are only accepted by the exact answer the checkbox gives", () => {
-  for (const terms of ["no", "YES", "on", "true", "1", "yes please", true]) assert.deepEqual(wrong({ ...good, terms }), ["terms"], String(terms));
+  for (const terms of ["no", "YES", "on", "true", "1", "yes please", true]) {
+    assert.deepEqual(wrong({ ...good, terms }), ["terms"], String(terms));
+    assert.deepEqual(wrong({ ...good, consent: terms }), ["consent"], String(terms));
+  }
 });
 
 test("dropdown answers have to come from the dropdown", () => {
